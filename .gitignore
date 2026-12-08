@@ -1,0 +1,24 @@
+# Gradle & Build
+.gradle/
+build/
+app/build/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Local & IDE
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Signing Keys
+*.jks
+*.keystore
+keystore.properties
+
+# Large Binaries & Voice Models (Download separately or use GitHub Releases)
+app/libs/*.aar
+app/src/main/assets/piper_en_us/*.onnx

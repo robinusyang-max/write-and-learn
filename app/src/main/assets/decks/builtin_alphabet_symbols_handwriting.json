@@ -1,0 +1,371 @@
+{
+  "title": "英文字母、数字与常用符号专项练字帖（Aa–Zz & Symbols）",
+  "category": "BASIC",
+  "description": "专为四线三格手写板打造的 52 页渐进式练字帖：涵盖 26 个英文字母大小写逐一精练、易混淆与同笔形字母分组强化、Aa–Zz 完整字母表、数字 0–9 与全套常用标点/运算/实用符号，以及 6 句经典全字母句（Pangram）综合收官。",
+  "items": [
+    {
+      "text": "A  A  A  A  A  A  A  A\na  a  a  a  a  a  a  a\nAa  Aa  Aa  Aa  Aa  Aa\nApple  And  Art  Always",
+      "translation": "字母 Aa（中格）：大写占上中两格、左右斜笔对称；小写 a 占中格，先画圆腹再向右收小竖弯。",
+      "phonetic": "/eɪ/",
+      "exampleSentence": "A is for Apple.",
+      "note": "模块一 · 字母精练 01/26 · 中格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "B  B  B  B  B  B  B  B\nb  b  b  b  b  b  b  b\nBb  Bb  Bb  Bb  Bb  Bb\nBook  Best  Blue  Bright",
+      "translation": "字母 Bb（上伸格）：大写两半圆上窄下宽；小写 b 先写长竖占上中两格，右下圆腹饱满贴紧底线。",
+      "phonetic": "/biː/",
+      "exampleSentence": "B is for Book.",
+      "note": "模块一 · 字母精练 02/26 · 上伸格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "C  C  C  C  C  C  C  C\nc  c  c  c  c  c  c  c\nCc  Cc  Cc  Cc  Cc  Cc\nCake  Calm  Clean  Clear",
+      "translation": "字母 Cc（中格）：大小写均呈左开口圆弧，起笔略带弧度、收笔自然上挑，注意区分大小写高度。",
+      "phonetic": "/siː/",
+      "exampleSentence": "C is for Cake.",
+      "note": "模块一 · 字母精练 03/26 · 中格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "D  D  D  D  D  D  D  D\nd  d  d  d  d  d  d  d\nDd  Dd  Dd  Dd  Dd  Dd\nDesk  Door  Dream  Daily",
+      "translation": "字母 Dd（上伸格）：大写先竖后大弧；小写 d 先画中格圆腹，再从上格起笔一竖直下封口（勿与 b 混淆）。",
+      "phonetic": "/diː/",
+      "exampleSentence": "D is for Desk.",
+      "note": "模块一 · 字母精练 04/26 · 上伸格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "E  E  E  E  E  E  E  E\ne  e  e  e  e  e  e  e\nEe  Ee  Ee  Ee  Ee  Ee\nEasy  East  Each  Enjoy",
+      "translation": "字母 Ee（中格）：大写三横等距且中间一横略短；小写 e 从中格中部横起笔，向上绕圆后自然收尾。",
+      "phonetic": "/iː/",
+      "exampleSentence": "E is for Easy.",
+      "note": "模块一 · 字母精练 05/26 · 中格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "F  F  F  F  F  F  F  F\nf  f  f  f  f  f  f  f\nFf  Ff  Ff  Ff  Ff  Ff\nFast  Fine  Free  Focus",
+      "translation": "字母 Ff（上伸格）：大写两横上长下略短；小写 f 上弯勾至顶线、竖画微斜至底线，横画压在中格顶线。",
+      "phonetic": "/ef/",
+      "exampleSentence": "F is for Fast.",
+      "note": "模块一 · 字母精练 06/26 · 上伸格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "G  G  G  G  G  G  G  G\ng  g  g  g  g  g  g  g\nGg  Gg  Gg  Gg  Gg  Gg\nGood  Game  Grow  Great",
+      "translation": "字母 Gg（下延格）：大写圆弧收尾加短横；小写 g 先写中格圆腹，再向下延伸弯钩至第四线（下延格）。",
+      "phonetic": "/dʒiː/",
+      "exampleSentence": "G is for Good.",
+      "note": "模块一 · 字母精练 07/26 · 下延格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "H  H  H  H  H  H  H  H\nh  h  h  h  h  h  h  h\nHh  Hh  Hh  Hh  Hh  Hh\nHand  Home  Hope  Happy",
+      "translation": "字母 Hh（上伸格）：大写两竖平行、横画居中；小写 h 长竖占上中两格，右肩拱起高度齐平中格顶线。",
+      "phonetic": "/eɪtʃ/",
+      "exampleSentence": "H is for Hand.",
+      "note": "模块一 · 字母精练 08/26 · 上伸格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "I  I  I  I  I  I  I  I\ni  i  i  i  i  i  i  i\nIi  Ii  Ii  Ii  Ii  Ii\nIdea  Info  Into  Island",
+      "translation": "字母 Ii（上伸格）：大写一竖上下可加短横；小写 i 占中格，上方圆点点在上格偏下位置，干脆利落。",
+      "phonetic": "/aɪ/",
+      "exampleSentence": "I is for Idea.",
+      "note": "模块一 · 字母精练 09/26 · 上伸格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "J  J  J  J  J  J  J  J\nj  j  j  j  j  j  j  j\nJj  Jj  Jj  Jj  Jj  Jj\nJust  Join  Jump  Joyful",
+      "translation": "字母 Jj（下延格）：大写上中格竖下带左弯钩；小写 j 占中下两格，弯钩向左收尾，上方加一点。",
+      "phonetic": "/dʒeɪ/",
+      "exampleSentence": "J is for Just.",
+      "note": "模块一 · 字母精练 10/26 · 下延格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "K  K  K  K  K  K  K  K\nk  k  k  k  k  k  k  k\nKk  Kk  Kk  Kk  Kk  Kk\nKeep  Kind  King  Know",
+      "translation": "字母 Kk（上伸格）：大写两斜笔交于竖画中部；小写 k 长竖占上中两格，右侧折角收在全中格内。",
+      "phonetic": "/keɪ/",
+      "exampleSentence": "K is for Keep.",
+      "note": "模块一 · 字母精练 11/26 · 上伸格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "L  L  L  L  L  L  L  L\nl  l  l  l  l  l  l  l\nLl  Ll  Ll  Ll  Ll  Ll\nLake  Life  Line  Learn",
+      "translation": "字母 Ll（上伸格）：大写竖折干脆直角；小写 l 一竖从顶线直落第三线，保持垂直不歪斜。",
+      "phonetic": "/el/",
+      "exampleSentence": "L is for Lake.",
+      "note": "模块一 · 字母精练 12/26 · 上伸格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "M  M  M  M  M  M  M  M\nm  m  m  m  m  m  m  m\nMm  Mm  Mm  Mm  Mm  Mm\nMake  Mind  Moon  Music",
+      "translation": "字母 Mm（中格）：大写两肩尖锐对称；小写 m 占中格，两个拱门圆润等宽，三竖保持平行。",
+      "phonetic": "/em/",
+      "exampleSentence": "M is for Make.",
+      "note": "模块一 · 字母精练 13/26 · 中格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "N  N  N  N  N  N  N  N\nn  n  n  n  n  n  n  n\nNn  Nn  Nn  Nn  Nn  Nn\nName  Near  Nice  Note",
+      "translation": "字母 Nn（中格）：大写竖斜竖三笔利落；小写 n 占中格，一竖接单拱门，肩部圆润、两竖平行。",
+      "phonetic": "/en/",
+      "exampleSentence": "N is for Name.",
+      "note": "模块一 · 字母精练 14/26 · 中格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "O  O  O  O  O  O  O  O\no  o  o  o  o  o  o  o\nOo  Oo  Oo  Oo  Oo  Oo\nOpen  Only  Over  Ocean",
+      "translation": "字母 Oo（中格）：大小写均为饱满椭圆，逆时针一笔闭合，上下分别贴紧格线。",
+      "phonetic": "/əʊ/",
+      "exampleSentence": "O is for Open.",
+      "note": "模块一 · 字母精练 15/26 · 中格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "P  P  P  P  P  P  P  P\np  p  p  p  p  p  p  p\nPp  Pp  Pp  Pp  Pp  Pp\nPage  Park  Plan  Peace",
+      "translation": "字母 Pp（下延格）：大写半圆占上格；小写 p 竖画穿过第三线延至下格，右圆腹占满中格。",
+      "phonetic": "/piː/",
+      "exampleSentence": "P is for Page.",
+      "note": "模块一 · 字母精练 16/26 · 下延格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "Q  Q  Q  Q  Q  Q  Q  Q\nq  q  q  q  q  q  q  q\nQq  Qq  Qq  Qq  Qq  Qq\nQuit  Quiz  Quick  Quiet",
+      "translation": "字母 Qq（下延格）：大写椭圆右下加短斜尾；小写 q 先画中格圆腹，再直竖向下延至第四线（可带小挑）。",
+      "phonetic": "/kjuː/",
+      "exampleSentence": "Q is for Quit.",
+      "note": "模块一 · 字母精练 17/26 · 下延格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "R  R  R  R  R  R  R  R\nr  r  r  r  r  r  r  r\nRr  Rr  Rr  Rr  Rr  Rr\nRain  Read  Rest  Right",
+      "translation": "字母 Rr（中格）：大写半圆接斜腿；小写 r 占中格，先短竖再向右上挑出小肩，简洁有力。",
+      "phonetic": "/ɑː/",
+      "exampleSentence": "R is for Rain.",
+      "note": "模块一 · 字母精练 18/26 · 中格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "S  S  S  S  S  S  S  S\ns  s  s  s  s  s  s  s\nSs  Ss  Ss  Ss  Ss  Ss\nSafe  Sand  Star  Smile",
+      "translation": "字母 Ss（中格）：大小写均为 S 形双弯曲线，上下两弯对称均衡，重心稳在中心。",
+      "phonetic": "/es/",
+      "exampleSentence": "S is for Safe.",
+      "note": "模块一 · 字母精练 19/26 · 中格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "T  T  T  T  T  T  T  T\nt  t  t  t  t  t  t  t\nTt  Tt  Tt  Tt  Tt  Tt\nTake  Time  True  Today",
+      "translation": "字母 Tt（上伸格）：大写横平竖直；小写 t 竖画从上格中部起笔微弯收尾，短横压在中格顶线上。",
+      "phonetic": "/tiː/",
+      "exampleSentence": "T is for Take.",
+      "note": "模块一 · 字母精练 20/26 · 上伸格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "U  U  U  U  U  U  U  U\nu  u  u  u  u  u  u  u\nUu  Uu  Uu  Uu  Uu  Uu\nUnit  User  Upon  Under",
+      "translation": "字母 Uu（中格）：大写 U 形底部圆润；小写 u 占中格，向下弯转后右侧再补一短竖贴底线。",
+      "phonetic": "/juː/",
+      "exampleSentence": "U is for Unit.",
+      "note": "模块一 · 字母精练 21/26 · 中格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "V  V  V  V  V  V  V  V\nv  v  v  v  v  v  v  v\nVv  Vv  Vv  Vv  Vv  Vv\nVast  Very  View  Voice",
+      "translation": "字母 Vv（中格）：大小写均为两斜笔交于底线一点，夹角对称，收笔干脆不拖泥带水。",
+      "phonetic": "/viː/",
+      "exampleSentence": "V is for Vast.",
+      "note": "模块一 · 字母精练 22/26 · 中格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "W  W  W  W  W  W  W  W\nw  w  w  w  w  w  w  w\nWw  Ww  Ww  Ww  Ww  Ww\nWalk  Warm  Wave  Write",
+      "translation": "字母 Ww（中格）：大小写均为双 V 连续折线，四个折角高低一致、斜度均匀。",
+      "phonetic": "/ˈdʌbljuː/",
+      "exampleSentence": "W is for Walk.",
+      "note": "模块一 · 字母精练 23/26 · 中格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "X  X  X  X  X  X  X  X\nx  x  x  x  x  x  x  x\nXx  Xx  Xx  Xx  Xx  Xx\nXray  Xbox  Xenon  Xerox",
+      "translation": "字母 Xx（中格）：大小写均为两斜线在中心交叉，左右对称，起收笔齐平格线。",
+      "phonetic": "/eks/",
+      "exampleSentence": "X is for Xray.",
+      "note": "模块一 · 字母精练 24/26 · 中格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "Y  Y  Y  Y  Y  Y  Y  Y\ny  y  y  y  y  y  y  y\nYy  Yy  Yy  Yy  Yy  Yy\nYear  Your  Yard  Young",
+      "translation": "字母 Yy（下延格）：大写 Y 交于中线；小写 y 先写中格 V 形或圆底，再向左下方斜延至第四线。",
+      "phonetic": "/waɪ/",
+      "exampleSentence": "Y is for Year.",
+      "note": "模块一 · 字母精练 25/26 · 下延格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "Z  Z  Z  Z  Z  Z  Z  Z\nz  z  z  z  z  z  z  z\nZz  Zz  Zz  Zz  Zz  Zz\nZero  Zone  Zoom  Zebra",
+      "translation": "字母 Zz（中格）：大小写均为横-斜-横三折，上下两横平行等长，斜线干脆。",
+      "phonetic": "/zed/",
+      "exampleSentence": "Z is for Zero.",
+      "note": "模块一 · 字母精练 26/26 · 中格",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "a  c  e  o  s  a  c  e  o  s\nm  n  r  u  v  w  x  z\nac  eo  mn  nu  vw  xz\ncame  none  over  zone  warm",
+      "translation": "中格矮圆字母组：13 个纯中格小写字母，重点保持高度完全一致、上下贴紧第二与第三线。",
+      "note": "模块二 · 同笔形强化 1/6 · 纯中格字母",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "b  d  f  h  k  l  t  b  d  h\nbd  fh  kl  lt  bf  dk\nball  desk  fish  hand\nkeep  look  time  tall",
+      "translation": "上伸高个字母组：7 个上伸小写字母，竖画尽量垂直平行，顶部齐平第一线（t 略低）。",
+      "note": "模块二 · 同笔形强化 2/6 · 上伸格字母",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "g  j  p  q  y  g  j  p  q  y\ngj  pq  gy  jp  qy  gp\ngame  jump  page  quiz\nyear  good  play  quiet",
+      "translation": "下延垂尾字母组：5 个下延小写字母，圆腹在中格、垂尾稳定延伸至第四线。",
+      "note": "模块二 · 同笔形强化 3/6 · 下延格字母",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "b d  b d  p q  p q  b p  d q\nn u  n u  m w  m w  i l  I l\nbad  dad  pop  quip\nnow  won  ill  mill  will",
+      "translation": "镜像与易混字母对比组：重点区分 b/d 朝向、p/q 朝向、n/u 开口方向以及 I/l 竖线。",
+      "note": "模块二 · 易混对比 4/6 · 镜像字母辨析",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "A E F H I K L M N\nT V W X Y Z  A E F H\nAE  FH  IK  LM  NT  VW  XYZ\nTEAM  MILK  WAVE  NEXT  ZONE",
+      "translation": "直线折角大写字母组：15 个以直线和折角为主的大写字母，横平竖直、折角干脆利落。",
+      "note": "模块二 · 大写分类 5/6 · 直线折角组",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "B C D G J O P Q R S U\nBC  DG  JO  PQ  RS  SU\nGOOD  BOOK  OPEN  STAR\nPURE  JUST  ROAD  CALM",
+      "translation": "圆弧曲线大写字母组：11 个含圆弧的大写字母，弧线饱满圆润、重心平稳不倾倒。",
+      "note": "模块二 · 大写分类 6/6 · 圆弧曲线组",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "A  B  C  D  E  F  G\nH  I  J  K  L  M  N\nO  P  Q  R  S  T\nU  V  W  X  Y  Z",
+      "translation": "26 个大写英文字母全景：保持字高一致、字距均匀，检查每个字母的骨架是否端正。",
+      "note": "模块三 · 字母表巡礼 1/3 · 大写全表",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "a  b  c  d  e  f  g\nh  i  j  k  l  m  n\no  p  q  r  s  t\nu  v  w  x  y  z",
+      "translation": "26 个小写英文字母全景：留意中格、上伸格、下延格的高低落差，写出节奏感。",
+      "note": "模块三 · 字母表巡礼 2/3 · 小写全表",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "Aa  Bb  Cc  Dd  Ee  Ff  Gg\nHh  Ii  Jj  Kk  Ll  Mm  Nn\nOo  Pp  Qq  Rr  Ss  Tt\nUu  Vv  Ww  Xx  Yy  Zz",
+      "translation": "Aa–Zz 大小写对照全景：训练大小写切换时的比例协调与连贯手感。",
+      "note": "模块三 · 字母表巡礼 3/3 · 大小写对照",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "0  0  1  1  2  2  3  3  4  4\n0 1 2 3 4  0 1 2 3 4\n10  21  32  43  204  314\n1234  4321  2026  1024",
+      "translation": "数字 0–4 专项：数字高度齐平大写字母（占上中两格），0 为椭圆，2/3 转折圆润。",
+      "note": "模块四 · 数字与符号 01/11 · 数字 0–4",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "5  5  6  6  7  7  8  8  9  9\n5 6 7 8 9  5 6 7 8 9\n0 1 2 3 4 5 6 7 8 9\n98765  56789  13579  24680",
+      "translation": "数字 5–9 与 0–9 全排：注意 8 的上下双环对称，6 与 9 的圆腹方向相反。",
+      "note": "模块四 · 数字与符号 02/11 · 数字 5–9",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": ".  .  .  ?  ?  ?  !  !  !\n. ? !  . ? !  . ? !\nYes.  Really?  Great!\nWait!  Who?  I am ready.",
+      "translation": "句末标点专项（句号 . 问号 ? 感叹号 !）：句号实心小圆点贴底线，问号/感叹号垂直端正。",
+      "note": "模块四 · 数字与符号 03/11 · 句末标点",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": ",  ,  ;  ;  :  :  -  -\n, ; : -  , ; : -\nred, blue, and green\nNote: one-to-one; step-by-step.",
+      "translation": "停顿与连接标点（逗号 , 分号 ; 冒号 : 连字符 -）：逗号带小撇贴底线，连字符居中短横。",
+      "note": "模块四 · 数字与符号 04/11 · 停顿连接符",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "'  '  '  \"  \"  \"  ' \"  ' \"\nI'm  it's  don't  we'll\n\"Hello!\"  \"Thank you.\"\nShe said, \"Let's go!\"",
+      "translation": "撇号与引号（' \"）：用于英文缩写与直接引语，位置齐平上格顶部，短促清晰。",
+      "note": "模块四 · 数字与符号 05/11 · 撇号与引号",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "( )  ( )  [ ]  [ ]  { }  { }\n(a)  (b)  [1]  [2]  {x}\n(10 + 20)  [Page 1]  {OK}\n(yes / no)  [A-Z]  {0-9}",
+      "translation": "括号配对练习（圆括号 ( ) 方括号 [ ] 花括号 { }）：左右成对对称，弧度或折角清晰。",
+      "note": "模块四 · 数字与符号 06/11 · 括号系列",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "+  -  *  /  =  <  >  %\n1 + 2 = 3   9 - 4 = 5\n3 * 4 = 12  8 / 2 = 4\n5 < 8  9 > 6  100%  50%",
+      "translation": "数学运算符号（+ - * / = < > %）：加减乘除与等号大小适中居中，百分号两圆对称。",
+      "note": "模块四 · 数字与符号 07/11 · 数学运算",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "$  #  @  &  _  $  #  @  &\n$19.99  #1  #2026  A & B\nuser_name@example.com\nQ&A  R&D  pen_lab_01",
+      "translation": "常用实用符号（$ # @ & _）：金额、井号标签、邮箱 @、与号 &、下划线 _ 实用速写。",
+      "note": "模块四 · 数字与符号 08/11 · 实用符号",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "/  \\  |  ~  ^  /  \\  |\n2026/12/07  C:\\Users\\Tab\nA | B  ~100  2^3 = 8\nyes/no  left\\right  up^down",
+      "translation": "斜杠与杂项符号（/ \\ | ~ ^）：区分正斜杠 / 与反斜杠 \\ 的倾斜方向，波浪线 ~ 流畅。",
+      "note": "模块四 · 数字与符号 09/11 · 斜杠杂项",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "Date: 2026-12-07\nTime: 09:30 AM - 05:45 PM\nPrice: $128.50 (15% off)\nTel: +1 (555) 234-5678",
+      "translation": "日常数字与符号综合实战：日期、时间、价格折扣与电话号码完整格式一次练透。",
+      "note": "模块四 · 数字与符号 10/11 · 综合实战",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": ". , ? ! : ; ' \" - _\n( ) [ ] { } / \\ |\n+ - * = < > % $ # @ & ~ ^\n0 1 2 3 4 5 6 7 8 9",
+      "translation": "全套常用符号与数字总复习速写页：考前或每日热身一页过一遍，保持手腕稳定。",
+      "note": "模块四 · 数字与符号 11/11 · 符号总复习",
+      "cefrLevel": "A1"
+    },
+    {
+      "text": "The quick brown fox\njumps over the lazy dog.\nTHE QUICK BROWN FOX\nJUMPS OVER THE LAZY DOG.",
+      "translation": "经典全字母句（大小写双练）：包含全部 26 个英文字母，检验大小写整体行气与字距。",
+      "note": "模块五 · 全字母句 1/6 · Fox & Dog",
+      "cefrLevel": "A2"
+    },
+    {
+      "text": "Pack my box with\nfive dozen liquor jugs.\nPack my box with\nfive dozen liquor jugs!",
+      "translation": "32 字母极简全字母句：短小精悍，适合反复两遍对照修正字母高度与连贯性。",
+      "note": "模块五 · 全字母句 2/6 · Pack My Box",
+      "cefrLevel": "B1"
+    },
+    {
+      "text": "Sphinx of black quartz,\njudge my vow.\nSphinx of black quartz,\njudge my vow!",
+      "translation": "高雅全字母名句：含 q、x、z、j、v 等低频字母，重点检验难点字母在长句中的表现。",
+      "note": "模块五 · 全字母句 3/6 · Black Quartz",
+      "cefrLevel": "B1"
+    },
+    {
+      "text": "How vexingly quick\ndaft zebras jump!\nHow vexingly quick\ndaft zebras jump?",
+      "translation": "全字母句（含 v/x/q/z/j）：同时练习感叹号与问号的句末收笔节奏。",
+      "note": "模块五 · 全字母句 4/6 · Daft Zebras",
+      "cefrLevel": "B1"
+    },
+    {
+      "text": "The five boxing wizards\njump quickly.\nThe five boxing wizards\njump quickly!",
+      "translation": "31 字母经典全字母句：词汇日常易记，重点练好 w、x、z、j、q、k 的流畅衔接。",
+      "note": "模块五 · 全字母句 5/6 · Boxing Wizards",
+      "cefrLevel": "B1"
+    },
+    {
+      "text": "Waltz, bad nymph,\nfor quick jigs vex!\n2026-12-07  Aa-Zz  0-9\nPractice makes perfect.",
+      "translation": "终极收官综合页：28 字母极短全字母句 + 日期数字 + 练字格言，见证手感蜕变！",
+      "note": "模块五 · 全字母句 6/6 · 终极收官",
+      "cefrLevel": "B1"
+    }
+  ]
+}

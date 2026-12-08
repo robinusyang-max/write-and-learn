@@ -1,0 +1,31 @@
+{
+  "title": "日常口语与高频短句练习（示例）",
+  "category": "CUSTOM",
+  "description": "演示如何用标准 JSON 格式导入自定义英文练字帖/词库",
+  "items": [
+    {
+      "text": "Practice makes progress.",
+      "translation": "练习带来进步。",
+      "phonetic": "/ˈpræktɪs meɪks ˈprɑːɡrəs/",
+      "exampleSentence": "Keep writing every day, because practice makes progress.",
+      "note": "励志短句",
+      "cefrLevel": "A2"
+    },
+    {
+      "text": "Could you please repeat that?",
+      "translation": "请问你能再说一遍吗？",
+      "phonetic": "/kʊd juː pliːz rɪˈpiːt ðæt/",
+      "exampleSentence": "Sorry, I didn't catch that. Could you please repeat that?",
+      "note": "日常交流",
+      "cefrLevel": "A2"
+    },
+    {
+      "text": "Look before you leap.",
+      "translation": "三思而后行。",
+      "phonetic": "/lʊk bɪˈfɔːr juː liːp/",
+      "exampleSentence": "It is a big decision, so look before you leap.",
+      "note": "常用谚语",
+      "cefrLevel": "B1"
+    }
+  ]
+}
