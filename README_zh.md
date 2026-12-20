@@ -45,13 +45,13 @@
 
 ## 三、界面预览
 
-| 首页书架（内置专项练字帖） | 描红练字（四线三格 + 压感笔锋） |
+| 7 语切换弹窗与学习书架 | S Pen 调浅临摹与 6 款字体 |
 | :---: | :---: |
-| <img src="docs/images/01_bookshelf.png" width="320" alt="书架页" /> | <img src="docs/images/02_tracing.png" width="320" alt="描红练字页" /> |
+| <img src="docs/images/01_multilingual_shelf.png" width="320" alt="7 语切换弹窗与学习书架" /> | <img src="docs/images/02_spen_tracing.png" width="320" alt="S Pen 调浅临摹与 6 款字体" /> |
 
-| 文章抄写本（多格式导入 + 临摹） | 设置中心（防误触 + 4 种离线语音） |
+| 零重启热切换（同笔迹零丢失） | FSRS 离线听写与单字母精准批改 |
 | :---: | :---: |
-| <img src="docs/images/03_copybook.png" width="320" alt="抄写本页" /> | <img src="docs/images/04_settings.png" width="320" alt="设置页" /> |
+| <img src="docs/images/03_hot_switch.png" width="320" alt="零重启热切换（同笔迹零丢失）" /> | <img src="docs/images/04_fsrs_dictation.png" width="320" alt="FSRS 离线听写与单字母精准批改" /> |
 
 ---
 

@@ -45,13 +45,13 @@ Optimized and verified on **Samsung Galaxy Tab S9 FE (with S Pen)**:
 
 ## 3. Screenshots
 
-| Bookshelf (Built-in Workbook) | Tracing (4-Line Ruled + Pressure) |
+| 7-Language Switcher & Bookshelf | S Pen Tracing (0%–60% Opacity) & 6 Fonts |
 | :---: | :---: |
-| <img src="docs/images/01_bookshelf.png" width="320" alt="Bookshelf" /> | <img src="docs/images/02_tracing.png" width="320" alt="Tracing" /> |
+| <img src="docs/images/01_multilingual_shelf.png" width="320" alt="7-Language Switcher & Bookshelf" /> | <img src="docs/images/02_spen_tracing.png" width="320" alt="S Pen Tracing (0%–60% Opacity) & 6 Fonts" /> |
 
-| Copybook (Multi-Format Import) | Settings (Palm Rejection + Offline TTS) |
+| Live UI Hot-Switch (Zero Restart, Same Ink) | FSRS v4.5 Dictation & Offline ML Kit Diff |
 | :---: | :---: |
-| <img src="docs/images/03_copybook.png" width="320" alt="Copybook" /> | <img src="docs/images/04_settings.png" width="320" alt="Settings" /> |
+| <img src="docs/images/03_hot_switch.png" width="320" alt="Live UI Hot-Switch (Zero Restart, Same Ink)" /> | <img src="docs/images/04_fsrs_dictation.png" width="320" alt="FSRS v4.5 Dictation & Offline ML Kit Diff" /> |
 
 ---
 
