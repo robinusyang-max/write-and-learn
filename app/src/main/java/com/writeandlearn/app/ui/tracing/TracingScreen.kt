@@ -51,11 +51,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.writeandlearn.app.R
+import com.writeandlearn.app.data.db.BuiltInDeckLocalizer
 import com.writeandlearn.app.data.recognition.StylusStroke
+import com.writeandlearn.app.i18n.LocalAppLanguage
 import com.writeandlearn.app.ui.MainViewModel
 import com.writeandlearn.app.ui.components.FontPickerButton
 import com.writeandlearn.app.ui.components.PaperPickerButton
@@ -81,11 +85,15 @@ fun TracingScreen(viewModel: MainViewModel) {
     val fontSizeSp by viewModel.fontSizeSp.collectAsState()
     val strokeWidthPx by viewModel.strokeWidthPx.collectAsState()
 
+    val activeLanguage = LocalAppLanguage.current
+    val localizedContext = LocalContext.current
+
     var currentIndex by remember(selectedDeckId, cards) {
         mutableIntStateOf(viewModel.resolveSavedCardIndex("tracing", cards))
     }
     val safeIndex = if (cards.isEmpty()) 0 else currentIndex.coerceIn(0, cards.lastIndex)
-    val currentCard = cards.getOrNull(safeIndex)
+    val rawCard = cards.getOrNull(safeIndex)
+    val currentCard = rawCard?.let { BuiltInDeckLocalizer.localizeCard(it, activeLanguage, localizedContext) }
 
     LaunchedEffect(selectedDeckId, currentCard?.id, safeIndex) {
         if (currentCard != null) {
@@ -140,7 +148,9 @@ fun TracingScreen(viewModel: MainViewModel) {
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = currentCard?.let { "描红：${it.text}  ${it.phonetic}" } ?: "描红：自由英文练字",
+                            text = currentCard?.let {
+                                stringResource(R.string.tracing_header_format, it.text, it.phonetic)
+                            } ?: stringResource(R.string.tracing_header_free),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
@@ -167,11 +177,12 @@ fun TracingScreen(viewModel: MainViewModel) {
                         }
                     }
 
-                    // 第 2 行：中文意思
+                    // 第 2 行：通用释义
+                    val meaningText = currentCard?.translation?.ifBlank {
+                        stringResource(R.string.tracing_default_hint)
+                    } ?: stringResource(R.string.tracing_free_hint)
                     Text(
-                        text = currentCard?.translation?.ifBlank { "在下方四线三格中使用 S Pen 临摹书写" }
-                            ?.let { "中文意思：$it" }
-                            ?: "中文意思：点击底部「微调」可输入任意自定义英文句子",
+                        text = stringResource(R.string.meaning_label_format, meaningText),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -244,15 +255,30 @@ fun TracingScreen(viewModel: MainViewModel) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("描红 ${(traceAlpha * 100).toInt()}%", style = MaterialTheme.typography.bodySmall)
+                        Text(
+                            text = stringResource(R.string.tune_alpha_format, (traceAlpha * 100).toInt()),
+                            style = MaterialTheme.typography.bodySmall,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                         Slider(value = traceAlpha, onValueChange = { viewModel.setTraceAlpha(it) }, valueRange = 0f..0.6f)
                     }
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("字号 ${fontSizeSp.toInt()}sp", style = MaterialTheme.typography.bodySmall)
+                        Text(
+                            text = stringResource(R.string.tune_size_format, fontSizeSp.toInt()),
+                            style = MaterialTheme.typography.bodySmall,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                         Slider(value = fontSizeSp, onValueChange = { viewModel.setFontSizeSp(it) }, valueRange = 28f..78f)
                     }
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("笔粗 ${strokeWidthPx.toInt()}px", style = MaterialTheme.typography.bodySmall)
+                        Text(
+                            text = stringResource(R.string.tune_stroke_format, strokeWidthPx.toInt()),
+                            style = MaterialTheme.typography.bodySmall,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                         Slider(value = strokeWidthPx, onValueChange = { viewModel.setStrokeWidthPx(it) }, valueRange = 3f..16f)
                     }
                     OutlinedTextField(
@@ -260,7 +286,14 @@ fun TracingScreen(viewModel: MainViewModel) {
                         onValueChange = { customPracticeText = it },
                         singleLine = true,
                         shape = RoundedCornerShape(8.dp),
-                        placeholder = { Text("自定义描红英文", style = MaterialTheme.typography.bodySmall) },
+                        placeholder = {
+                            Text(
+                                text = stringResource(R.string.tune_custom_placeholder),
+                                style = MaterialTheme.typography.bodySmall,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        },
                         modifier = Modifier.weight(1.4f)
                     )
                 }
@@ -321,7 +354,7 @@ internal fun ProminentPageNavigator(
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
-                    contentDescription = "上一条",
+                    contentDescription = stringResource(R.string.nav_prev),
                     modifier = Modifier.size(30.dp),
                     tint = if (canPrev) MaterialTheme.colorScheme.primary
                     else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)
@@ -349,7 +382,7 @@ internal fun ProminentPageNavigator(
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = "下一条",
+                    contentDescription = stringResource(R.string.nav_next),
                     modifier = Modifier.size(30.dp),
                     tint = if (canNext) MaterialTheme.colorScheme.primary
                     else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)
@@ -385,7 +418,8 @@ internal fun CompactTextPill(
                 text = text,
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                color = if (selected) accent else MaterialTheme.colorScheme.onSurface
+                color = if (selected) accent else MaterialTheme.colorScheme.onSurface,
+                maxLines = 1
             )
         }
     }
@@ -452,39 +486,43 @@ internal fun BottomWritingDock(
                 }
             }
 
+            val eraserCd = stringResource(R.string.dock_eraser)
             DockCircleIconButton(
                 selected = eraserMode,
                 onClick = onToggleEraser,
-                contentDescription = "橡皮擦"
+                contentDescription = eraserCd
             ) {
-                Icon(Icons.Default.CleaningServices, contentDescription = "橡皮擦", modifier = Modifier.size(19.dp))
+                Icon(Icons.Default.CleaningServices, contentDescription = eraserCd, modifier = Modifier.size(19.dp))
             }
 
+            val undoCd = stringResource(R.string.dock_undo)
             DockCircleIconButton(
                 enabled = canUndo,
                 selected = false,
                 onClick = onUndo,
-                contentDescription = "撤销"
+                contentDescription = undoCd
             ) {
-                Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = "撤销", modifier = Modifier.size(19.dp))
+                Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = undoCd, modifier = Modifier.size(19.dp))
             }
 
+            val clearCd = stringResource(R.string.dock_clear)
             DockCircleIconButton(
                 enabled = canUndo,
                 selected = false,
                 onClick = onClear,
-                contentDescription = "清空"
+                contentDescription = clearCd
             ) {
-                Icon(Icons.Default.DeleteSweep, contentDescription = "清空", modifier = Modifier.size(19.dp))
+                Icon(Icons.Default.DeleteSweep, contentDescription = clearCd, modifier = Modifier.size(19.dp))
             }
 
             if (onToggleTune != null) {
+                val tuneCd = stringResource(R.string.dock_tune)
                 DockCircleIconButton(
                     selected = showTuneActive,
                     onClick = onToggleTune,
-                    contentDescription = "微调参数"
+                    contentDescription = tuneCd
                 ) {
-                    Icon(Icons.Default.Tune, contentDescription = "微调参数", modifier = Modifier.size(19.dp))
+                    Icon(Icons.Default.Tune, contentDescription = tuneCd, modifier = Modifier.size(19.dp))
                 }
             }
         }

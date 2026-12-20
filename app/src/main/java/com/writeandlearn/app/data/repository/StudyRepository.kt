@@ -10,6 +10,7 @@ import com.writeandlearn.app.domain.fsrs.CardState
 import com.writeandlearn.app.domain.fsrs.FsrsCardSnapshot
 import com.writeandlearn.app.domain.fsrs.FsrsScheduler
 import com.writeandlearn.app.domain.fsrs.ReviewRating
+import com.writeandlearn.app.domain.parser.ImportParserStrings
 import com.writeandlearn.app.domain.parser.TextImportParser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -111,15 +112,17 @@ class StudyRepository(private val context: Context) {
         rawText: String,
         customTitle: String,
         category: String,
-        fileName: String = ""
+        fileName: String = "",
+        parserStrings: ImportParserStrings = ImportParserStrings.DEFAULT_EN,
+        defaultDescriptionBuilder: (Int) -> String = { count -> "Imported offline · $count cards" }
     ): Pair<Long, Int> = withContext(Dispatchers.IO) {
-        val parsed = TextImportParser.parseDetailed(rawText, fileName)
+        val parsed = TextImportParser.parseDetailed(rawText, fileName, parserStrings)
         val items = parsed.items
         if (items.isEmpty()) return@withContext Pair(-1L, 0)
 
-        val finalTitle = customTitle.ifBlank { parsed.title }.ifBlank { "自定义学习库" }
+        val finalTitle = customTitle.ifBlank { parsed.title }.ifBlank { parserStrings.customDeck }
         val finalCategory = category.ifBlank { parsed.category ?: "CUSTOM" }
-        val finalDesc = parsed.description.ifBlank { "本地离线导入 · 共 ${items.size} 条学习卡片" }
+        val finalDesc = parsed.description.ifBlank { defaultDescriptionBuilder(items.size) }
 
         val deckId = deckDao.insertDeck(
             DeckEntity(

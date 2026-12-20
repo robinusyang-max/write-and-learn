@@ -9,8 +9,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
+import com.writeandlearn.app.i18n.AppLanguage
+import com.writeandlearn.app.i18n.LocalAppLanguage
 
 // 温润纸感书房配色：低饱和暖白画布 + 纯白浮层卡片 + 墨蓝主色 + 松绿辅助
 private val PaperLightColors = lightColorScheme(
@@ -108,11 +112,33 @@ private val PaperShapes = Shapes(
     extraLarge = RoundedCornerShape(24.dp)
 )
 
+private fun TextStyle.withHindiLineHeight(): TextStyle {
+    if (!fontSize.isSpecified) return this
+    val minHindi = (fontSize.value * 1.45f).sp
+    val adjusted = if (lineHeight.isSpecified && lineHeight.value >= minHindi.value) lineHeight else minHindi
+    return copy(lineHeight = adjusted)
+}
+
+private val HindiTypography = PaperTypography.copy(
+    headlineMedium = PaperTypography.headlineMedium.withHindiLineHeight(),
+    headlineSmall = PaperTypography.headlineSmall.withHindiLineHeight(),
+    titleLarge = PaperTypography.titleLarge.withHindiLineHeight(),
+    titleMedium = PaperTypography.titleMedium.withHindiLineHeight(),
+    titleSmall = PaperTypography.titleSmall.withHindiLineHeight(),
+    bodyLarge = PaperTypography.bodyLarge.withHindiLineHeight(),
+    bodyMedium = PaperTypography.bodyMedium.withHindiLineHeight(),
+    bodySmall = PaperTypography.bodySmall.withHindiLineHeight(),
+    labelLarge = PaperTypography.labelLarge.withHindiLineHeight(),
+    labelMedium = PaperTypography.labelMedium.withHindiLineHeight(),
+    labelSmall = PaperTypography.labelSmall.withHindiLineHeight()
+)
+
 @Composable
-fun PenEnglishLabTheme(content: @Composable () -> Unit) {
+fun WriteAndLearnTheme(content: @Composable () -> Unit) {
+    val activeTypography = if (LocalAppLanguage.current == AppLanguage.HI) HindiTypography else PaperTypography
     MaterialTheme(
         colorScheme = PaperLightColors,
-        typography = PaperTypography,
+        typography = activeTypography,
         shapes = PaperShapes,
         content = content
     )

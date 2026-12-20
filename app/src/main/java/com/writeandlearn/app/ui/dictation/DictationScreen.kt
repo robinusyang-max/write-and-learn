@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -35,6 +36,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -44,6 +47,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.writeandlearn.app.R
+import com.writeandlearn.app.data.db.BuiltInDeckLocalizer
 import com.writeandlearn.app.data.recognition.CharDiffToken
 import com.writeandlearn.app.data.recognition.DiffStatus
 import com.writeandlearn.app.data.recognition.SpellingCheckResult
@@ -51,8 +56,11 @@ import com.writeandlearn.app.data.recognition.StylusStroke
 import com.writeandlearn.app.domain.fsrs.CardState
 import com.writeandlearn.app.domain.fsrs.FsrsCardSnapshot
 import com.writeandlearn.app.domain.fsrs.FsrsScheduler
+import com.writeandlearn.app.domain.fsrs.IntervalUnit
 import com.writeandlearn.app.domain.fsrs.ReviewRating
+import com.writeandlearn.app.i18n.LocalAppLanguage
 import com.writeandlearn.app.ui.MainViewModel
+import com.writeandlearn.app.ui.components.AutoSizeSingleLineText
 import com.writeandlearn.app.ui.components.FontPickerButton
 import com.writeandlearn.app.ui.components.PaperPickerButton
 import com.writeandlearn.app.ui.components.SPenWritingCanvas
@@ -85,11 +93,15 @@ fun DictationScreen(viewModel: MainViewModel) {
     val traceAlpha by viewModel.traceAlpha.collectAsState()
     val isModelReady by viewModel.recognizer.isModelReady.collectAsState()
 
+    val activeLanguage = LocalAppLanguage.current
+    val localizedContext = LocalContext.current
+
     var currentIndex by remember(selectedDeckId, queue) {
         mutableIntStateOf(viewModel.resolveSavedCardIndex("dictation", queue))
     }
     val safeIndex = if (queue.isEmpty()) 0 else currentIndex.coerceIn(0, queue.lastIndex)
-    val currentCard = queue.getOrNull(safeIndex)
+    val rawCard = queue.getOrNull(safeIndex)
+    val currentCard = rawCard?.let { BuiltInDeckLocalizer.localizeCard(it, activeLanguage, localizedContext) }
 
     LaunchedEffect(selectedDeckId, currentCard?.id, safeIndex) {
         if (currentCard != null) {
@@ -118,18 +130,20 @@ fun DictationScreen(viewModel: MainViewModel) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = if (reinforceMode) "太棒了！当前没有需要强化的错词" else "本轮科学听写与到期复习已全部完成！",
+                text = stringResource(
+                    if (reinforceMode) R.string.dictation_done_reinforce else R.string.dictation_done_all
+                ),
                 style = MaterialTheme.typography.headlineSmall
             )
             Spacer(Modifier.height(6.dp))
             Text(
-                text = "FSRS 科学记忆引擎会在下次遗忘临界点自动把到期词推到队列最前。也可前往「首页」切换或导入新学习库。",
+                text = stringResource(R.string.dictation_done_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(Modifier.height(16.dp))
             Button(onClick = { viewModel.refreshStudyQueue() }, shape = RoundedCornerShape(10.dp)) {
-                Text("刷新学习队列")
+                Text(stringResource(R.string.dictation_refresh_btn), maxLines = 1)
             }
         }
         return
@@ -174,8 +188,11 @@ fun DictationScreen(viewModel: MainViewModel) {
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
+                        val promptContent = currentCard.translation.ifBlank {
+                            stringResource(R.string.dictation_prompt_fallback)
+                        }
                         Text(
-                            text = "听写：${currentCard.translation.ifBlank { "点击下方「朗读发音」听写" }}",
+                            text = stringResource(R.string.dictation_prompt_format, promptContent),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
@@ -187,19 +204,19 @@ fun DictationScreen(viewModel: MainViewModel) {
                         val (badgeBg, badgeFg, badgeText) = when (cardState) {
                             CardState.RELEARNING -> Triple(
                                 Color(0xFFFDECEA), Color(0xFFB71C1C),
-                                "错词强化·错${currentCard.lapses}次"
+                                stringResource(R.string.fsrs_state_relearning, currentCard.lapses)
                             )
                             CardState.LEARNING -> Triple(
                                 Color(0xFFFFF4E5), Color(0xFFB25E09),
-                                "初学巩固"
+                                stringResource(R.string.fsrs_state_learning)
                             )
                             CardState.REVIEW -> Triple(
                                 Color(0xFFE8F4FD), Color(0xFF0D47A1),
-                                "科学到期复习"
+                                stringResource(R.string.fsrs_state_review)
                             )
                             CardState.NEW -> Triple(
                                 Color(0xFFE8F5E9), Color(0xFF1B5E20),
-                                "新学"
+                                stringResource(R.string.fsrs_state_new)
                             )
                         }
                         Surface(
@@ -211,6 +228,7 @@ fun DictationScreen(viewModel: MainViewModel) {
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.SemiBold,
                                 color = badgeFg,
+                                maxLines = 1,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                             )
                         }
@@ -245,10 +263,13 @@ fun DictationScreen(viewModel: MainViewModel) {
                         )
                     } else {
                         val subLine = when {
-                            showAnswer -> "标准答案：${currentCard.text}" +
+                            showAnswer -> stringResource(R.string.dictation_answer_format, currentCard.text) +
                                 if (currentCard.exampleSentence.isNotBlank()) "  ·  ${currentCard.exampleSentence}" else ""
-                            currentCard.phonetic.isNotBlank() -> "音标：${currentCard.phonetic}（FSRS 科学记忆自动推送，点击「朗读发音」播报）"
-                            else -> "已按 FSRS 科学记忆曲线自动排课，请点击「朗读发音」手动播报"
+                            currentCard.phonetic.isNotBlank() -> stringResource(
+                                R.string.dictation_phonetic_format,
+                                currentCard.phonetic
+                            )
+                            else -> stringResource(R.string.dictation_ready_hint)
                         }
                         Text(
                             text = subLine,
@@ -290,14 +311,14 @@ fun DictationScreen(viewModel: MainViewModel) {
                         VerticalMiniDivider()
                         if (currentCard.exampleSentence.isNotBlank()) {
                             StyledActionPill(
-                                text = "例句",
+                                text = stringResource(R.string.tool_example),
                                 themeStyle = toolbarThemeStyle,
                                 compact = true,
                                 onClick = { viewModel.speak(currentCard.exampleSentence) }
                             )
                         }
                         StyledActionPill(
-                            text = if (showAnswer) "隐藏" else "提示",
+                            text = stringResource(if (showAnswer) R.string.tool_hide else R.string.tool_hint),
                             themeStyle = toolbarThemeStyle,
                             compact = true,
                             selected = showAnswer,
@@ -305,7 +326,7 @@ fun DictationScreen(viewModel: MainViewModel) {
                             onClick = { showAnswer = !showAnswer }
                         )
                         StyledActionPill(
-                            text = if (isModelReady) "判卷" else "未就绪",
+                            text = stringResource(if (isModelReady) R.string.tool_check else R.string.tool_not_ready),
                             themeStyle = toolbarThemeStyle,
                             compact = true,
                             softTintBg = Color(0xFFE2F3EC),
@@ -355,31 +376,51 @@ fun DictationScreen(viewModel: MainViewModel) {
                 ReviewRating.EASY to Triple(Color(0xFFE6F1FC), Color(0xFF154776), Color(0xFFA2C7EB))
             )
             ReviewRating.entries.forEach { rating ->
-                val intervalText = FsrsScheduler.previewIntervalLabel(snapshot, rating)
+                val preview = FsrsScheduler.previewInterval(snapshot, rating)
+                val intervalText = when (preview.unit) {
+                    IntervalUnit.MINUTES -> stringResource(R.string.fsrs_unit_min, preview.amount)
+                    IntervalUnit.HOURS -> stringResource(R.string.fsrs_unit_hour, preview.amount)
+                    IntervalUnit.DAYS -> stringResource(R.string.fsrs_unit_day, preview.amount)
+                }
                 val (bg, fg, border) = ratingStyles[rating]
                     ?: Triple(Color.White, Color.DarkGray, Color.LightGray)
                 Button(
                     onClick = {
                         strokes = emptyList()
                         showAnswer = false
-                        viewModel.submitFsrsRating(currentCard, rating)
+                        viewModel.submitFsrsRating(rawCard, rating)
                     },
                     shape = RoundedCornerShape(10.dp),
                     border = BorderStroke(1.dp, border),
-                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 9.dp),
+                    contentPadding = PaddingValues(horizontal = 4.dp, vertical = 6.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = bg,
                         contentColor = fg
                     ),
                     elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.5.dp),
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp)
                 ) {
-                    Text(
-                        text = "${rating.label}($intervalText)",
-                        fontWeight = FontWeight.SemiBold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(1.dp)
+                    ) {
+                        AutoSizeSingleLineText(
+                            text = stringResource(rating.labelResId),
+                            fontWeight = FontWeight.SemiBold,
+                            color = fg,
+                            maxFontSizeSp = 13.5f,
+                            minFontSizeSp = 11f
+                        )
+                        Text(
+                            text = "($intervalText)",
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = fg.copy(alpha = 0.85f),
+                            maxLines = 1
+                        )
+                    }
                 }
             }
         }
@@ -415,6 +456,7 @@ private fun SpellingDiagnosisCard(
     result: SpellingCheckResult,
     onOverrideCorrect: () -> Unit
 ) {
+    val localizedContext = LocalContext.current
     val bgColor = when {
         result.isMatch -> Color(0xFFEAF7EF)
         result.isLikelyRecognitionError -> Color(0xFFFFF8E6)
@@ -443,18 +485,27 @@ private fun SpellingDiagnosisCard(
             ) {
                 Text(
                     text = if (result.isMatch) {
-                        if (result.isUserOverriddenCorrect) "✓ 已人工确认为正确" else "✓ 识别正确（100%）"
+                        stringResource(
+                            if (result.isUserOverriddenCorrect) R.string.diag_verified_manual
+                            else R.string.diag_verified_auto
+                        )
                     } else {
-                        "相似度 ${(result.similarity * 100).toInt()}% · ${result.diagnosisHint}"
+                        stringResource(
+                            R.string.diag_similarity_format,
+                            (result.similarity * 100).toInt(),
+                            result.diagnosisMessage.resolve(localizedContext)
+                        )
                     },
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.SemiBold,
                     color = if (result.isMatch) Color(0xFF0E4D33) else Color(0xFF8C2D19),
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 8.dp)
                 )
                 if (!result.isMatch) {
                     CompactTextPill(
-                        text = "我其实写对了",
+                        text = stringResource(R.string.diag_override_btn),
                         selected = true,
                         accent = Color(0xFF1F5B48),
                         leadingIcon = {
@@ -474,9 +525,9 @@ private fun SpellingDiagnosisCard(
                 // 行 1：系统识别出的内容（红字标错，删除线标多写）
                 Text(
                     text = buildDiffLine(
-                        prefix = "系统识别：",
+                        prefix = stringResource(R.string.diag_prefix_recognized),
                         tokens = result.recognizedDiff,
-                        emptyFallback = "（未识别出有效文字）",
+                        emptyFallback = stringResource(R.string.diag_empty_recognized),
                         isExpectedLine = false
                     ),
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp),
@@ -487,7 +538,7 @@ private fun SpellingDiagnosisCard(
                 // 行 2：标准正确拼写（绿字标对，红字标错/漏写）
                 Text(
                     text = buildDiffLine(
-                        prefix = "标准答案：",
+                        prefix = stringResource(R.string.diag_prefix_expected),
                         tokens = result.expectedDiff,
                         emptyFallback = result.targetText,
                         isExpectedLine = true
@@ -501,7 +552,8 @@ private fun SpellingDiagnosisCard(
                 val wrongWords = result.wordDiffs.filter { !it.isMatch }.take(4)
                 if (wrongWords.isNotEmpty()) {
                     Text(
-                        text = "差异定位：" + wrongWords.joinToString("  |  ") { it.detailHint },
+                        text = stringResource(R.string.diag_prefix_diff) +
+                            wrongWords.joinToString("  |  ") { it.detailKind.resolve(localizedContext) },
                         style = MaterialTheme.typography.bodySmall,
                         color = Color(0xFF7B241C),
                         maxLines = 2,
@@ -510,7 +562,7 @@ private fun SpellingDiagnosisCard(
                 }
             } else {
                 Text(
-                    text = "标准答案：${result.targetText}",
+                    text = stringResource(R.string.dictation_answer_format, result.targetText),
                     style = MaterialTheme.typography.bodySmall,
                     color = Color(0xFF0E4D33)
                 )

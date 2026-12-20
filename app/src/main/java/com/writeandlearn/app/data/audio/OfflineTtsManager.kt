@@ -5,6 +5,8 @@ import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
 import android.speech.tts.TextToSpeech
+import androidx.annotation.StringRes
+import com.writeandlearn.app.R
 import com.k2fsa.sherpa.onnx.OfflineTts
 import com.k2fsa.sherpa.onnx.OfflineTtsConfig
 import com.k2fsa.sherpa.onnx.OfflineTtsModelConfig
@@ -22,9 +24,13 @@ import kotlinx.coroutines.sync.withLock
 import java.io.File
 import java.util.Locale
 
-enum class AccentOption(val label: String, val locale: Locale, val piperDirName: String) {
-    US("美式英语 (US)", Locale.US, "piper_en_us"),
-    UK("英式英语 (UK)", Locale.UK, "piper_en_gb")
+enum class AccentOption(
+    @StringRes val labelResId: Int,
+    val locale: Locale,
+    val piperDirName: String
+) {
+    US(R.string.accent_us, Locale.US, "piper_en_us"),
+    UK(R.string.accent_uk, Locale.UK, "piper_en_gb")
 }
 
 /**
@@ -33,46 +39,103 @@ enum class AccentOption(val label: String, val locale: Locale, val piperDirName:
  */
 enum class VoiceProfile(
     val speakerName: String,
-    val shortLabel: String,
-    val detailLabel: String,
+    @StringRes val shortLabelResId: Int,
+    @StringRes val detailLabelResId: Int,
     val onnxFileName: String,
     val tokensFileName: String
 ) {
     FEMALE_YOUNG(
         speakerName = "Lessac",
-        shortLabel = "年轻女声",
-        detailLabel = "年轻女声 · Lessac（清亮标准）",
+        shortLabelResId = R.string.voice_female_young_short,
+        detailLabelResId = R.string.voice_female_young_detail,
         onnxFileName = "en_US-lessac-medium.onnx",
         tokensFileName = "en_US-lessac-medium.tokens.txt"
     ),
     FEMALE_MATURE(
         speakerName = "Kristin",
-        shortLabel = "年长女声",
-        detailLabel = "年长女声 · Kristin（温润醇厚）",
+        shortLabelResId = R.string.voice_female_mature_short,
+        detailLabelResId = R.string.voice_female_mature_detail,
         onnxFileName = "en_US-kristin-medium.onnx",
         tokensFileName = "en_US-kristin-medium.tokens.txt"
     ),
     MALE_YOUNG(
         speakerName = "Bryce",
-        shortLabel = "年轻男声",
-        detailLabel = "年轻男声 · Bryce（明朗阳光）",
+        shortLabelResId = R.string.voice_male_young_short,
+        detailLabelResId = R.string.voice_male_young_detail,
         onnxFileName = "en_US-bryce-medium.onnx",
         tokensFileName = "en_US-bryce-medium.tokens.txt"
     ),
     MALE_MATURE(
         speakerName = "Joe",
-        shortLabel = "年长男声",
-        detailLabel = "年长男声 · Joe（低沉浑厚）",
+        shortLabelResId = R.string.voice_male_mature_short,
+        detailLabelResId = R.string.voice_male_mature_detail,
         onnxFileName = "en_US-joe-medium.onnx",
         tokensFileName = "en_US-joe-medium.tokens.txt"
     )
 }
 
-enum class TtsBackendMode(val label: String) {
-    PIPER_EMBEDDED("Piper-TTS 内置引擎"),
-    PIPER_ENGINE_APP("Piper-TTS 系统插件引擎"),
-    SYSTEM_FALLBACK("系统 TTS（兜底）"),
-    UNAVAILABLE("等待配置 Piper-TTS")
+enum class TtsBackendMode {
+    PIPER_EMBEDDED,
+    PIPER_ENGINE_APP,
+    SYSTEM_FALLBACK,
+    UNAVAILABLE
+}
+
+/**
+ * 结构化 TTS 状态/通知消息（UI 层按当前语言即时解析，热切语言后立刻刷新）
+ */
+sealed class TtsUiMessage {
+    data object Init : TtsUiMessage()
+    data object ExtractingEspeak : TtsUiMessage()
+    data class ExtractingVoice(val voice: VoiceProfile) : TtsUiMessage()
+    data class SwitchingVoice(val voice: VoiceProfile) : TtsUiMessage()
+    data class Ready(val voice: VoiceProfile, val sampleRate: Int) : TtsUiMessage()
+    data class ModelMissing(val voice: VoiceProfile) : TtsUiMessage()
+    data class ModelIncomplete(val voice: VoiceProfile) : TtsUiMessage()
+    data class InitFailed(val detail: String) : TtsUiMessage()
+    data class SynthFailed(val detail: String) : TtsUiMessage()
+    data class PluginConnected(val label: String) : TtsUiMessage()
+    data object SystemFallback : TtsUiMessage()
+    data object Unavailable : TtsUiMessage()
+    data object NoticeEmptyEnglish : TtsUiMessage()
+    data object NoticeNotReady : TtsUiMessage()
+    data object NoticeNoSamples : TtsUiMessage()
+    data object NoticeExternalInit : TtsUiMessage()
+
+    fun resolve(context: Context): String = when (this) {
+        Init -> context.getString(R.string.tts_status_init)
+        ExtractingEspeak -> context.getString(R.string.tts_status_extracting_espeak)
+        is ExtractingVoice -> context.getString(
+            R.string.tts_status_extracting_voice,
+            context.getString(voice.shortLabelResId)
+        )
+        is SwitchingVoice -> context.getString(
+            R.string.tts_status_switching,
+            context.getString(voice.detailLabelResId)
+        )
+        is Ready -> context.getString(
+            R.string.tts_status_ready,
+            context.getString(voice.detailLabelResId),
+            sampleRate
+        )
+        is ModelMissing -> context.getString(
+            R.string.tts_status_model_missing,
+            context.getString(voice.shortLabelResId)
+        )
+        is ModelIncomplete -> context.getString(
+            R.string.tts_status_model_incomplete,
+            context.getString(voice.shortLabelResId)
+        )
+        is InitFailed -> context.getString(R.string.tts_status_init_failed, detail)
+        is SynthFailed -> context.getString(R.string.tts_status_synth_failed, detail)
+        is PluginConnected -> context.getString(R.string.tts_status_plugin_connected, label)
+        SystemFallback -> context.getString(R.string.tts_status_system_fallback)
+        Unavailable -> context.getString(R.string.tts_status_unavailable)
+        NoticeEmptyEnglish -> context.getString(R.string.tts_notice_empty_english)
+        NoticeNotReady -> context.getString(R.string.tts_notice_not_ready)
+        NoticeNoSamples -> context.getString(R.string.tts_notice_no_samples)
+        NoticeExternalInit -> context.getString(R.string.tts_notice_external_init)
+    }
 }
 
 /**
@@ -82,7 +145,7 @@ enum class TtsBackendMode(val label: String) {
 class OfflineTtsManager(
     context: Context,
     initialVoice: VoiceProfile = VoiceProfile.FEMALE_YOUNG,
-    private val onStatusNotice: ((String) -> Unit)? = null
+    private val onStatusNotice: ((TtsUiMessage) -> Unit)? = null
 ) {
 
     private val appContext = context.applicationContext
@@ -100,8 +163,8 @@ class OfflineTtsManager(
     private val _backendMode = MutableStateFlow(TtsBackendMode.UNAVAILABLE)
     val backendMode: StateFlow<TtsBackendMode> = _backendMode.asStateFlow()
 
-    private val _engineStatus = MutableStateFlow("正在初始化内置 Piper-TTS 神经语音...")
-    val engineStatus: StateFlow<String> = _engineStatus.asStateFlow()
+    private val _engineStatus = MutableStateFlow<TtsUiMessage>(TtsUiMessage.Init)
+    val engineStatus: StateFlow<TtsUiMessage> = _engineStatus.asStateFlow()
 
     private val _accent = MutableStateFlow(AccentOption.US)
     val accent: StateFlow<AccentOption> = _accent.asStateFlow()
@@ -165,7 +228,7 @@ class OfflineTtsManager(
     fun speak(text: String) {
         val clean = sanitizeEnglishForPiper(text)
         if (clean.isEmpty()) {
-            reportNotice("当前内容无可朗读的英文文本")
+            reportNotice(TtsUiMessage.NoticeEmptyEnglish)
             return
         }
 
@@ -183,7 +246,7 @@ class OfflineTtsManager(
                     TtsBackendMode.PIPER_EMBEDDED -> {
                         val engine = embeddedOfflineTts
                         if (engine == null) {
-                            reportNotice("内置 Piper-TTS 引擎未就绪，请稍候重试")
+                            reportNotice(TtsUiMessage.NoticeNotReady)
                             return@withLock
                         }
                         runCatching {
@@ -193,12 +256,12 @@ class OfflineTtsManager(
                                 speed = _speechRate.value
                             )
                             if (generated.samples.isEmpty()) {
-                                reportNotice("当前内容未生成语音，请确认包含有效英文单词")
+                                reportNotice(TtsUiMessage.NoticeNoSamples)
                             } else {
                                 playFloatSamplesStream(generated.samples, generated.sampleRate)
                             }
                         }.onFailure { err ->
-                            val msg = "Piper 语音合成失败：${err.localizedMessage ?: err.javaClass.simpleName}"
+                            val msg = TtsUiMessage.SynthFailed(err.localizedMessage ?: err.javaClass.simpleName)
                             _engineStatus.value = msg
                             reportNotice(msg)
                         }
@@ -206,7 +269,7 @@ class OfflineTtsManager(
                     TtsBackendMode.PIPER_ENGINE_APP,
                     TtsBackendMode.SYSTEM_FALLBACK -> {
                         if (!ttsInitialized) {
-                            reportNotice("语音引擎正在初始化，请稍候再试")
+                            reportNotice(TtsUiMessage.NoticeExternalInit)
                             return@withLock
                         }
                         applyExternalTtsConfig()
@@ -259,22 +322,22 @@ class OfflineTtsManager(
     private fun initEmbeddedPiperLocked(voice: VoiceProfile): Boolean {
         val modelDir = ensureVoiceAssetsExtracted(voice)
         if (modelDir == null) {
-            _engineStatus.value = "未在 APK 中找到「${voice.shortLabel}」语音模型"
+            _engineStatus.value = TtsUiMessage.ModelMissing(voice)
             return false
         }
         val onnxFile = File(modelDir, voice.onnxFileName).takeIf { it.exists() }
             ?: modelDir.listFiles()?.firstOrNull { it.name.endsWith(".onnx") }
         val tokensFile = File(modelDir, voice.tokensFileName).takeIf { it.exists() }
             ?: File(modelDir, "tokens.txt")
-        val espeakDir = File(modelDir, "espeak-ng-data")
+        val espeakDir = File(destDirOrFallback(modelDir), "espeak-ng-data")
 
         if (onnxFile == null || !tokensFile.exists() || !isEspeakComplete(espeakDir)) {
-            _engineStatus.value = "Piper 语音模型文件不完整（${voice.shortLabel}）"
+            _engineStatus.value = TtsUiMessage.ModelIncomplete(voice)
             return false
         }
 
         return runCatching {
-            _engineStatus.value = "正在切换人声：${voice.detailLabel}..."
+            _engineStatus.value = TtsUiMessage.SwitchingVoice(voice)
             val vitsConfig = OfflineTtsVitsModelConfig(
                 model = onnxFile.absolutePath,
                 lexicon = "",
@@ -305,13 +368,15 @@ class OfflineTtsManager(
             loadedVoice = voice
             activeModelDir = modelDir
             _backendMode.value = TtsBackendMode.PIPER_EMBEDDED
-            _engineStatus.value = "已就绪 · ${voice.detailLabel} (${instance.sampleRate()}Hz)"
+            _engineStatus.value = TtsUiMessage.Ready(voice, instance.sampleRate())
             true
         }.getOrElse { err ->
-            _engineStatus.value = "内置 Piper-TTS 初始化失败：${err.localizedMessage ?: err.javaClass.simpleName}"
+            _engineStatus.value = TtsUiMessage.InitFailed(err.localizedMessage ?: err.javaClass.simpleName)
             false
         }
     }
+
+    private fun destDirOrFallback(dir: File): File = dir
 
     /**
      * 按需解包：公共 espeak-ng-data 仅解包一次，各人声 .onnx / .tokens.txt 仅在首次选用时解包
@@ -325,7 +390,7 @@ class OfflineTtsManager(
         val espeakDir = File(destDir, "espeak-ng-data")
         val espeakMarker = File(destDir, ".espeak_v4_ok")
         if (!espeakMarker.exists() || !isEspeakComplete(espeakDir)) {
-            _engineStatus.value = "正在初始化 Piper 离线音素词典..."
+            _engineStatus.value = TtsUiMessage.ExtractingEspeak
             copyAssetRecursively("$assetRoot/espeak-ng-data", espeakDir)
             if (isEspeakComplete(espeakDir)) {
                 espeakMarker.writeText("ok")
@@ -335,7 +400,7 @@ class OfflineTtsManager(
         // 解包选定人声的 .onnx 与 .tokens.txt
         val onnxDest = File(destDir, voice.onnxFileName)
         if (!onnxDest.exists() || onnxDest.length() < 1024 * 1024) {
-            _engineStatus.value = "正在载入人声：${voice.shortLabel}..."
+            _engineStatus.value = TtsUiMessage.ExtractingVoice(voice)
             copySingleAsset("$assetRoot/${voice.onnxFileName}", onnxDest)
         }
         val tokensDest = File(destDir, voice.tokensFileName)
@@ -437,17 +502,18 @@ class OfflineTtsManager(
                         ttsInitialized = true
                         applyExternalTtsConfig()
                         _backendMode.value = TtsBackendMode.PIPER_ENGINE_APP
-                        _engineStatus.value = "Piper-TTS 插件已连接：${piperEngine.label}"
+                        _engineStatus.value = TtsUiMessage.PluginConnected(piperEngine.label)
                     }
                 }, piperEngine.name)
             } else if (_allowSystemFallback.value) {
                 ttsInitialized = true
                 applyExternalTtsConfig()
                 _backendMode.value = TtsBackendMode.SYSTEM_FALLBACK
-                _engineStatus.value = "当前使用系统 TTS 兜底（手动点按朗读）"
+                _engineStatus.value = TtsUiMessage.SystemFallback
             } else {
                 ttsInitialized = false
                 _backendMode.value = TtsBackendMode.UNAVAILABLE
+                _engineStatus.value = TtsUiMessage.Unavailable
             }
         }
         systemOrPluginTts?.shutdown()
@@ -473,7 +539,7 @@ class OfflineTtsManager(
         }
     }
 
-    private fun reportNotice(msg: String) {
+    private fun reportNotice(msg: TtsUiMessage) {
         onStatusNotice?.invoke(msg)
     }
 }

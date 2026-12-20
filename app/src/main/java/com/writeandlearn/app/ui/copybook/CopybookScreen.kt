@@ -38,10 +38,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.writeandlearn.app.R
+import com.writeandlearn.app.data.db.BuiltInDeckLocalizer
 import com.writeandlearn.app.data.recognition.StylusStroke
+import com.writeandlearn.app.i18n.LocalAppLanguage
 import com.writeandlearn.app.ui.MainViewModel
 import com.writeandlearn.app.ui.components.FontPickerButton
 import com.writeandlearn.app.ui.components.PaperPickerButton
@@ -74,11 +79,15 @@ fun CopybookScreen(
     val strokeWidthPx by viewModel.strokeWidthPx.collectAsState()
     val traceAlpha by viewModel.traceAlpha.collectAsState()
 
+    val activeLanguage = LocalAppLanguage.current
+    val localizedContext = LocalContext.current
+
     var selectedIndex by remember(selectedDeckId, cards) {
         mutableIntStateOf(viewModel.resolveSavedCardIndex("copybook", cards))
     }
     val safeIndex = if (cards.isEmpty()) 0 else selectedIndex.coerceIn(0, cards.lastIndex)
-    val activeCard = cards.getOrNull(safeIndex)
+    val rawCard = cards.getOrNull(safeIndex)
+    val activeCard = rawCard?.let { BuiltInDeckLocalizer.localizeCard(it, activeLanguage, localizedContext) }
 
     LaunchedEffect(selectedDeckId, activeCard?.id, safeIndex) {
         if (activeCard != null) {
@@ -128,7 +137,9 @@ fun CopybookScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = activeCard?.let { "文章：${it.text}" } ?: "文章：请点击「导入文件」载入文章或电影台词",
+                            text = activeCard?.let {
+                                stringResource(R.string.copybook_header_format, it.text)
+                            } ?: stringResource(R.string.copybook_empty_header),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
@@ -155,11 +166,12 @@ fun CopybookScreen(
                         }
                     }
 
-                    // 第 2 行：中文释义
+                    // 第 2 行：通用释义
+                    val importHint = stringResource(R.string.copybook_import_hint)
                     Text(
-                        text = activeCard?.translation?.ifBlank { "支持导入 .txt / .csv / .srt 字幕 / .lrc / .json" }
-                            ?.let { "中文意思：$it" }
-                            ?: "支持导入 .txt / .csv / .srt 字幕 / .lrc / .json",
+                        text = activeCard?.translation?.takeIf { it.isNotBlank() }?.let {
+                            stringResource(R.string.meaning_label_format, it)
+                        } ?: importHint,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -196,7 +208,11 @@ fun CopybookScreen(
                         )
                         VerticalMiniDivider()
                         StyledActionPill(
-                            text = if (showSentenceDrawer) "收起" else "目录(${cards.size})",
+                            text = if (showSentenceDrawer) {
+                                stringResource(R.string.tool_collapse)
+                            } else {
+                                stringResource(R.string.tool_list_count, cards.size)
+                            },
                             themeStyle = toolbarThemeStyle,
                             compact = true,
                             selected = showSentenceDrawer,
@@ -204,7 +220,7 @@ fun CopybookScreen(
                             onClick = { showSentenceDrawer = !showSentenceDrawer }
                         )
                         StyledActionPill(
-                            text = "导入",
+                            text = stringResource(R.string.tool_import_short),
                             themeStyle = toolbarThemeStyle,
                             compact = true,
                             softTintBg = Color(0xFFE6F3F4),
@@ -221,7 +237,7 @@ fun CopybookScreen(
                             onClick = onOpenImport
                         )
                         StyledActionPill(
-                            text = if (showTraceGuide) "描红" else "临摹",
+                            text = stringResource(if (showTraceGuide) R.string.tool_guide_on else R.string.tool_guide_off),
                             themeStyle = toolbarThemeStyle,
                             compact = true,
                             selected = showTraceGuide,
@@ -244,7 +260,8 @@ fun CopybookScreen(
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                             verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            itemsIndexed(cards, key = { _, item -> item.id }) { index, card ->
+                            itemsIndexed(cards, key = { _, item -> item.id }) { index, rawItem ->
+                                val card = BuiltInDeckLocalizer.localizeCard(rawItem, activeLanguage, localizedContext)
                                 val isSelected = index == safeIndex
                                 Card(
                                     modifier = Modifier
@@ -253,7 +270,7 @@ fun CopybookScreen(
                                             selectedIndex = index
                                             strokes = emptyList()
                                             showSentenceDrawer = false
-                                            viewModel.saveCardProgress("copybook", card, index)
+                                            viewModel.saveCardProgress("copybook", rawItem, index)
                                         },
                                     shape = RoundedCornerShape(8.dp),
                                     colors = CardDefaults.cardColors(
@@ -283,7 +300,9 @@ fun CopybookScreen(
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 maxLines = 1,
                                                 overflow = TextOverflow.Ellipsis,
-                                                modifier = Modifier.padding(start = 10.dp)
+                                                modifier = Modifier
+                                                    .weight(0.55f, fill = false)
+                                                    .padding(start = 10.dp)
                                             )
                                         }
                                     }

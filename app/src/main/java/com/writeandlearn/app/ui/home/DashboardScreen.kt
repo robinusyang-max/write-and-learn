@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -38,13 +39,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.writeandlearn.app.R
+import com.writeandlearn.app.data.db.BuiltInDeckLocalizer
 import com.writeandlearn.app.data.db.DeckWithCount
+import com.writeandlearn.app.i18n.LocalAppLanguage
 import com.writeandlearn.app.ui.AppTab
 import com.writeandlearn.app.ui.MainViewModel
+import com.writeandlearn.app.ui.components.AutoSizeSingleLineText
 
 /**
  * 首页工作台（瘦身聚焦书架）：
@@ -81,11 +88,16 @@ fun DashboardScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "我的学习书架 (${visibleDecks.size})",
+                        text = stringResource(R.string.dashboard_title_format, visibleDecks.size),
                         style = MaterialTheme.typography.headlineMedium,
-                        color = MaterialTheme.colorScheme.onBackground
+                        color = MaterialTheme.colorScheme.onBackground,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(end = 8.dp)
                     )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                         if (reinforceCount > 0) {
                             Surface(
                                 shape = RoundedCornerShape(10.dp),
@@ -96,10 +108,11 @@ fun DashboardScreen(
                                     .clickable { viewModel.startReinforcementMode() }
                             ) {
                                 Text(
-                                    text = "错词强化 ($reinforceCount)",
+                                    text = stringResource(R.string.dashboard_reinforce_btn, reinforceCount),
                                     style = MaterialTheme.typography.labelLarge,
                                     fontWeight = FontWeight.SemiBold,
                                     color = Color(0xFF9A4D1F),
+                                    maxLines = 1,
                                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp)
                                 )
                             }
@@ -112,7 +125,10 @@ fun DashboardScreen(
                         ) {
                             Icon(Icons.Default.UploadFile, contentDescription = null, modifier = Modifier.size(17.dp))
                             Spacer(Modifier.width(5.dp))
-                            Text("导入学习库")
+                            Text(
+                                text = stringResource(R.string.dashboard_import_btn),
+                                maxLines = 1
+                            )
                         }
                     }
                 }
@@ -124,10 +140,10 @@ fun DashboardScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    StatCard("待新学", "$newCount", Color(0xFF1D4B75), Color(0xFFE4F0FB), Modifier.weight(1f))
-                    StatCard("复习到期", "$dueReviewCount", Color(0xFF1C5D4B), Color(0xFFE2F3EC), Modifier.weight(1f))
-                    StatCard("错词强化", "$reinforceCount", Color(0xFF9A4D1F), Color(0xFFFDF0E2), Modifier.weight(1f))
-                    StatCard("今日已练", "$todayCount", Color(0xFF455568), Color(0xFFEEF2F6), Modifier.weight(1f))
+                    StatCard(stringResource(R.string.stat_new), "$newCount", Color(0xFF1D4B75), Color(0xFFE4F0FB), Modifier.weight(1f))
+                    StatCard(stringResource(R.string.stat_due), "$dueReviewCount", Color(0xFF1C5D4B), Color(0xFFE2F3EC), Modifier.weight(1f))
+                    StatCard(stringResource(R.string.stat_reinforce), "$reinforceCount", Color(0xFF9A4D1F), Color(0xFFFDF0E2), Modifier.weight(1f))
+                    StatCard(stringResource(R.string.stat_today), "$todayCount", Color(0xFF455568), Color(0xFFEEF2F6), Modifier.weight(1f))
                 }
             }
 
@@ -147,9 +163,9 @@ fun DashboardScreen(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            Text("书架还是空的", style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(R.string.dashboard_empty_title), style = MaterialTheme.typography.titleMedium)
                             Text(
-                                text = "点击上方「导入学习库」选择 .json / .txt / .csv / .srt 文件即可开始练字",
+                                text = stringResource(R.string.dashboard_empty_desc),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -192,20 +208,27 @@ private fun StatCard(
     modifier: Modifier = Modifier
 ) {
     Surface(
-        modifier = modifier,
+        modifier = modifier.heightIn(min = 44.dp),
         shape = RoundedCornerShape(12.dp),
         color = Color.White,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 10.dp, vertical = 9.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text(
+            AutoSizeSingleLineText(
                 text = title,
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxFontSizeSp = 11.5f,
+                minFontSizeSp = 9.5f,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(end = 6.dp)
             )
             Surface(
                 shape = RoundedCornerShape(8.dp),
@@ -216,6 +239,7 @@ private fun StatCard(
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = accent,
+                    maxLines = 1,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                 )
             }
@@ -235,13 +259,18 @@ private fun CompactBookCard(
     onDelete: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val (categoryLabel, accent) = when (deck.category) {
-        "BASIC" -> "基础英语" to Color(0xFF1D4B75)
-        "BUSINESS" -> "商务英语" to Color(0xFF236B58)
-        "NCE" -> "新概念" to Color(0xFFB85D2B)
-        "MOVIE_AND_READING" -> "阅读影视" to Color(0xFF6B4C9A)
-        else -> "自定义" to Color(0xFF526075)
+    val activeLanguage = LocalAppLanguage.current
+    val localizedContext = LocalContext.current
+    val displayTitle = BuiltInDeckLocalizer.localizeDeckTitle(deck, activeLanguage, localizedContext)
+
+    val (categoryResId, accent) = when (deck.category) {
+        "BASIC" -> R.string.cat_basic_short to Color(0xFF1D4B75)
+        "BUSINESS" -> R.string.cat_business_short to Color(0xFF236B58)
+        "NCE" -> R.string.cat_nce_short to Color(0xFFB85D2B)
+        "MOVIE_AND_READING" -> R.string.cat_media_short to Color(0xFF6B4C9A)
+        else -> R.string.cat_custom_short to Color(0xFF526075)
     }
+    val categoryLabel = stringResource(categoryResId)
 
     Card(
         modifier = modifier,
@@ -267,13 +296,18 @@ private fun CompactBookCard(
                 ) {
                     Surface(
                         shape = RoundedCornerShape(5.dp),
-                        color = accent.copy(alpha = 0.11f)
+                        color = accent.copy(alpha = 0.11f),
+                        modifier = Modifier
+                            .weight(1f, fill = false)
+                            .padding(end = 6.dp)
                     ) {
                         Text(
                             text = categoryLabel,
                             fontSize = 10.5.sp,
                             fontWeight = FontWeight.Medium,
                             color = accent,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                         )
                     }
@@ -283,10 +317,11 @@ private fun CompactBookCard(
                             color = accent.copy(alpha = 0.14f)
                         ) {
                             Text(
-                                text = "内置",
+                                text = stringResource(R.string.deck_builtin_badge),
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = accent,
+                                maxLines = 1,
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                             )
                         }
@@ -294,7 +329,7 @@ private fun CompactBookCard(
                         IconButton(onClick = onDelete, modifier = Modifier.size(22.dp)) {
                             Icon(
                                 imageVector = Icons.Default.DeleteOutline,
-                                contentDescription = "删除学习库",
+                                contentDescription = stringResource(R.string.deck_delete_cd),
                                 modifier = Modifier.size(15.dp),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -303,7 +338,7 @@ private fun CompactBookCard(
                 }
 
                 Text(
-                    text = deck.title,
+                    text = displayTitle,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -313,9 +348,11 @@ private fun CompactBookCard(
                 )
 
                 Text(
-                    text = "${deck.totalCards} 条 · 到期 ${deck.dueCards}",
+                    text = stringResource(R.string.deck_count_format, deck.totalCards, deck.dueCards),
                     style = MaterialTheme.typography.bodySmall,
-                    color = accent
+                    color = accent,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
 
                 // 统一书房三色轻彩操作键（告别灰底）
@@ -324,7 +361,7 @@ private fun CompactBookCard(
                     horizontalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
                     MiniDeckAction(
-                        label = "描红",
+                        label = stringResource(R.string.deck_action_trace),
                         bgColor = Color(0xFFE4F0FB),
                         borderColor = Color(0xFFA8CCEC),
                         textColor = Color(0xFF1A4B7A),
@@ -332,7 +369,7 @@ private fun CompactBookCard(
                         modifier = Modifier.weight(1f)
                     )
                     MiniDeckAction(
-                        label = "听写",
+                        label = stringResource(R.string.deck_action_dictate),
                         bgColor = Color(0xFFE2F3EC),
                         borderColor = Color(0xFFA0D5C1),
                         textColor = Color(0xFF1C5D4B),
@@ -340,7 +377,7 @@ private fun CompactBookCard(
                         modifier = Modifier.weight(1f)
                     )
                     MiniDeckAction(
-                        label = "抄写",
+                        label = stringResource(R.string.deck_action_copy),
                         bgColor = Color(0xFFFDF0E2),
                         borderColor = Color(0xFFECC6A2),
                         textColor = Color(0xFF9A4D1F),
@@ -371,15 +408,15 @@ private fun MiniDeckAction(
             .clickable(onClick = onClick)
     ) {
         Box(
-            modifier = Modifier.padding(vertical = 6.dp),
+            modifier = Modifier.padding(horizontal = 3.dp, vertical = 6.dp),
             contentAlignment = Alignment.Center
         ) {
-            Text(
+            AutoSizeSingleLineText(
                 text = label,
-                fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = textColor,
-                maxLines = 1
+                maxFontSizeSp = 12f,
+                minFontSizeSp = 9.5f
             )
         }
     }

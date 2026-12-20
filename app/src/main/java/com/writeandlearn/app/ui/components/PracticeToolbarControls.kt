@@ -33,11 +33,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.annotation.StringRes
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.writeandlearn.app.R
 import com.writeandlearn.app.data.audio.VoiceProfile
 import com.writeandlearn.app.ui.theme.PracticeFontPreset
 
@@ -45,23 +48,27 @@ import com.writeandlearn.app.ui.theme.PracticeFontPreset
  * 三套可自由切换的按键配色方案（默认：书房三色轻彩胶囊）
  */
 enum class ToolbarThemeStyle(
-    val displayName: String,
-    val description: String,
+    @StringRes val shortNameResId: Int,
+    @StringRes val displayNameResId: Int,
+    @StringRes val descriptionResId: Int,
     val previewSwatches: List<Color>
 ) {
     STUDIO_TRI_COLOR(
-        displayName = "书房三色轻彩胶囊",
-        description = "朗读晴空蓝、字体青玉绿、页面暖杏金，清爽提神且不刺眼",
+        shortNameResId = R.string.theme_studio_short,
+        displayNameResId = R.string.theme_studio_full,
+        descriptionResId = R.string.theme_studio_desc,
         previewSwatches = listOf(Color(0xFFE4F0FB), Color(0xFFE2F3EC), Color(0xFFFDF0E2))
     ),
     APPLE_PURE_WHITE(
-        displayName = "极简纯白卡片 + 彩标",
-        description = "纯白纸上浮雕卡片配三色小图标，通透素雅（GoodNotes 风格）",
+        shortNameResId = R.string.theme_pure_short,
+        displayNameResId = R.string.theme_pure_full,
+        descriptionResId = R.string.theme_pure_desc,
         previewSwatches = listOf(Color(0xFFFFFFFF), Color(0xFF1D4B75), Color(0xFF236B58))
     ),
     INK_BLUE_BUSINESS(
-        displayName = "统一墨蓝深浅层次",
-        description = "朗读实心墨蓝突出重心，字体与页面浅冰蓝呼应，沉稳统一",
+        shortNameResId = R.string.theme_ink_short,
+        displayNameResId = R.string.theme_ink_full,
+        descriptionResId = R.string.theme_ink_desc,
         previewSwatches = listOf(Color(0xFF1D4B75), Color(0xFFEBF3FB), Color(0xFFFFFFFF))
     )
 }
@@ -171,7 +178,9 @@ fun SpeakWithVoiceButton(
     val spec = speakVisualSpec(themeStyle)
     val primary = MaterialTheme.colorScheme.primary
     val btnHeight = if (compact) 31.dp else 34.dp
-    val fontSize = if (compact) 12.5.sp else 13.5.sp
+    val fontSizeSp = if (compact) 12.5f else 13.5f
+    val speakLabel = stringResource(R.string.tool_speak)
+    val switchVoiceCd = stringResource(R.string.tool_switch_voice)
 
     Box {
         Surface(
@@ -193,16 +202,16 @@ fun SpeakWithVoiceButton(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.VolumeUp,
-                        contentDescription = "朗读",
+                        contentDescription = speakLabel,
                         modifier = Modifier.size(if (compact) 14.dp else 16.dp),
                         tint = spec.iconColor
                     )
-                    Text(
-                        text = "朗读",
-                        fontSize = fontSize,
+                    AutoSizeSingleLineText(
+                        text = speakLabel,
                         fontWeight = FontWeight.SemiBold,
                         color = spec.contentColor,
-                        maxLines = 1
+                        maxFontSizeSp = fontSizeSp,
+                        minFontSizeSp = 10.5f
                     )
                 }
 
@@ -223,7 +232,7 @@ fun SpeakWithVoiceButton(
                 ) {
                     Icon(
                         imageVector = Icons.Default.ArrowDropDown,
-                        contentDescription = "切换人声",
+                        contentDescription = switchVoiceCd,
                         modifier = Modifier.size(if (compact) 17.dp else 19.dp),
                         tint = spec.iconColor
                     )
@@ -281,7 +290,8 @@ fun FontPickerButton(
     val spec = fontVisualSpec(themeStyle, expanded)
     val primary = MaterialTheme.colorScheme.primary
     val btnHeight = if (compact) 31.dp else 34.dp
-    val fontSize = if (compact) 12.5.sp else 13.5.sp
+    val fontSizeSp = if (compact) 12.5f else 13.5f
+    val fontLabel = stringResource(R.string.tool_font)
 
     Box {
         Surface(
@@ -305,12 +315,12 @@ fun FontPickerButton(
                     modifier = Modifier.size(if (compact) 14.dp else 15.dp),
                     tint = spec.iconColor
                 )
-                Text(
-                    text = "字体",
-                    fontSize = fontSize,
+                AutoSizeSingleLineText(
+                    text = fontLabel,
                     fontWeight = FontWeight.SemiBold,
                     color = spec.contentColor,
-                    maxLines = 1
+                    maxFontSizeSp = fontSizeSp,
+                    minFontSizeSp = 10.5f
                 )
                 Icon(
                     imageVector = Icons.Default.ArrowDropDown,
@@ -372,13 +382,8 @@ fun PaperPickerButton(
     val spec = paperVisualSpec(themeStyle, expanded)
     val primary = MaterialTheme.colorScheme.primary
     val btnHeight = if (compact) 31.dp else 34.dp
-    val fontSize = if (compact) 12.5.sp else 13.5.sp
-    val paperChoices = listOf(
-        PaperBackgroundStyle.FOUR_LINE_ENGLISH to "四线三格",
-        PaperBackgroundStyle.RULED_LINE to "单横线",
-        PaperBackgroundStyle.DOT_GRID to "点阵纸",
-        PaperBackgroundStyle.BLANK to "纯白纸"
-    )
+    val fontSizeSp = if (compact) 12.5f else 13.5f
+    val paperLabel = stringResource(R.string.tool_paper)
 
     Box {
         Surface(
@@ -402,12 +407,12 @@ fun PaperPickerButton(
                     modifier = Modifier.size(if (compact) 13.5.dp else 15.dp),
                     tint = spec.iconColor
                 )
-                Text(
-                    text = "页面",
-                    fontSize = fontSize,
+                AutoSizeSingleLineText(
+                    text = paperLabel,
                     fontWeight = FontWeight.SemiBold,
                     color = spec.contentColor,
-                    maxLines = 1
+                    maxFontSizeSp = fontSizeSp,
+                    minFontSizeSp = 10.5f
                 )
                 Icon(
                     imageVector = Icons.Default.ArrowDropDown,
@@ -422,12 +427,12 @@ fun PaperPickerButton(
             expanded = expanded,
             onDismissRequest = { expanded = false }
         ) {
-            paperChoices.forEach { (style, label) ->
+            PaperBackgroundStyle.entries.forEach { style ->
                 val isSelected = style == selectedPaper
                 DropdownMenuItem(
                     text = {
                         Text(
-                            text = label,
+                            text = stringResource(style.labelResId),
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                             color = if (isSelected) primary else MaterialTheme.colorScheme.onSurface
@@ -519,12 +524,12 @@ fun StyledActionPill(
             horizontalArrangement = Arrangement.spacedBy(3.5.dp)
         ) {
             leadingIcon?.invoke(fgColor)
-            Text(
+            AutoSizeSingleLineText(
                 text = text,
-                fontSize = if (compact) 12.5.sp else 13.5.sp,
                 fontWeight = if (emphasized || selected || softTintBg != null) FontWeight.SemiBold else FontWeight.Medium,
                 color = fgColor,
-                maxLines = 1
+                maxFontSizeSp = if (compact) 12.5f else 13.5f,
+                minFontSizeSp = 10.5f
             )
         }
     }

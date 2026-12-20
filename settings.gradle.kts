@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PenEnglishLab"
+rootProject.name = "WriteAndLearn"
 include(":app")

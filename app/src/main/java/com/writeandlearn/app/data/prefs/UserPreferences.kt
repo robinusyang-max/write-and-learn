@@ -2,6 +2,7 @@ package com.writeandlearn.app.data.prefs
 
 import android.content.Context
 import com.writeandlearn.app.data.audio.VoiceProfile
+import com.writeandlearn.app.i18n.AppLanguage
 import com.writeandlearn.app.ui.AppTab
 import com.writeandlearn.app.ui.components.PaperBackgroundStyle
 import com.writeandlearn.app.ui.components.ToolbarThemeStyle
@@ -75,6 +76,13 @@ class UserPreferences(context: Context) {
         prefs.edit().putFloat(KEY_STROKE_WIDTH_PX, widthPx).apply()
     }
 
+    fun loadAppLanguage(): AppLanguage =
+        AppLanguage.fromPrefTag(prefs.getString(KEY_APP_LANGUAGE, null))
+
+    fun saveAppLanguage(language: AppLanguage) {
+        prefs.edit().putString(KEY_APP_LANGUAGE, language.prefTag).apply()
+    }
+
     // 记住上次关闭时停留的标签页
     fun loadLastTab(): AppTab {
         val saved = prefs.getString(KEY_LAST_TAB, null)
@@ -125,5 +133,6 @@ class UserPreferences(context: Context) {
         private const val KEY_STROKE_WIDTH_PX = "stroke_width_px"
         private const val KEY_LAST_TAB = "last_tab"
         private const val KEY_LAST_DECK_ID = "last_deck_id"
+        private const val KEY_APP_LANGUAGE = "app_language"
     }
 }

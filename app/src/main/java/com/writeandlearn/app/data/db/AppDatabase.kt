@@ -32,18 +32,31 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
-        private const val BUILTIN_HANDWRITING_TITLE = "英文字母、数字与常用符号专项练字帖（Aa–Zz & Symbols）"
+        // 保留 v4 老版本内置标题常量，仅用于识别并无损保留历史数据库记录与 FSRS 学习进度
+        private const val LEGACY_BUILTIN_HANDWRITING_TITLE = "英文字母、数字与常用符号专项练字帖（Aa–Zz & Symbols）"
         private const val BUILTIN_HANDWRITING_ASSET = "decks/builtin_alphabet_symbols_handwriting.json"
 
         /**
-         * 清理旧版本内置演示词库，并确保新版内置常驻练字模版已预置且不可删除
+         * 清理旧版本演示内置词库，并确保新版内置常驻练字帖已预置且不可删除。
+         * 关键保证：同时兼容 v4 旧中文标题与全部 7 语标题，绝不因切换语言误删或重复创建内置帖，100% 保留老 FSRS 进度。
          */
         suspend fun ensureBuiltInHandwritingDeck(context: Context, db: AppDatabase) = withContext(Dispatchers.IO) {
-            val deckDao = db.deckDao()
-            deckDao.deleteLegacyBuiltInDecksExcept(BUILTIN_HANDWRITING_TITLE)
+            BuiltInDeckLocalizer.ensureLoaded(context)
+            val knownTitles = BuiltInDeckLocalizer.getKnownBuiltInTitles(context) + LEGACY_BUILTIN_HANDWRITING_TITLE
 
-            val existing = deckDao.getBuiltInDecks().any { it.title == BUILTIN_HANDWRITING_TITLE }
-            if (existing) return@withContext
+            val deckDao = db.deckDao()
+            val builtIns = deckDao.getBuiltInDecks()
+            val matchedDeck = builtIns.firstOrNull { deck ->
+                deck.title in knownTitles
+            } ?: builtIns.firstOrNull { deck ->
+                deckDao.countCardsInDeck(deck.id) == 52
+            }
+
+            if (matchedDeck != null) {
+                // 仅清理其他过时的演示内置库，保留现有内置练字帖及其全部 52 条卡片 ID 与 FSRS 进度
+                deckDao.deleteLegacyBuiltInDecksExceptId(matchedDeck.id)
+                return@withContext
+            }
 
             val rawJson = runCatching {
                 context.assets.open(BUILTIN_HANDWRITING_ASSET).bufferedReader(Charsets.UTF_8).use { it.readText() }
@@ -54,12 +67,15 @@ abstract class AppDatabase : RoomDatabase() {
 
             val deckId = deckDao.insertDeck(
                 DeckEntity(
-                    title = parsed.title.ifBlank { BUILTIN_HANDWRITING_TITLE },
+                    title = parsed.title.ifBlank { LEGACY_BUILTIN_HANDWRITING_TITLE },
                     category = parsed.category ?: "BASIC",
                     description = parsed.description,
                     isBuiltIn = true
                 )
             )
+            // 先确保新帖落库后再清理任何历史遗留演示库
+            deckDao.deleteLegacyBuiltInDecksExceptId(deckId)
+
             val entities = parsed.items.map { item ->
                 StudyCardEntity(
                     deckId = deckId,

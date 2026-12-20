@@ -1,6 +1,8 @@
 package com.writeandlearn.app.data.recognition
 
+import android.content.Context
 import com.google.mlkit.common.model.DownloadConditions
+import com.writeandlearn.app.R
 import com.google.mlkit.common.model.RemoteModelManager
 import com.google.mlkit.vision.digitalink.DigitalInkRecognition
 import com.google.mlkit.vision.digitalink.DigitalInkRecognitionModel
@@ -46,6 +48,27 @@ data class CharDiffToken(
 )
 
 /**
+ * 结构化单词级差异描述（UI 层按当前语言动态渲染）
+ */
+sealed class WordDiffKind {
+    data object Match : WordDiffKind()
+    data class Missing(val expected: String) : WordDiffKind()
+    data class Extra(val recognized: String) : WordDiffKind()
+    data class Replace(val recognized: String, val expected: String, val confusable: Boolean) : WordDiffKind()
+
+    fun resolve(context: Context): String = when (this) {
+        Match -> context.getString(R.string.word_diff_match)
+        is Missing -> context.getString(R.string.word_diff_missing, expected)
+        is Extra -> context.getString(R.string.word_diff_extra, recognized)
+        is Replace -> if (confusable) {
+            context.getString(R.string.word_diff_replace_confusable, recognized, expected)
+        } else {
+            context.getString(R.string.word_diff_replace, recognized, expected)
+        }
+    }
+}
+
+/**
  * 单词级错误明细（帮助区分「手写识别偏差」还是「拼写错误」）
  */
 data class WordDiffSummary(
@@ -53,8 +76,57 @@ data class WordDiffSummary(
     val expectedWord: String,
     val isMatch: Boolean,
     val likelyHandwritingConfusion: Boolean,
-    val detailHint: String
+    val detailKind: WordDiffKind
 )
+
+/**
+ * 结构化诊断提示（UI 层按当前语言动态渲染）
+ */
+sealed class DiagnosisMessage {
+    data object EmptyStrokes : DiagnosisMessage()
+    data object ExactMatch : DiagnosisMessage()
+    data object BlankRecognized : DiagnosisMessage()
+    data object ConfusionOnly : DiagnosisMessage()
+    data class VeryClose(val percent: Int) : DiagnosisMessage()
+    data object DiffDetected : DiagnosisMessage()
+    data object ManualOverrideCorrect : DiagnosisMessage()
+
+    fun resolve(context: Context): String = when (this) {
+        EmptyStrokes -> context.getString(R.string.diag_hint_empty_strokes)
+        ExactMatch -> context.getString(R.string.diag_hint_exact)
+        BlankRecognized -> context.getString(R.string.diag_hint_blank_rec)
+        ConfusionOnly -> context.getString(R.string.diag_hint_confusion)
+        is VeryClose -> context.getString(R.string.diag_hint_close, percent)
+        DiffDetected -> context.getString(R.string.diag_hint_diff)
+        ManualOverrideCorrect -> context.getString(R.string.diag_hint_manual_override)
+    }
+}
+
+/**
+ * 结构化离线模型状态（UI 层按当前语言动态渲染）
+ */
+sealed class RecognizerModelStatus {
+    data object Checking : RecognizerModelStatus()
+    data object IdentifierNotFound : RecognizerModelStatus()
+    data object Ready : RecognizerModelStatus()
+    data object NeedDownload : RecognizerModelStatus()
+    data object CheckFailed : RecognizerModelStatus()
+    data object Downloading : RecognizerModelStatus()
+    data class DownloadFailed(val detail: String?) : RecognizerModelStatus()
+
+    fun resolve(context: Context): String = when (this) {
+        Checking -> context.getString(R.string.mlkit_checking)
+        IdentifierNotFound -> context.getString(R.string.mlkit_no_id)
+        Ready -> context.getString(R.string.mlkit_ready)
+        NeedDownload -> context.getString(R.string.mlkit_need_download)
+        CheckFailed -> context.getString(R.string.mlkit_check_failed)
+        Downloading -> context.getString(R.string.mlkit_downloading)
+        is DownloadFailed -> context.getString(
+            R.string.mlkit_download_failed,
+            detail ?: context.getString(R.string.mlkit_no_network)
+        )
+    }
+}
 
 /**
  * 拼写逐字比对结果
@@ -68,7 +140,7 @@ data class SpellingCheckResult(
     val recognizedDiff: List<CharDiffToken> = emptyList(),
     val expectedDiff: List<CharDiffToken> = emptyList(),
     val wordDiffs: List<WordDiffSummary> = emptyList(),
-    val diagnosisHint: String = "",
+    val diagnosisMessage: DiagnosisMessage = DiagnosisMessage.DiffDetected,
     val isLikelyRecognitionError: Boolean = false,
     val isUserOverriddenCorrect: Boolean = false
 )
@@ -78,8 +150,8 @@ data class SpellingCheckResult(
  */
 class HandwritingRecognizer {
 
-    private val _modelState = MutableStateFlow("正在检测离线手写识别模型...")
-    val modelState: StateFlow<String> = _modelState.asStateFlow()
+    private val _modelState = MutableStateFlow<RecognizerModelStatus>(RecognizerModelStatus.Checking)
+    val modelState: StateFlow<RecognizerModelStatus> = _modelState.asStateFlow()
 
     private val _isModelReady = MutableStateFlow(false)
     val isModelReady: StateFlow<Boolean> = _isModelReady.asStateFlow()
@@ -96,7 +168,7 @@ class HandwritingRecognizer {
             DigitalInkRecognitionModelIdentifier.fromLanguageTag("en-US")
         }.getOrNull()
         if (identifier == null) {
-            _modelState.value = "未找到 en-US 识别模型标识"
+            _modelState.value = RecognizerModelStatus.IdentifierNotFound
             return
         }
         val builtModel = DigitalInkRecognitionModel.builder(identifier).build()
@@ -110,29 +182,29 @@ class HandwritingRecognizer {
             .addOnSuccessListener { downloaded ->
                 if (downloaded) {
                     _isModelReady.value = true
-                    _modelState.value = "离线英文手写模型已就绪（en-US）"
+                    _modelState.value = RecognizerModelStatus.Ready
                 } else {
-                    _modelState.value = "首次使用需联网下载约 20MB 离线英文模型..."
+                    _modelState.value = RecognizerModelStatus.NeedDownload
                     downloadModel()
                 }
             }
             .addOnFailureListener {
-                _modelState.value = "离线模型检测失败，请在设置中手动重试"
+                _modelState.value = RecognizerModelStatus.CheckFailed
             }
     }
 
     fun downloadModel() {
         val targetModel = model ?: return
-        _modelState.value = "正在下载离线英文识别模型..."
+        _modelState.value = RecognizerModelStatus.Downloading
         RemoteModelManager.getInstance()
             .download(targetModel, DownloadConditions.Builder().build())
             .addOnSuccessListener {
                 _isModelReady.value = true
-                _modelState.value = "离线英文手写模型已就绪（en-US）"
+                _modelState.value = RecognizerModelStatus.Ready
             }
             .addOnFailureListener { e ->
                 _isModelReady.value = false
-                _modelState.value = "模型下载失败（离线时仍可正常描红练字）：${e.localizedMessage ?: "无网络"}"
+                _modelState.value = RecognizerModelStatus.DownloadFailed(e.localizedMessage)
             }
     }
 
@@ -151,7 +223,7 @@ class HandwritingRecognizer {
                 targetText = targetText,
                 isMatch = false,
                 similarity = 0f,
-                diagnosisHint = "未检测到有效手写笔迹，请先在下方纸面书写后再判卷"
+                diagnosisMessage = DiagnosisMessage.EmptyStrokes
             )
         }
 
@@ -188,12 +260,12 @@ class HandwritingRecognizer {
             wordDiffs.filter { !it.isMatch }.all { it.likelyHandwritingConfusion }
         val likelyRecError = !isMatch && (hasConfusionOnly || similarity >= 0.82f)
 
-        val diagnosisHint = when {
-            isMatch -> "拼写完全正确！"
-            topText.isBlank() -> "手写未能识别出文字（可能是笔迹过连或过小），请对照标准答案自查，或点「我其实写对了」"
-            hasConfusionOnly -> "差异处均为常见手写易混字母（如 a/o、n/m、l/i、r/n 等），很可能是手写识别误差，请对照你的笔迹核对"
-            similarity >= 0.82f -> "整体非常接近（相似度 ${(similarity * 100).toInt()}%），请看下方红字处，确认是笔迹识别误差还是漏/错字母"
-            else -> "请查看下方红字标出的差异位置，对照确认是连笔识别偏差还是拼写错误"
+        val diagnosisMessage = when {
+            isMatch -> DiagnosisMessage.ExactMatch
+            topText.isBlank() -> DiagnosisMessage.BlankRecognized
+            hasConfusionOnly -> DiagnosisMessage.ConfusionOnly
+            similarity >= 0.82f -> DiagnosisMessage.VeryClose((similarity * 100).toInt())
+            else -> DiagnosisMessage.DiffDetected
         }
 
         return SpellingCheckResult(
@@ -205,7 +277,7 @@ class HandwritingRecognizer {
             recognizedDiff = recDiff,
             expectedDiff = expDiff,
             wordDiffs = wordDiffs,
-            diagnosisHint = diagnosisHint,
+            diagnosisMessage = diagnosisMessage,
             isLikelyRecognitionError = likelyRecError
         )
     }
@@ -269,19 +341,22 @@ class HandwritingRecognizer {
             val r = recWords.getOrNull(idx).orEmpty()
             val e = expWords.getOrNull(idx).orEmpty()
             if (r == e) {
-                list.add(WordDiffSummary(r, e, isMatch = true, likelyHandwritingConfusion = false, detailHint = "正确"))
+                list.add(WordDiffSummary(r, e, isMatch = true, likelyHandwritingConfusion = false, detailKind = WordDiffKind.Match))
             } else if (r.isEmpty()) {
-                list.add(WordDiffSummary("", e, isMatch = false, likelyHandwritingConfusion = false, detailHint = "漏写「$e」"))
+                list.add(WordDiffSummary("", e, isMatch = false, likelyHandwritingConfusion = false, detailKind = WordDiffKind.Missing(e)))
             } else if (e.isEmpty()) {
-                list.add(WordDiffSummary(r, "", isMatch = false, likelyHandwritingConfusion = false, detailHint = "多出「$r」"))
+                list.add(WordDiffSummary(r, "", isMatch = false, likelyHandwritingConfusion = false, detailKind = WordDiffKind.Extra(r)))
             } else {
                 val confusable = isLikelyVisualConfusion(r, e)
-                val hint = if (confusable) {
-                    "「$r」→ 应为「$e」（易混笔迹）"
-                } else {
-                    "「$r」→ 应为「$e」"
-                }
-                list.add(WordDiffSummary(r, e, isMatch = false, likelyHandwritingConfusion = confusable, detailHint = hint))
+                list.add(
+                    WordDiffSummary(
+                        recognizedWord = r,
+                        expectedWord = e,
+                        isMatch = false,
+                        likelyHandwritingConfusion = confusable,
+                        detailKind = WordDiffKind.Replace(r, e, confusable)
+                    )
+                )
             }
         }
         return list

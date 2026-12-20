@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.UploadFile
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
@@ -53,14 +54,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.writeandlearn.app.R
 import com.writeandlearn.app.data.audio.VoiceProfile
+import com.writeandlearn.app.i18n.AppLanguage
 import com.writeandlearn.app.ui.MainViewModel
 import com.writeandlearn.app.ui.components.ToolbarThemeStyle
 import com.writeandlearn.app.ui.theme.PracticeFontPreset
+import java.util.Locale
 
 /**
  * 极简居中单栏设置页（最大宽度 680dp）：
@@ -71,6 +76,9 @@ import com.writeandlearn.app.ui.theme.PracticeFontPreset
 @Composable
 fun SettingsScreen(
     viewModel: MainViewModel,
+    selectedLanguage: AppLanguage,
+    resolvedSystemLanguage: AppLanguage,
+    onOpenLanguagePicker: () -> Unit,
     onOpenImport: () -> Unit
 ) {
     val fontPreset by viewModel.fontPreset.collectAsState()
@@ -99,7 +107,7 @@ fun SettingsScreen(
         ) {
             // 卡片 1：书写与外观
             item {
-                CleanSettingsCard(title = "书写与外观") {
+                CleanSettingsCard(title = stringResource(R.string.settings_card_writing)) {
                     // 仅 S Pen 书写
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -107,9 +115,12 @@ fun SettingsScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "仅 S Pen 书写（防手掌误触）",
+                            text = stringResource(R.string.settings_stylus_only),
                             style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(end = 12.dp)
                         )
                         Switch(checked = stylusOnly, onCheckedChange = { viewModel.setStylusOnly(it) })
                     }
@@ -119,7 +130,7 @@ fun SettingsScreen(
                     // 按键配色方案（3 枚轻巧胶囊）
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            text = "按键配色方案",
+                            text = stringResource(R.string.settings_theme_label),
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -127,15 +138,10 @@ fun SettingsScreen(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            val shortNames = mapOf(
-                                ToolbarThemeStyle.STUDIO_TRI_COLOR to "书房轻彩",
-                                ToolbarThemeStyle.APPLE_PURE_WHITE to "极简纯白",
-                                ToolbarThemeStyle.INK_BLUE_BUSINESS to "商务墨蓝"
-                            )
                             ToolbarThemeStyle.entries.forEach { style ->
                                 val isSelected = toolbarThemeStyle == style
                                 SelectableColorChip(
-                                    label = shortNames[style] ?: style.displayName,
+                                    label = stringResource(style.shortNameResId),
                                     swatches = style.previewSwatches,
                                     selected = isSelected,
                                     onClick = { viewModel.setToolbarThemeStyle(style) }
@@ -153,9 +159,12 @@ fun SettingsScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "默认练字字体",
+                            text = stringResource(R.string.settings_default_font),
                             style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(end = 12.dp)
                         )
                         Box {
                             val currentFamily = remember(fontPreset) { fontPreset.resolveFontFamily(context) }
@@ -222,12 +231,105 @@ fun SettingsScreen(
                             }
                         }
                     }
+
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+                    // 界面语言（双入口共用 LanguagePickerDialog，配色随 3 套 ToolbarThemeStyle 自动映射）
+                    val (langBg, langBorder, langIcon, langText) = when (toolbarThemeStyle) {
+                        ToolbarThemeStyle.STUDIO_TRI_COLOR -> listOf(
+                            Color(0xFFE4F0FB), Color(0xFF9AC4E9), Color(0xFF1A4B7A), Color(0xFF1A4B7A)
+                        )
+                        ToolbarThemeStyle.APPLE_PURE_WHITE -> listOf(
+                            Color(0xFFFFFFFF), Color(0xFFDCE3EA), Color(0xFF1D4B75), Color(0xFF1E242B)
+                        )
+                        ToolbarThemeStyle.INK_BLUE_BUSINESS -> listOf(
+                            Color(0xFFEBF3FB), Color(0xFFB5D0EB), Color(0xFF1D4B75), Color(0xFF1D4B75)
+                        )
+                    }
+                    val activeLangDisplay = if (selectedLanguage == AppLanguage.SYSTEM) {
+                        resolvedSystemLanguage.nativeName
+                    } else {
+                        selectedLanguage.nativeName
+                    }
+                    val langSubtitle = if (selectedLanguage == AppLanguage.SYSTEM) {
+                        stringResource(R.string.lang_current_system_format, resolvedSystemLanguage.nativeName)
+                    } else {
+                        stringResource(R.string.lang_current_format, selectedLanguage.nativeName)
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(end = 12.dp),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.Language,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(17.dp),
+                                    tint = MaterialTheme.colorScheme.primary
+                                )
+                                Text(
+                                    text = stringResource(R.string.lang_setting_title),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                            Text(
+                                text = langSubtitle,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+
+                        Surface(
+                            shape = RoundedCornerShape(10.dp),
+                            color = langBg,
+                            border = BorderStroke(1.dp, langBorder),
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(10.dp))
+                                .clickable(onClick = onOpenLanguagePicker)
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(start = 12.dp, end = 6.dp, top = 7.dp, bottom = 7.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Text(
+                                    text = activeLangDisplay,
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = langText,
+                                    maxLines = 1
+                                )
+                                Icon(
+                                    imageVector = Icons.Default.ArrowDropDown,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp),
+                                    tint = langIcon
+                                )
+                            }
+                        }
+                    }
                 }
             }
 
             // 卡片 2：语音朗读
             item {
-                CleanSettingsCard(title = "语音朗读") {
+                CleanSettingsCard(title = stringResource(R.string.settings_card_audio)) {
                     // 人声选择 + 试听
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -281,15 +383,16 @@ fun SettingsScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Filled.VolumeUp,
-                                    contentDescription = "试听",
+                                    contentDescription = stringResource(R.string.settings_preview_btn),
                                     modifier = Modifier.size(16.dp),
                                     tint = Color.White
                                 )
                                 Text(
-                                    text = "试听",
+                                    text = stringResource(R.string.settings_preview_btn),
                                     style = MaterialTheme.typography.labelLarge,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Color.White
+                                    color = Color.White,
+                                    maxLines = 1
                                 )
                             }
                         }
@@ -304,9 +407,15 @@ fun SettingsScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text("朗读语速", style = MaterialTheme.typography.titleSmall)
                             Text(
-                                text = String.format("%.2fx", speechRate),
+                                text = stringResource(R.string.settings_speech_rate),
+                                style = MaterialTheme.typography.titleSmall,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .padding(end = 12.dp)
+                            )
+                            Text(
+                                text = String.format(Locale.US, "%.2fx", speechRate),
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.primary
@@ -326,12 +435,14 @@ fun SettingsScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = ttsStatus,
+                            text = ttsStatus.resolve(context),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f)
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(end = 8.dp)
                         )
                         Row(
                             modifier = Modifier
@@ -341,9 +452,10 @@ fun SettingsScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "高级",
+                                text = stringResource(R.string.settings_advanced),
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.primary
+                                color = MaterialTheme.colorScheme.primary,
+                                maxLines = 1
                             )
                             Icon(
                                 imageVector = if (showAdvancedAudio) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
@@ -367,7 +479,13 @@ fun SettingsScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text("系统 TTS 兜底", style = MaterialTheme.typography.bodyMedium)
+                                Text(
+                                    text = stringResource(R.string.settings_system_tts),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .padding(end = 12.dp)
+                                )
                                 Switch(
                                     checked = allowSystemFallback,
                                     onCheckedChange = { viewModel.setAllowSystemTtsFallback(it) }
@@ -382,7 +500,10 @@ fun SettingsScreen(
                                     shape = RoundedCornerShape(9.dp),
                                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
                                 ) {
-                                    Text("重新检测语音引擎")
+                                    Text(
+                                        text = stringResource(R.string.settings_recheck_tts),
+                                        maxLines = 1
+                                    )
                                 }
                             }
                         }
@@ -392,29 +513,39 @@ fun SettingsScreen(
 
             // 卡片 3：手写识别与学习库
             item {
-                CleanSettingsCard(title = "手写识别与学习库") {
+                CleanSettingsCard(title = stringResource(R.string.settings_card_recognition)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text("离线英文手写识别", style = MaterialTheme.typography.titleSmall)
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(end = 12.dp),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
                             Text(
-                                text = modelState,
+                                text = stringResource(R.string.settings_mlkit_title),
+                                style = MaterialTheme.typography.titleSmall
+                            )
+                            Text(
+                                text = modelState.resolve(context),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
-                        Spacer(Modifier.width(10.dp))
                         OutlinedButton(
                             onClick = { viewModel.recognizer.downloadModel() },
                             shape = RoundedCornerShape(9.dp),
                             contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
                         ) {
-                            Text("检查更新")
+                            Text(
+                                text = stringResource(R.string.settings_check_update),
+                                maxLines = 1
+                            )
                         }
                     }
 
@@ -425,7 +556,13 @@ fun SettingsScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("本地教材文库", style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            text = stringResource(R.string.settings_local_library),
+                            style = MaterialTheme.typography.titleSmall,
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(end = 12.dp)
+                        )
                         Button(
                             onClick = onOpenImport,
                             shape = RoundedCornerShape(10.dp),
@@ -434,7 +571,10 @@ fun SettingsScreen(
                         ) {
                             Icon(Icons.Default.UploadFile, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("导入学习库")
+                            Text(
+                                text = stringResource(R.string.dashboard_import_btn),
+                                maxLines = 1
+                            )
                         }
                     }
                 }

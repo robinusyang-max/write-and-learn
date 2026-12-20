@@ -79,4 +79,38 @@ class TextImportParserTest {
         assertEquals("", result.items[0].phonetic)
         assertEquals("", result.items[0].exampleSentence)
     }
+
+    @Test
+    fun parseNonChineseBilingualSrtSubtitles() {
+        val srtFr = """
+            1
+            00:00:01,000 --> 00:00:03,000
+            Practice makes progress.
+            La pratique mène au progrès.
+
+            2
+            00:00:04,000 --> 00:00:06,500
+            Für einen klaren Geist.
+            For a clear mind.
+        """.trimIndent()
+
+        val (_, frDeItems) = TextImportParser.parse(srtFr, "movie.srt")
+        assertEquals(2, frDeItems.size)
+        assertEquals("Practice makes progress.", frDeItems[0].text)
+        assertEquals("La pratique mène au progrès.", frDeItems[0].translation)
+        assertEquals("For a clear mind.", frDeItems[1].text)
+        assertEquals("Für einen klaren Geist.", frDeItems[1].translation)
+
+        val srtHi = """
+            1
+            00:00:01,000 --> 00:00:03,000
+            Stay curious every day.
+            हर दिन जिज्ञासु बने रहें।
+        """.trimIndent()
+
+        val (_, hiItems) = TextImportParser.parse(srtHi, "hindi.srt")
+        assertEquals(1, hiItems.size)
+        assertEquals("Stay curious every day.", hiItems[0].text)
+        assertTrue(hiItems[0].translation.contains("जिज्ञासु"))
+    }
 }

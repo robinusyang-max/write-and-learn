@@ -1,5 +1,7 @@
 package com.writeandlearn.app.domain.fsrs
 
+import androidx.annotation.StringRes
+import com.writeandlearn.app.R
 import kotlin.math.exp
 import kotlin.math.ln
 import kotlin.math.max
@@ -14,26 +16,30 @@ import kotlin.math.roundToInt
  * GOOD:  良好 / 正常写出，按科学记忆曲线推进
  * EASY:  简单 / 脱口而出且书写流畅，拉长复习间隔
  */
-enum class ReviewRating(val value: Int, val label: String) {
-    AGAIN(1, "忘记·强化"),
-    HARD(2, "困难"),
-    GOOD(3, "良好"),
-    EASY(4, "简单")
+enum class ReviewRating(val value: Int, @StringRes val labelResId: Int) {
+    AGAIN(1, R.string.fsrs_again),
+    HARD(2, R.string.fsrs_hard),
+    GOOD(3, R.string.fsrs_good),
+    EASY(4, R.string.fsrs_easy)
 }
 
 /**
  * 卡片记忆状态机
  */
-enum class CardState(val code: Int, val label: String) {
-    NEW(0, "新学"),
-    LEARNING(1, "初学强化"),
-    REVIEW(2, "科学复习"),
-    RELEARNING(3, "错词强化");
+enum class CardState(val code: Int, @StringRes val labelResId: Int) {
+    NEW(0, R.string.fsrs_state_new),
+    LEARNING(1, R.string.fsrs_state_learning),
+    REVIEW(2, R.string.fsrs_state_review),
+    RELEARNING(3, R.string.fsrs_state_relearning);
 
     companion object {
         fun fromCode(code: Int): CardState = entries.firstOrNull { it.code == code } ?: NEW
     }
 }
+
+enum class IntervalUnit { MINUTES, HOURS, DAYS }
+
+data class IntervalPreview(val amount: Int, val unit: IntervalUnit)
 
 /**
  * 卡片当前 FSRS 记忆参数快照
@@ -177,16 +183,28 @@ object FsrsScheduler {
     }
 
     /**
-     * 预览四个按钮对应的下次复习友好文案（如 "10分钟后" / "3天后"）
+     * 计算四个按钮对应的下次复习紧凑时间结构（供 UI 层按当前语言格式化为 10m / 10分 / 10 Min 等）
      */
-    fun previewIntervalLabel(card: FsrsCardSnapshot, rating: ReviewRating, nowMs: Long = System.currentTimeMillis()): String {
+    fun previewInterval(card: FsrsCardSnapshot, rating: ReviewRating, nowMs: Long = System.currentTimeMillis()): IntervalPreview {
         val result = schedule(card, rating, nowMs)
         val diffMs = max(0L, result.nextDueAtMs - nowMs)
         val minutes = (diffMs / MILLIS_PER_MINUTE).toInt()
         return when {
-            minutes < 60 -> "${max(1, minutes)}分钟"
-            minutes < 60 * 24 -> "${(minutes / 60.0).roundToInt()}小时"
-            else -> "${max(1, result.intervalDays.roundToInt())}天"
+            minutes < 60 -> IntervalPreview(max(1, minutes), IntervalUnit.MINUTES)
+            minutes < 60 * 24 -> IntervalPreview((minutes / 60.0).roundToInt(), IntervalUnit.HOURS)
+            else -> IntervalPreview(max(1, result.intervalDays.roundToInt()), IntervalUnit.DAYS)
+        }
+    }
+
+    /**
+     * 预览四个按钮对应的下次复习英文紧凑标签（无 Context 时使用，如 "10m" / "2h" / "3d"）
+     */
+    fun previewIntervalLabel(card: FsrsCardSnapshot, rating: ReviewRating, nowMs: Long = System.currentTimeMillis()): String {
+        val preview = previewInterval(card, rating, nowMs)
+        return when (preview.unit) {
+            IntervalUnit.MINUTES -> "${preview.amount}m"
+            IntervalUnit.HOURS -> "${preview.amount}h"
+            IntervalUnit.DAYS -> "${preview.amount}d"
         }
     }
 

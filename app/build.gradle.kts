@@ -1,5 +1,3 @@
-import java.util.Properties
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -7,12 +5,14 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
-val releaseKeystorePropsFile = rootProject.file("../public-signing/keystore.properties")
-val releaseKeystoreProps = Properties().apply {
-    if (releaseKeystorePropsFile.exists()) {
-        releaseKeystorePropsFile.inputStream().use { load(it) }
-    }
-}
+val releaseStoreFilePath: String? = System.getenv("WAL_SIGNING_STORE_FILE")
+    ?: (findProperty("wal.signing.storeFile") as String?)
+val releaseStorePassword: String? = System.getenv("WAL_SIGNING_STORE_PASSWORD")
+    ?: (findProperty("wal.signing.storePassword") as String?)
+val releaseKeyAlias: String? = System.getenv("WAL_SIGNING_KEY_ALIAS")
+    ?: (findProperty("wal.signing.keyAlias") as String?)
+val releaseKeyPassword: String? = System.getenv("WAL_SIGNING_KEY_PASSWORD")
+    ?: (findProperty("wal.signing.keyPassword") as String?)
 
 android {
     namespace = "com.writeandlearn.app"
@@ -23,8 +23,8 @@ android {
         // Galaxy Tab S9 FE 出厂 Android 13 (API 33)，兼容 Android 9+ (API 28)
         minSdk = 28
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
 
         ndk {
             abiFilters += listOf("arm64-v8a")
@@ -37,12 +37,18 @@ android {
     }
 
     signingConfigs {
-        if (releaseKeystorePropsFile.exists()) {
+        val storePath = releaseStoreFilePath
+        if (!storePath.isNullOrBlank() &&
+            !releaseStorePassword.isNullOrBlank() &&
+            !releaseKeyAlias.isNullOrBlank() &&
+            !releaseKeyPassword.isNullOrBlank() &&
+            file(storePath).exists()
+        ) {
             create("release") {
-                storeFile = file(releaseKeystoreProps.getProperty("storeFile"))
-                storePassword = releaseKeystoreProps.getProperty("storePassword")
-                keyAlias = releaseKeystoreProps.getProperty("keyAlias")
-                keyPassword = releaseKeystoreProps.getProperty("keyPassword")
+                storeFile = file(storePath)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
             }
         }
     }

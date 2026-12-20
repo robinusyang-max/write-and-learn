@@ -1,9 +1,13 @@
 package com.writeandlearn.app
 
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.viewModels
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,8 +15,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ExitToApp
@@ -20,6 +26,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Article
 import androidx.compose.material.icons.outlined.Create
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.RecordVoiceOver
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.HorizontalDivider
@@ -29,6 +36,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,32 +47,69 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import androidx.lifecycle.viewmodel.compose.viewModel
+import com.writeandlearn.app.i18n.AppLanguage
+import com.writeandlearn.app.i18n.LocalAppLanguage
+import com.writeandlearn.app.i18n.createLocalizedConfigPair
 import com.writeandlearn.app.ui.AppTab
 import com.writeandlearn.app.ui.MainViewModel
+import com.writeandlearn.app.ui.components.AutoSizeSingleLineText
 import com.writeandlearn.app.ui.components.ImportDeckDialog
+import com.writeandlearn.app.ui.components.LanguagePickerDialog
 import com.writeandlearn.app.ui.copybook.CopybookScreen
 import com.writeandlearn.app.ui.dictation.DictationScreen
 import com.writeandlearn.app.ui.home.DashboardScreen
 import com.writeandlearn.app.ui.settings.SettingsScreen
-import com.writeandlearn.app.ui.theme.PenEnglishLabTheme
+import com.writeandlearn.app.ui.theme.WriteAndLearnTheme
 import com.writeandlearn.app.ui.tracing.TracingScreen
 
 class MainActivity : ComponentActivity() {
 
+    private val mainViewModel: MainViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableFullImmersiveScreen()
+        mainViewModel.syncPlatformAppLanguage(this)
         setContent {
-            PenEnglishLabTheme {
-                PenEnglishLabApp(onExitApp = { finishAffinity() })
+            val selectedLanguage by mainViewModel.appLanguage.collectAsState()
+            val systemLocaleRevision by mainViewModel.systemLocaleRevision.collectAsState()
+            val effectiveLanguage = remember(selectedLanguage, systemLocaleRevision) {
+                AppLanguage.resolveEffective(selectedLanguage, this@MainActivity)
+            }
+            val (localizedContext, localizedConfig) = remember(effectiveLanguage, systemLocaleRevision) {
+                createLocalizedConfigPair(this@MainActivity, effectiveLanguage)
+            }
+
+            CompositionLocalProvider(
+                LocalContext provides localizedContext,
+                LocalConfiguration provides localizedConfig,
+                LocalAppLanguage provides effectiveLanguage
+            ) {
+                WriteAndLearnTheme {
+                    WriteAndLearnApp(
+                        onExitApp = { finishAffinity() },
+                        viewModel = mainViewModel,
+                        onSelectLanguage = { lang ->
+                            mainViewModel.setAppLanguage(lang, this@MainActivity)
+                        }
+                    )
+                }
             }
         }
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        mainViewModel.onSystemConfigurationChanged(this)
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -86,15 +131,24 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun PenEnglishLabApp(
+fun WriteAndLearnApp(
     onExitApp: () -> Unit,
-    viewModel: MainViewModel = viewModel()
+    viewModel: MainViewModel,
+    onSelectLanguage: (AppLanguage) -> Unit
 ) {
     val selectedTab by viewModel.selectedTab.collectAsState()
     val statusBanner by viewModel.statusBanner.collectAsState()
+    val selectedLanguage by viewModel.appLanguage.collectAsState()
+    val systemLocaleRevision by viewModel.systemLocaleRevision.collectAsState()
+    val localizedContext = LocalContext.current
+    val effectiveLanguage = LocalAppLanguage.current
+    val resolvedSystemLanguage = remember(systemLocaleRevision) {
+        AppLanguage.detectSystemLanguage(localizedContext)
+    }
 
     var showImportDialog by remember { mutableStateOf(false) }
     var importDefaultCategory by remember { mutableStateOf("CUSTOM") }
+    var showLanguageDialog by remember { mutableStateOf(false) }
 
     val openImport: (String) -> Unit = { category ->
         importDefaultCategory = category
@@ -114,17 +168,21 @@ fun PenEnglishLabApp(
         color = MaterialTheme.colorScheme.background
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
-            // 顶部极简导航栏（首页 / 描红 / 听写 / 文章 / 设置 / 退出）
+            // 方案 A 全局顶栏：[5 等宽主 Tab] | [语言 52dp] [退出 54dp]
             TopIconNavBar(
                 selectedTab = selectedTab,
                 navItems = navItems,
+                effectiveLanguage = effectiveLanguage,
+                isLanguageDialogOpen = showLanguageDialog,
                 onSelectTab = { viewModel.selectTab(it) },
+                onOpenLanguagePicker = { showLanguageDialog = true },
                 onExitApp = onExitApp
             )
 
             // 全局提示条（导入结果 / 语音状态提示）
-            AnimatedVisibility(visible = !statusBanner.isNullOrBlank()) {
-                statusBanner?.let { message ->
+            AnimatedVisibility(visible = statusBanner != null) {
+                statusBanner?.let { banner ->
+                    val message = banner.resolve(localizedContext)
                     Surface(
                         color = MaterialTheme.colorScheme.secondaryContainer,
                         modifier = Modifier.fillMaxWidth()
@@ -148,7 +206,7 @@ fun PenEnglishLabApp(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Close,
-                                    contentDescription = "关闭提示",
+                                    contentDescription = stringResource(R.string.banner_close),
                                     modifier = Modifier.size(16.dp),
                                     tint = MaterialTheme.colorScheme.onSecondaryContainer
                                 )
@@ -177,6 +235,9 @@ fun PenEnglishLabApp(
                     )
                     AppTab.SETTINGS -> SettingsScreen(
                         viewModel = viewModel,
+                        selectedLanguage = selectedLanguage,
+                        resolvedSystemLanguage = resolvedSystemLanguage,
+                        onOpenLanguagePicker = { showLanguageDialog = true },
                         onOpenImport = { openImport("CUSTOM") }
                     )
                 }
@@ -189,8 +250,17 @@ fun PenEnglishLabApp(
             initialCategory = importDefaultCategory,
             onDismiss = { showImportDialog = false },
             onConfirmImport = { rawText, title, category, fileName ->
-                viewModel.importTextDeck(rawText, title, category, fileName)
+                viewModel.importTextDeck(rawText, title, category, fileName, localizedContext)
             }
+        )
+    }
+
+    if (showLanguageDialog) {
+        LanguagePickerDialog(
+            selectedLanguage = selectedLanguage,
+            resolvedSystemLanguage = resolvedSystemLanguage,
+            onSelectLanguage = onSelectLanguage,
+            onDismiss = { showLanguageDialog = false }
         )
     }
 }
@@ -199,7 +269,10 @@ fun PenEnglishLabApp(
 private fun TopIconNavBar(
     selectedTab: AppTab,
     navItems: List<Pair<AppTab, ImageVector>>,
+    effectiveLanguage: AppLanguage,
+    isLanguageDialogOpen: Boolean,
     onSelectTab: (AppTab) -> Unit,
+    onOpenLanguagePicker: () -> Unit,
     onExitApp: () -> Unit
 ) {
     Surface(
@@ -211,53 +284,66 @@ private fun TopIconNavBar(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 8.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly,
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                // 左侧：5 个等宽主导航 Tab
                 navItems.forEach { (tab, icon) ->
                     val isSelected = selectedTab == tab
+                    val label = stringResource(tab.titleResId)
                     Surface(
                         shape = RoundedCornerShape(10.dp),
                         color = if (isSelected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.78f)
                         else MaterialTheme.colorScheme.surface,
                         modifier = Modifier
                             .weight(1f)
-                            .padding(horizontal = 3.dp)
+                            .padding(horizontal = 2.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .clickable { onSelectTab(tab) }
                     ) {
                         Column(
-                            modifier = Modifier.padding(vertical = 5.dp),
+                            modifier = Modifier.padding(horizontal = 2.dp, vertical = 5.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(2.dp)
                         ) {
                             Icon(
                                 imageVector = icon,
-                                contentDescription = tab.title,
+                                contentDescription = label,
                                 modifier = Modifier.size(21.dp),
                                 tint = if (isSelected) MaterialTheme.colorScheme.primary
                                 else MaterialTheme.colorScheme.onSurfaceVariant
                             )
-                            Text(
-                                text = tab.title,
+                            AutoSizeSingleLineText(
+                                text = label,
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                 color = if (isSelected) MaterialTheme.colorScheme.primary
-                                else MaterialTheme.colorScheme.onSurface
+                                else MaterialTheme.colorScheme.onSurface,
+                                maxFontSizeSp = 13f,
+                                minFontSizeSp = 10f
                             )
                         }
                     }
                 }
 
-                // 设置后面的「退出」按钮（全屏隐藏系统导航键后的一键退出入口）
+                // 极细竖向分割线（1.dp × 24.dp）拉开导航与工具组层级
+                Box(
+                    modifier = Modifier
+                        .padding(horizontal = 6.dp)
+                        .width(1.dp)
+                        .height(24.dp)
+                        .background(MaterialTheme.colorScheme.outlineVariant)
+                )
+
+                // 右侧工具组 1：语言快捷入口（52.dp）
+                val langCd = stringResource(R.string.nav_language)
                 Surface(
                     shape = RoundedCornerShape(10.dp),
-                    color = MaterialTheme.colorScheme.surface,
+                    color = if (isLanguageDialogOpen) Color(0xFFE4F0FB) else MaterialTheme.colorScheme.surface,
+                    border = if (isLanguageDialogOpen) BorderStroke(1.dp, Color(0xFF9AC4E9)) else null,
                     modifier = Modifier
-                        .weight(1f)
-                        .padding(horizontal = 3.dp)
+                        .width(52.dp)
                         .clip(RoundedCornerShape(10.dp))
-                        .clickable(onClick = onExitApp)
+                        .clickable(onClick = onOpenLanguagePicker)
                 ) {
                     Column(
                         modifier = Modifier.padding(vertical = 5.dp),
@@ -265,16 +351,51 @@ private fun TopIconNavBar(
                         verticalArrangement = Arrangement.spacedBy(2.dp)
                     ) {
                         Icon(
+                            imageVector = Icons.Outlined.Language,
+                            contentDescription = langCd,
+                            modifier = Modifier.size(21.dp),
+                            tint = if (isLanguageDialogOpen) Color(0xFF1A4B7A)
+                            else MaterialTheme.colorScheme.primary
+                        )
+                        AutoSizeSingleLineText(
+                            text = effectiveLanguage.badgeText,
+                            fontWeight = FontWeight.Bold,
+                            color = if (isLanguageDialogOpen) Color(0xFF1A4B7A)
+                            else MaterialTheme.colorScheme.primary,
+                            maxFontSizeSp = 10.5f,
+                            minFontSizeSp = 9f
+                        )
+                    }
+                }
+
+                // 右侧工具组 2：退出按钮（54.dp）
+                val exitLabel = stringResource(R.string.nav_exit)
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    modifier = Modifier
+                        .width(54.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .clickable(onClick = onExitApp)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(horizontal = 2.dp, vertical = 5.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                    ) {
+                        Icon(
                             imageVector = Icons.AutoMirrored.Outlined.ExitToApp,
-                            contentDescription = "退出",
+                            contentDescription = exitLabel,
                             modifier = Modifier.size(21.dp),
                             tint = Color(0xFFA84238)
                         )
-                        Text(
-                            text = "退出",
+                        AutoSizeSingleLineText(
+                            text = exitLabel,
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.Medium,
-                            color = Color(0xFFA84238)
+                            color = Color(0xFFA84238),
+                            maxFontSizeSp = 12.5f,
+                            minFontSizeSp = 9.5f
                         )
                     }
                 }

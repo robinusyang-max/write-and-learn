@@ -39,6 +39,24 @@ data class ParsedDeckResult(
 )
 
 /**
+ * 解析器本地化文案包（无 Context 单元测试默认使用英文）
+ */
+data class ImportParserStrings(
+    val untitled: String = "Untitled Import",
+    val customDeck: String = "Custom Deck",
+    val movieImport: String = "Movie Subtitles",
+    val lrcImport: String = "LRC Audio Text",
+    val plainImport: String = "Custom Text / Vocab",
+    val jsonImport: String = "JSON Deck",
+    val noteMovie: String = "Movie dialogue",
+    val noteLrc: String = "Audio sync line"
+) {
+    companion object {
+        val DEFAULT_EN = ImportParserStrings()
+    }
+}
+
+/**
  * 离线文本与字幕导入解析器（100% Null-Safe，绝不因 JSON 省略可选字段导致空指针崩溃）
  * 支持格式：
  * 1. .json 结构化教材包（含 json_decks/ 标准包、新概念 1-4 册、以及通用数组 JSON）
@@ -55,16 +73,24 @@ object TextImportParser {
     private val lrcTimeRegex = Regex("""\[\d{1,2}:\d{2}(?:\.\d{1,3})?\]""")
     private val sentenceSplitRegex = Regex("""(?<=[.!?])\s+""")
 
-    fun parse(rawContent: String, fileName: String = ""): Pair<String, List<ImportedItem>> {
-        val result = parseDetailed(rawContent, fileName)
+    fun parse(
+        rawContent: String,
+        fileName: String = "",
+        strings: ImportParserStrings = ImportParserStrings.DEFAULT_EN
+    ): Pair<String, List<ImportedItem>> {
+        val result = parseDetailed(rawContent, fileName, strings)
         return Pair(result.title, result.items)
     }
 
-    fun parseDetailed(rawContent: String, fileName: String = ""): ParsedDeckResult {
+    fun parseDetailed(
+        rawContent: String,
+        fileName: String = "",
+        strings: ImportParserStrings = ImportParserStrings.DEFAULT_EN
+    ): ParsedDeckResult {
         val trimmed = rawContent.removePrefix("\uFEFF").trim()
         if (trimmed.isEmpty()) {
             return ParsedDeckResult(
-                title = fileName.ifBlank { "未命名导入" },
+                title = fileName.ifBlank { strings.untitled },
                 category = null,
                 description = "",
                 items = emptyList()
@@ -72,26 +98,26 @@ object TextImportParser {
         }
 
         val lowerName = fileName.lowercase()
-        val baseTitle = fileName.substringBeforeLast('.').ifBlank { "自定义学习库" }
+        val baseTitle = fileName.substringBeforeLast('.').ifBlank { strings.customDeck }
         return when {
             lowerName.endsWith(".json") ||
                 (trimmed.startsWith("{") && trimmed.endsWith("}")) ||
                 (trimmed.startsWith("[") && trimmed.endsWith("]")) -> {
-                parseJsonDeckSafe(trimmed, fileName)
+                parseJsonDeckSafe(trimmed, fileName, strings)
             }
             lowerName.endsWith(".csv") -> {
                 ParsedDeckResult(baseTitle, null, "", parseCsv(trimmed))
             }
             lowerName.endsWith(".srt") || srtTimeRegex.containsMatchIn(trimmed) -> {
-                val title = if (fileName.isNotBlank()) baseTitle else "电影台词导入"
-                ParsedDeckResult(title, "MOVIE_AND_READING", "", parseSrtSubtitles(trimmed))
+                val title = if (fileName.isNotBlank()) baseTitle else strings.movieImport
+                ParsedDeckResult(title, "MOVIE_AND_READING", "", parseSrtSubtitles(trimmed, strings.noteMovie))
             }
             lowerName.endsWith(".lrc") || lrcTimeRegex.containsMatchIn(trimmed) -> {
-                val title = if (fileName.isNotBlank()) baseTitle else "LRC 音频文本导入"
-                ParsedDeckResult(title, "MOVIE_AND_READING", "", parseLrcLyrics(trimmed))
+                val title = if (fileName.isNotBlank()) baseTitle else strings.lrcImport
+                ParsedDeckResult(title, "MOVIE_AND_READING", "", parseLrcLyrics(trimmed, strings.noteLrc))
             }
             else -> {
-                val title = if (fileName.isNotBlank()) baseTitle else "自定义文章/词库"
+                val title = if (fileName.isNotBlank()) baseTitle else strings.plainImport
                 ParsedDeckResult(title, null, "", parsePlainText(trimmed))
             }
         }
@@ -101,8 +127,12 @@ object TextImportParser {
      * 100% Null-Safe JSON 解析器：
      * 手动通过 JsonElement 安全取值，彻底杜绝 Gson 反射绕过 Kotlin 默认参数写入 null 导致 Room 闪退的问题。
      */
-    private fun parseJsonDeckSafe(json: String, fallbackFileName: String): ParsedDeckResult {
-        val fallbackTitle = fallbackFileName.substringBeforeLast('.').ifBlank { "JSON 学习库" }
+    private fun parseJsonDeckSafe(
+        json: String,
+        fallbackFileName: String,
+        strings: ImportParserStrings
+    ): ParsedDeckResult {
+        val fallbackTitle = fallbackFileName.substringBeforeLast('.').ifBlank { strings.jsonImport }
         return try {
             val root: JsonElement = JsonParser.parseString(json)
             when {
@@ -261,9 +291,13 @@ object TextImportParser {
     }
 
     /**
-     * 解析 .srt 电影字幕：合并同一时间段内的多行台词，剥离时间轴与样式标签
+     * 解析 .srt 电影字幕：合并同一时间段内的多行台词，剥离时间轴与样式标签。
+     * 同时兼容中英/印英等非拉丁双语字幕，以及英法/英德/英西等含变音符的双行拉丁字幕。
      */
-    fun parseSrtSubtitles(srt: String): List<ImportedItem> {
+    fun parseSrtSubtitles(
+        srt: String,
+        defaultNote: String = ImportParserStrings.DEFAULT_EN.noteMovie
+    ): List<ImportedItem> {
         val blocks = srt.replace("\r\n", "\n").split(Regex("""\n\s*\n"""))
         val results = mutableListOf<ImportedItem>()
         val seen = HashSet<String>()
@@ -281,18 +315,34 @@ object TextImportParser {
 
             if (lines.isEmpty()) continue
 
-            val englishLines = lines.filter { containsLatin(it) && !isMostlyChinese(it) }
-            val chineseLines = lines.filter { isMostlyChinese(it) }
+            val nonLatinLines = lines.filter { isMostlyNonLatinTranslation(it) }
+            val latinLines = lines.filter { containsLatin(it) && !isMostlyNonLatinTranslation(it) }
 
-            val enText = englishLines.joinToString(" ").replace(Regex("""\s+"""), " ").trim()
-            val zhText = chineseLines.joinToString(" ").trim()
+            val (enText, transText) = when {
+                nonLatinLines.isNotEmpty() && latinLines.isNotEmpty() -> {
+                    latinLines.joinToString(" ").replace(Regex("""\s+"""), " ").trim() to
+                        nonLatinLines.joinToString(" ").trim()
+                }
+                lines.size == 2 && latinLines.size == 2 -> {
+                    val l0Diacritic = hasExtendedLatinDiacritic(lines[0])
+                    val l1Diacritic = hasExtendedLatinDiacritic(lines[1])
+                    when {
+                        !l0Diacritic && l1Diacritic -> lines[0] to lines[1]
+                        l0Diacritic && !l1Diacritic -> lines[1] to lines[0]
+                        else -> latinLines.joinToString(" ").replace(Regex("""\s+"""), " ").trim() to ""
+                    }
+                }
+                else -> {
+                    latinLines.joinToString(" ").replace(Regex("""\s+"""), " ").trim() to ""
+                }
+            }
 
             if (enText.length >= 2 && seen.add(enText.lowercase())) {
                 results.add(
                     ImportedItem(
                         text = enText,
-                        translation = zhText,
-                        note = "电影台词"
+                        translation = transText,
+                        note = defaultNote
                     )
                 )
             }
@@ -303,12 +353,15 @@ object TextImportParser {
     /**
      * 解析 .lrc 文本
      */
-    fun parseLrcLyrics(lrc: String): List<ImportedItem> {
+    fun parseLrcLyrics(
+        lrc: String,
+        defaultNote: String = ImportParserStrings.DEFAULT_EN.noteLrc
+    ): List<ImportedItem> {
         val results = mutableListOf<ImportedItem>()
         for (rawLine in lrc.replace("\r\n", "\n").lines()) {
             val cleaned = rawLine.replace(lrcTimeRegex, "").trim()
             if (cleaned.length >= 2 && containsLatin(cleaned)) {
-                results.add(ImportedItem(text = cleaned, note = "音频同步句"))
+                results.add(ImportedItem(text = cleaned, note = defaultNote))
             }
         }
         return results
@@ -356,8 +409,22 @@ object TextImportParser {
 
     private fun containsLatin(s: String): Boolean = s.any { it in 'a'..'z' || it in 'A'..'Z' }
 
-    private fun isMostlyChinese(s: String): Boolean {
-        val zhCount = s.count { it.code in 0x4E00..0x9FFF }
-        return zhCount > 0 && zhCount * 2 >= s.length.coerceAtLeast(1)
+    private fun isMostlyNonLatinTranslation(s: String): Boolean {
+        val nonLatinCount = s.count { ch ->
+            val code = ch.code
+            code in 0x4E00..0x9FFF || // CJK Unified Ideographs
+                code in 0x3400..0x4DBF || // CJK Extension A
+                code in 0x0900..0x097F || // Devanagari (Hindi)
+                code in 0x3040..0x30FF || // Japanese Kana
+                code in 0xAC00..0xD7AF    // Hangul
+        }
+        val compactLen = s.count { !it.isWhitespace() }.coerceAtLeast(1)
+        return nonLatinCount > 0 && nonLatinCount * 2 >= compactLen
     }
+
+    private fun hasExtendedLatinDiacritic(s: String): Boolean =
+        s.any { it in EXTENDED_LATIN_DIACRITICS }
+
+    private const val EXTENDED_LATIN_DIACRITICS =
+        "àâäãåæçéèêëíìîïñóòôöõøœúùûüßÿÀÂÄÃÅÆÇÉÈÊËÍÌÎÏÑÓÒÔÖÕØŒÚÙÛÜŸ¿¡"
 }

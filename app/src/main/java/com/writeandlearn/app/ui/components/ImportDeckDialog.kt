@@ -38,10 +38,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.writeandlearn.app.R
+import com.writeandlearn.app.domain.parser.ImportParserStrings
 import com.writeandlearn.app.domain.parser.ImportedItem
 import com.writeandlearn.app.domain.parser.TextImportParser
 import kotlinx.coroutines.Dispatchers
@@ -110,6 +113,17 @@ fun ImportDeckDialog(
 
     val activeRawText = loadedFileRawText ?: pastedText
 
+    val parserStrings = ImportParserStrings(
+        untitled = stringResource(R.string.parser_untitled),
+        customDeck = stringResource(R.string.parser_custom_deck),
+        movieImport = stringResource(R.string.parser_movie_import),
+        lrcImport = stringResource(R.string.parser_lrc_import),
+        plainImport = stringResource(R.string.parser_plain_import),
+        jsonImport = stringResource(R.string.parser_json_import),
+        noteMovie = stringResource(R.string.parser_note_movie),
+        noteLrc = stringResource(R.string.parser_note_lrc)
+    )
+
     val filePicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri: Uri? ->
@@ -121,14 +135,14 @@ fun ImportDeckDialog(
                     runCatching {
                         val name = queryDisplayFileName(context, uri)
                         val text = readTextSmartEncoding(context, uri)
-                        val parsed = TextImportParser.parseDetailed(text, name)
+                        val parsed = TextImportParser.parseDetailed(text, name, parserStrings)
                         Triple(name, text, parsed)
                     }
                 }
                 isReading = false
                 result.onSuccess { (name, rawText, parsed) ->
                     if (rawText.isBlank() || parsed.items.isEmpty()) {
-                        readError = "已读取「$name」，但未解析到有效英文词句，请检查文件格式。"
+                        readError = context.getString(R.string.import_err_empty_parse, name)
                         loadedFileRawText = null
                         previewItems = emptyList()
                     } else {
@@ -143,18 +157,21 @@ fun ImportDeckDialog(
                         readError = null
                     }
                 }.onFailure { err ->
-                    readError = "读取文件失败：${err.localizedMessage ?: "请检查文件权限"}"
+                    readError = context.getString(
+                        R.string.import_err_read_failed,
+                        err.localizedMessage ?: context.getString(R.string.import_err_permission)
+                    )
                 }
             }
         }
     }
 
     val categories = listOf(
-        "BASIC" to "基础英语",
-        "BUSINESS" to "商务英语",
-        "NCE" to "新概念 1–4 册",
-        "MOVIE_AND_READING" to "影视与阅读",
-        "CUSTOM" to "自定义学习库"
+        "BASIC" to stringResource(R.string.cat_basic_full),
+        "BUSINESS" to stringResource(R.string.cat_business_full),
+        "NCE" to stringResource(R.string.cat_nce_full),
+        "MOVIE_AND_READING" to stringResource(R.string.cat_media_full),
+        "CUSTOM" to stringResource(R.string.cat_custom_full)
     )
 
     AlertDialog(
@@ -164,12 +181,12 @@ fun ImportDeckDialog(
         title = {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    text = "导入离线学习库",
+                    text = stringResource(R.string.import_dialog_title),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "支持 .json / .txt 双语对照 / .csv / .srt / .lrc 本地文件，或直接粘贴文本",
+                    text = stringResource(R.string.import_dialog_subtitle),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -191,12 +208,16 @@ fun ImportDeckDialog(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(end = 8.dp)
+                        ) {
                             Text(
                                 text = when {
-                                    isReading -> "正在解析文件..."
-                                    importedFileName.isNotBlank() -> "已载入：$importedFileName"
-                                    else -> "从平板「我的文件」选择"
+                                    isReading -> stringResource(R.string.import_reading)
+                                    importedFileName.isNotBlank() -> stringResource(R.string.import_loaded_file, importedFileName)
+                                    else -> stringResource(R.string.import_pick_prompt)
                                 },
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.SemiBold,
@@ -204,20 +225,25 @@ fun ImportDeckDialog(
                                 overflow = TextOverflow.Ellipsis
                             )
                             Text(
-                                text = if (loadedFileRawText != null) "已解析 ${previewItems.size} 条离线学习卡片"
-                                else "支持 json_decks 与 txt_bilingual 全部文件",
+                                text = if (loadedFileRawText != null) {
+                                    stringResource(R.string.import_parsed_count, previewItems.size)
+                                } else {
+                                    stringResource(R.string.import_supported_packs)
+                                },
                                 fontSize = 11.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
-                        Spacer(Modifier.width(8.dp))
                         OutlinedButton(
                             enabled = !isReading,
                             onClick = { filePicker.launch(arrayOf("*/*")) }
                         ) {
                             Icon(Icons.Default.UploadFile, contentDescription = null, modifier = Modifier.size(17.dp))
                             Spacer(Modifier.width(5.dp))
-                            Text("选择文件")
+                            Text(
+                                text = stringResource(R.string.import_choose_file_btn),
+                                maxLines = 1
+                            )
                         }
                     }
                 }
@@ -229,8 +255,8 @@ fun ImportDeckDialog(
                 OutlinedTextField(
                     value = importTitle,
                     onValueChange = { importTitle = it },
-                    label = { Text("学习库名称") },
-                    placeholder = { Text("选文件后自动填入，也可自定义修改") },
+                    label = { Text(stringResource(R.string.import_title_label)) },
+                    placeholder = { Text(stringResource(R.string.import_title_placeholder)) },
                     singleLine = true,
                     shape = RoundedCornerShape(10.dp),
                     modifier = Modifier.fillMaxWidth()
@@ -244,7 +270,7 @@ fun ImportDeckDialog(
                         FilterChip(
                             selected = importCategory == code,
                             onClick = { importCategory = code },
-                            label = { Text(label) }
+                            label = { Text(label, maxLines = 1) }
                         )
                     }
                 }
@@ -267,10 +293,13 @@ fun ImportDeckDialog(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = "解析预览（共 ${previewItems.size} 条，展示前 3 条）：",
+                                    text = stringResource(R.string.import_preview_header, previewItems.size),
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = MaterialTheme.colorScheme.secondary
+                                    color = MaterialTheme.colorScheme.secondary,
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .padding(end = 8.dp)
                                 )
                                 TextButton(
                                     onClick = {
@@ -278,7 +307,13 @@ fun ImportDeckDialog(
                                         importedFileName = ""
                                         previewItems = emptyList()
                                     }
-                                ) { Text("清除重选", fontSize = 11.sp) }
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.import_clear_reselect),
+                                        fontSize = 11.sp,
+                                        maxLines = 1
+                                    )
+                                }
                             }
                             previewItems.take(3).forEachIndexed { idx, item ->
                                 Text(
@@ -298,9 +333,11 @@ fun ImportDeckDialog(
                         onValueChange = { newText ->
                             pastedText = newText
                             previewItems = if (newText.isBlank()) emptyList()
-                            else runCatching { TextImportParser.parseDetailed(newText, "").items }.getOrDefault(emptyList())
+                            else runCatching {
+                                TextImportParser.parseDetailed(newText, "", parserStrings).items
+                            }.getOrDefault(emptyList())
                         },
-                        label = { Text("或者直接粘贴文本（English | 中文 / SRT / CSV / JSON）") },
+                        label = { Text(stringResource(R.string.import_paste_label)) },
                         minLines = 3,
                         maxLines = 6,
                         shape = RoundedCornerShape(10.dp),
@@ -317,11 +354,20 @@ fun ImportDeckDialog(
                     onDismiss()
                 }
             ) {
-                Text(if (previewItems.isNotEmpty()) "确认导入 (${previewItems.size} 条)" else "确认导入")
+                Text(
+                    text = if (previewItems.isNotEmpty()) {
+                        stringResource(R.string.import_confirm_count, previewItems.size)
+                    } else {
+                        stringResource(R.string.import_confirm)
+                    },
+                    maxLines = 1
+                )
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("取消") }
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.common_cancel), maxLines = 1)
+            }
         }
     )
 }

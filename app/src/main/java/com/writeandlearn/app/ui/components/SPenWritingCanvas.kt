@@ -30,19 +30,22 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInteropFilter
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.annotation.StringRes
+import com.writeandlearn.app.R
 import com.writeandlearn.app.data.recognition.StylusPoint
 import com.writeandlearn.app.data.recognition.StylusStroke
 import com.writeandlearn.app.ui.theme.PracticeFontPreset
 
-enum class PaperBackgroundStyle(val label: String) {
-    FOUR_LINE_ENGLISH("四线三格"),
-    RULED_LINE("单横线"),
-    DOT_GRID("点阵纸"),
-    BLANK("纯白纸")
+enum class PaperBackgroundStyle(@StringRes val labelResId: Int) {
+    FOUR_LINE_ENGLISH(R.string.paper_four_line),
+    RULED_LINE(R.string.paper_ruled),
+    DOT_GRID(R.string.paper_dot),
+    BLANK(R.string.paper_blank)
 }
 
 private const val MIN_POINT_DISTANCE_SQ = 2.25f // 1.5px 最小位移阈值，过滤静止/慢速亚像素抖动
@@ -495,7 +498,9 @@ fun SPenWritingCanvas(
         // 4. 角落状态提示
         if (strokes.isEmpty() && !hasActiveStroke) {
             Text(
-                text = if (stylusOnly) "S Pen 防误触已开启 · 按住笔身侧键可瞬时擦除" else "支持 S Pen 与触控书写",
+                text = stringResource(
+                    if (stylusOnly) R.string.canvas_hint_stylus else R.string.canvas_hint_touch
+                ),
                 fontSize = 12.sp,
                 color = Color(0xFF8C867A),
                 modifier = Modifier

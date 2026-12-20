@@ -45,8 +45,11 @@ interface DeckDao {
     @Query("SELECT * FROM decks WHERE isBuiltIn = 1")
     suspend fun getBuiltInDecks(): List<DeckEntity>
 
-    @Query("DELETE FROM decks WHERE isBuiltIn = 1 AND title != :keepTitle")
-    suspend fun deleteLegacyBuiltInDecksExcept(keepTitle: String)
+    @Query("DELETE FROM decks WHERE isBuiltIn = 1 AND id != :keepId")
+    suspend fun deleteLegacyBuiltInDecksExceptId(keepId: Long)
+
+    @Query("SELECT COUNT(*) FROM study_cards WHERE deckId = :deckId")
+    suspend fun countCardsInDeck(deckId: Long): Int
 }
 
 @Dao

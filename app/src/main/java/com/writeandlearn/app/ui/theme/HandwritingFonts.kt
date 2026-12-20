@@ -2,9 +2,11 @@ package com.writeandlearn.app.ui.theme
 
 import android.content.Context
 import android.graphics.Typeface
+import androidx.annotation.StringRes
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import com.writeandlearn.app.R
 import java.util.concurrent.ConcurrentHashMap
 
 /**
@@ -14,9 +16,9 @@ import java.util.concurrent.ConcurrentHashMap
  */
 enum class PracticeFontPreset(
     val id: String,
-    val displayName: String,
+    @StringRes val displayNameResId: Int,
     val samplePreview: String,
-    val subtitle: String,
+    @StringRes val subtitleResId: Int,
     val assetFileName: String,
     val fallbackFamily: FontFamily,
     val fontStyle: FontStyle = FontStyle.Normal,
@@ -25,54 +27,54 @@ enum class PracticeFontPreset(
 ) {
     STANDARD_PRINT(
         id = "standard_print",
-        displayName = "标准印刷体",
+        displayNameResId = R.string.font_standard_name,
         samplePreview = "Aa Bb Cc",
-        subtitle = "Andika 国际标准教学印刷体，单层 a/g 清晰规范",
+        subtitleResId = R.string.font_standard_sub,
         assetFileName = "fonts/Andika-Regular.ttf",
         fallbackFamily = FontFamily.SansSerif,
         letterSpacingSp = 1.2f
     ),
     HANDWRITTEN_PRINT(
         id = "handwritten_print",
-        displayName = "手写印刷体",
+        displayNameResId = R.string.font_handwritten_name,
         samplePreview = "Aa Bb Cc",
-        subtitle = "Patrick Hand 日常工整英文手写体，笔画独立易临摹",
+        subtitleResId = R.string.font_handwritten_sub,
         assetFileName = "fonts/PatrickHand-Regular.ttf",
         fallbackFamily = FontFamily.SansSerif,
         letterSpacingSp = 1.4f
     ),
     NATURAL_PEN(
         id = "natural_pen",
-        displayName = "自然钢笔体",
+        displayNameResId = R.string.font_natural_name,
         samplePreview = "Aa Bb Cc",
-        subtitle = "Kalam 微倾流畅手写笔记体，日常英文书写提速推荐",
+        subtitleResId = R.string.font_natural_sub,
         assetFileName = "fonts/Kalam-Regular.ttf",
         fallbackFamily = FontFamily.Serif,
         letterSpacingSp = 1.2f
     ),
     CASUAL_HAND(
         id = "casual_hand",
-        displayName = "随性手写体",
+        displayNameResId = R.string.font_casual_name,
         samplePreview = "Aa Bb Cc",
-        subtitle = "Caveat 现代自然手写连贯风格，轻松耐看",
+        subtitleResId = R.string.font_casual_sub,
         assetFileName = "fonts/Caveat-Regular.ttf",
         fallbackFamily = FontFamily.Cursive,
         letterSpacingSp = 1.0f
     ),
     CURSIVE_SCRIPT(
         id = "cursive_script",
-        displayName = "优雅连笔体",
+        displayNameResId = R.string.font_cursive_name,
         samplePreview = "Aa Bb Cc",
-        subtitle = "Dancing Script 经典英文花体连笔，行云流水",
+        subtitleResId = R.string.font_cursive_sub,
         assetFileName = "fonts/DancingScript-Regular.ttf",
         fallbackFamily = FontFamily.Cursive,
         letterSpacingSp = 0.8f
     ),
     NOTEBOOK_HAND(
         id = "notebook_hand",
-        displayName = "清秀手账体",
+        displayNameResId = R.string.font_notebook_name,
         samplePreview = "Aa Bb Cc",
-        subtitle = "Indie Flower 轻快圆润英文手账体，清爽活泼",
+        subtitleResId = R.string.font_notebook_sub,
         assetFileName = "fonts/IndieFlower-Regular.ttf",
         fallbackFamily = FontFamily.SansSerif,
         letterSpacingSp = 1.4f

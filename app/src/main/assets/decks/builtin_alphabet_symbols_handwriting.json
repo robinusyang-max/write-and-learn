@@ -9,7 +9,37 @@
       "phonetic": "/eɪ/",
       "exampleSentence": "A is for Apple.",
       "note": "模块一 · 字母精练 01/26 · 中格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Aa（中格）：大写占上中两格、左右斜笔对称；小写 a 占中格，先画圆腹再向右收小竖弯。",
+          "note": "模块一 · 字母精练 01/26 · 中格"
+        },
+        "zh-TW": {
+          "translation": "字母 Aa（中格）：大寫占上中兩格、左右斜筆對稱；小寫 a 占中格，先畫圓腹再向右收小豎彎。",
+          "note": "模組一 · 字母精練 01/26 · 中格"
+        },
+        "en": {
+          "translation": "Letter Aa (x-height): Symmetric slanted strokes across top-middle zones; lowercase a sits in x-height with a neat right tail.",
+          "note": "Unit 1 · Letter 01/26 · x-height"
+        },
+        "fr": {
+          "translation": "Lettre Aa (hauteur x) : Majuscule symétrique sur 2 interlignes ; minuscule a dans la zone x avec petite queue droite.",
+          "note": "Module 1 · Lettre 01/26 · hauteur x"
+        },
+        "de": {
+          "translation": "Buchstabe Aa (x-Höhe): Symmetrische Schrägstriche oben/Mitte; kleines a in der x-Höhe mit kurzem Bogen rechts.",
+          "note": "Modul 1 · Buchstabe 01/26 · x-Höhe"
+        },
+        "es": {
+          "translation": "Letra Aa (altura x): Mayúscula simétrica en 2 espacios; minúscula a en la zona media con pequeña cola derecha.",
+          "note": "Módulo 1 · Letra 01/26 · altura x"
+        },
+        "hi": {
+          "translation": "अक्षर Aa (मध्य रेखा): ऊपरी-मध्य दो खानों में सममित तिरछी रेखाएँ; छोटा a मध्य भाग में गोल पेट और छोटी पूँछ के साथ।",
+          "note": "इकाई 1 · अक्षर 01/26 · मध्य रेखा"
+        }
+      }
     },
     {
       "text": "B  B  B  B  B  B  B  B\nb  b  b  b  b  b  b  b\nBb  Bb  Bb  Bb  Bb  Bb\nBook  Best  Blue  Bright",
@@ -17,7 +47,37 @@
       "phonetic": "/biː/",
       "exampleSentence": "B is for Book.",
       "note": "模块一 · 字母精练 02/26 · 上伸格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Bb（上伸格）：大写两半圆上窄下宽；小写 b 先写长竖占上中两格，右下圆腹饱满贴紧底线。",
+          "note": "模块一 · 字母精练 02/26 · 上伸格"
+        },
+        "zh-TW": {
+          "translation": "字母 Bb（上伸格）：大寫兩半圓上窄下寬；小寫 b 先寫長豎占上中兩格，右下圓腹飽滿貼緊底線。",
+          "note": "模組一 · 字母精練 02/26 · 上伸格"
+        },
+        "en": {
+          "translation": "Letter Bb (ascender): Upper loop slightly smaller than lower; lowercase b drops a tall stem with a full right bowl on the baseline.",
+          "note": "Unit 1 · Letter 02/26 · ascender"
+        },
+        "fr": {
+          "translation": "Lettre Bb (ascendante) : Boucle haute plus étroite ; minuscule b à hampe haute et panse ronde bien posée sur la ligne.",
+          "note": "Module 1 · Lettre 02/26 · ascendante"
+        },
+        "de": {
+          "translation": "Buchstabe Bb (Oberlänge): Oberer Bogen etwas schmaler; kleines b mit hohem Schaft und vollem Bauch rechts auf der Grundlinie.",
+          "note": "Modul 1 · Buchstabe 02/26 · Oberlänge"
+        },
+        "es": {
+          "translation": "Letra Bb (ascendente): Curva superior más estrecha; minúscula b con asta alta y vientre redondeado sobre la base.",
+          "note": "Módulo 1 · Letra 02/26 · ascendente"
+        },
+        "hi": {
+          "translation": "अक्षर Bb (ऊपरी रेखा): ऊपरी अर्धवृत्त छोटा; छोटा b लंबी डंडी और आधार रेखा पर टिके गोल भाग के साथ।",
+          "note": "इकाई 1 · अक्षर 02/26 · ऊपरी रेखा"
+        }
+      }
     },
     {
       "text": "C  C  C  C  C  C  C  C\nc  c  c  c  c  c  c  c\nCc  Cc  Cc  Cc  Cc  Cc\nCake  Calm  Clean  Clear",
@@ -25,7 +85,37 @@
       "phonetic": "/siː/",
       "exampleSentence": "C is for Cake.",
       "note": "模块一 · 字母精练 03/26 · 中格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Cc（中格）：大小写均呈左开口圆弧，起笔略带弧度、收笔自然上挑，注意区分大小写高度。",
+          "note": "模块一 · 字母精练 03/26 · 中格"
+        },
+        "zh-TW": {
+          "translation": "字母 Cc（中格）：大小寫均呈左開口圓弧，起筆略帶弧度、收筆自然上挑，注意區分大小寫高度。",
+          "note": "模組一 · 字母精練 03/26 · 中格"
+        },
+        "en": {
+          "translation": "Letter Cc (x-height): Left-opening curve for both cases; keep clear height difference between uppercase C and lowercase c.",
+          "note": "Unit 1 · Letter 03/26 · x-height"
+        },
+        "fr": {
+          "translation": "Lettre Cc (hauteur x) : Arc ouvert à gauche ; bien distinguer la hauteur entre C majuscule et c minuscule.",
+          "note": "Module 1 · Lettre 03/26 · hauteur x"
+        },
+        "de": {
+          "translation": "Buchstabe Cc (x-Höhe): Links offener Bogen; klaren Höhenunterschied zwischen C und c einhalten.",
+          "note": "Modul 1 · Buchstabe 03/26 · x-Höhe"
+        },
+        "es": {
+          "translation": "Letra Cc (altura x): Arco abierto a la izquierda; distinguir bien la altura entre C y c.",
+          "note": "Módulo 1 · Letra 03/26 · altura x"
+        },
+        "hi": {
+          "translation": "अक्षर Cc (मध्य रेखा): बाएँ खुला गोल चाप; बड़े C और छोटे c की ऊँचाई का अंतर स्पष्ट रखें।",
+          "note": "इकाई 1 · अक्षर 03/26 · मध्य रेखा"
+        }
+      }
     },
     {
       "text": "D  D  D  D  D  D  D  D\nd  d  d  d  d  d  d  d\nDd  Dd  Dd  Dd  Dd  Dd\nDesk  Door  Dream  Daily",
@@ -33,7 +123,37 @@
       "phonetic": "/diː/",
       "exampleSentence": "D is for Desk.",
       "note": "模块一 · 字母精练 04/26 · 上伸格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Dd（上伸格）：大写先竖后大弧；小写 d 先画中格圆腹，再从上格起笔一竖直下封口（勿与 b 混淆）。",
+          "note": "模块一 · 字母精练 04/26 · 上伸格"
+        },
+        "zh-TW": {
+          "translation": "字母 Dd（上伸格）：大寫先豎後大弧；小寫 d 先畫中格圓腹，再從上格起筆一豎直下封口（勿與 b 混淆）。",
+          "note": "模組一 · 字母精練 04/26 · 上伸格"
+        },
+        "en": {
+          "translation": "Letter Dd (ascender): Uppercase stem plus wide arc; lowercase d draws the round bowl first, then closes with a tall stem (not b).",
+          "note": "Unit 1 · Letter 04/26 · ascender"
+        },
+        "fr": {
+          "translation": "Lettre Dd (ascendante) : Hampe puis grand arc ; d minuscule commence par le rond puis ferme par la hampe (éviter b).",
+          "note": "Module 1 · Lettre 04/26 · ascendante"
+        },
+        "de": {
+          "translation": "Buchstabe Dd (Oberlänge): Schaft plus großer Bogen; kleines d erst Bauch, dann langer Schaft (nicht mit b verwechseln).",
+          "note": "Modul 1 · Buchstabe 04/26 · Oberlänge"
+        },
+        "es": {
+          "translation": "Letra Dd (ascendente): Asta y gran arco; minúscula d dibuja primero el óvalo y cierra con asta alta (no b).",
+          "note": "Módulo 1 · Letra 04/26 · ascendente"
+        },
+        "hi": {
+          "translation": "अक्षर Dd (ऊपरी रेखा): सीधी रेखा और बड़ा चाप; छोटा d पहले गोल पेट फिर लंबी खड़ी डंडी (b से भ्रम न हो)।",
+          "note": "इकाई 1 · अक्षर 04/26 · ऊपरी रेखा"
+        }
+      }
     },
     {
       "text": "E  E  E  E  E  E  E  E\ne  e  e  e  e  e  e  e\nEe  Ee  Ee  Ee  Ee  Ee\nEasy  East  Each  Enjoy",
@@ -41,7 +161,37 @@
       "phonetic": "/iː/",
       "exampleSentence": "E is for Easy.",
       "note": "模块一 · 字母精练 05/26 · 中格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Ee（中格）：大写三横等距且中间一横略短；小写 e 从中格中部横起笔，向上绕圆后自然收尾。",
+          "note": "模块一 · 字母精练 05/26 · 中格"
+        },
+        "zh-TW": {
+          "translation": "字母 Ee（中格）：大寫三橫等距且中間一橫略短；小寫 e 從中格中部橫起筆，向上繞圓後自然收尾。",
+          "note": "模組一 · 字母精練 05/26 · 中格"
+        },
+        "en": {
+          "translation": "Letter Ee (x-height): Three evenly spaced bars with the middle slightly shorter; lowercase e starts across mid-zone and loops smoothly.",
+          "note": "Unit 1 · Letter 05/26 · x-height"
+        },
+        "fr": {
+          "translation": "Lettre Ee (hauteur x) : Trois barres espacées (celle du milieu plus courte) ; e minuscule démarre au milieu et boucle.",
+          "note": "Module 1 · Lettre 05/26 · hauteur x"
+        },
+        "de": {
+          "translation": "Buchstabe Ee (x-Höhe): Drei parallele Balken (mittlerer kürzer); kleines e mittig beginnen und rund schließen.",
+          "note": "Modul 1 · Buchstabe 05/26 · x-Höhe"
+        },
+        "es": {
+          "translation": "Letra Ee (altura x): Tres barras equidistantes (la central más corta); e minúscula inicia al centro y gira.",
+          "note": "Módulo 1 · Letra 05/26 · altura x"
+        },
+        "hi": {
+          "translation": "अक्षर Ee (मध्य रेखा): तीन समान दूरी की रेखाएँ (बीच की थोड़ी छोटी); छोटा e मध्य से शुरू कर घुमाएँ।",
+          "note": "इकाई 1 · अक्षर 05/26 · मध्य रेखा"
+        }
+      }
     },
     {
       "text": "F  F  F  F  F  F  F  F\nf  f  f  f  f  f  f  f\nFf  Ff  Ff  Ff  Ff  Ff\nFast  Fine  Free  Focus",
@@ -49,7 +199,37 @@
       "phonetic": "/ef/",
       "exampleSentence": "F is for Fast.",
       "note": "模块一 · 字母精练 06/26 · 上伸格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Ff（上伸格）：大写两横上长下略短；小写 f 上弯勾至顶线、竖画微斜至底线，横画压在中格顶线。",
+          "note": "模块一 · 字母精练 06/26 · 上伸格"
+        },
+        "zh-TW": {
+          "translation": "字母 Ff（上伸格）：大寫兩橫上長下略短；小寫 f 上彎勾至頂線、豎畫微斜至底線，橫畫壓在中格頂線。",
+          "note": "模組一 · 字母精練 06/26 · 上伸格"
+        },
+        "en": {
+          "translation": "Letter Ff (ascender): Two horizontal bars (upper wider); lowercase f curves from top line to baseline with a crossbar on line 2.",
+          "note": "Unit 1 · Letter 06/26 · ascender"
+        },
+        "fr": {
+          "translation": "Lettre Ff (ascendante) : Deux barres horizontales ; f minuscule monte en courbe en haut avec traverse sur la 2e ligne.",
+          "note": "Module 1 · Lettre 06/26 · ascendante"
+        },
+        "de": {
+          "translation": "Buchstabe Ff (Oberlänge): Zwei Balken oben; kleines f mit Oberbogen, Querstrich genau auf der zweiten Linie.",
+          "note": "Modul 1 · Buchstabe 06/26 · Oberlänge"
+        },
+        "es": {
+          "translation": "Letra Ff (ascendente): Dos barras superiores; f minúscula curva arriba y barra cruzada en la línea 2.",
+          "note": "Módulo 1 · Letra 06/26 · ascendente"
+        },
+        "hi": {
+          "translation": "अक्षर Ff (ऊपरी रेखा): ऊपर दो क्षैतिज रेखाएँ; छोटा f शीर्ष तक मुड़कर दूसरी रेखा पर क्रॉस के साथ।",
+          "note": "इकाई 1 · अक्षर 06/26 · ऊपरी रेखा"
+        }
+      }
     },
     {
       "text": "G  G  G  G  G  G  G  G\ng  g  g  g  g  g  g  g\nGg  Gg  Gg  Gg  Gg  Gg\nGood  Game  Grow  Great",
@@ -57,7 +237,37 @@
       "phonetic": "/dʒiː/",
       "exampleSentence": "G is for Good.",
       "note": "模块一 · 字母精练 07/26 · 下延格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Gg（下延格）：大写圆弧收尾加短横；小写 g 先写中格圆腹，再向下延伸弯钩至第四线（下延格）。",
+          "note": "模块一 · 字母精练 07/26 · 下延格"
+        },
+        "zh-TW": {
+          "translation": "字母 Gg（下延格）：大寫圓弧收尾加短橫；小寫 g 先寫中格圓腹，再向下延伸彎鉤至第四線（下延格）。",
+          "note": "模組一 · 字母精練 07/26 · 下延格"
+        },
+        "en": {
+          "translation": "Letter Gg (descender): Uppercase arc with a short inward bar; lowercase g sits in x-height and descends to the bottom line.",
+          "note": "Unit 1 · Letter 07/26 · descender"
+        },
+        "fr": {
+          "translation": "Lettre Gg (descendante) : Arc majuscule avec barre courte ; g minuscule rond en zone x puis boucle descendante.",
+          "note": "Module 1 · Lettre 07/26 · descendante"
+        },
+        "de": {
+          "translation": "Buchstabe Gg (Unterlänge): Bogen mit kurzem Innenstrich; kleines g mit Bauch in der x-Höhe und Unterlänge.",
+          "note": "Modul 1 · Buchstabe 07/26 · Unterlänge"
+        },
+        "es": {
+          "translation": "Letra Gg (descendente): Arco con barra corta; g minúscula óvalo central y gancho hasta la línea inferior.",
+          "note": "Módulo 1 · Letra 07/26 · descendente"
+        },
+        "hi": {
+          "translation": "अक्षर Gg (निचली रेखा): बड़े चाप के भीतर छोटी आड़ी रेखा; छोटा g मध्य से चौथी रेखा तक नीचे झुके।",
+          "note": "इकाई 1 · अक्षर 07/26 · निचली रेखा"
+        }
+      }
     },
     {
       "text": "H  H  H  H  H  H  H  H\nh  h  h  h  h  h  h  h\nHh  Hh  Hh  Hh  Hh  Hh\nHand  Home  Hope  Happy",
@@ -65,7 +275,37 @@
       "phonetic": "/eɪtʃ/",
       "exampleSentence": "H is for Hand.",
       "note": "模块一 · 字母精练 08/26 · 上伸格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Hh（上伸格）：大写两竖平行、横画居中；小写 h 长竖占上中两格，右肩拱起高度齐平中格顶线。",
+          "note": "模块一 · 字母精练 08/26 · 上伸格"
+        },
+        "zh-TW": {
+          "translation": "字母 Hh（上伸格）：大寫兩豎平行、橫畫居中；小寫 h 長豎占上中兩格，右肩拱起高度齊平中格頂線。",
+          "note": "模組一 · 字母精練 08/26 · 上伸格"
+        },
+        "en": {
+          "translation": "Letter Hh (ascender): Parallel vertical stems with centered bar; lowercase h has a tall stem and a rounded shoulder at x-height.",
+          "note": "Unit 1 · Letter 08/26 · ascender"
+        },
+        "fr": {
+          "translation": "Lettre Hh (ascendante) : Deux hampes parallèles ; h minuscule à longue hampe et arche arrondie à hauteur x.",
+          "note": "Module 1 · Lettre 08/26 · ascendante"
+        },
+        "de": {
+          "translation": "Buchstabe Hh (Oberlänge): Zwei parallele Senkrechte; kleines h mit hohem Schaft und rundem Bogen in x-Höhe.",
+          "note": "Modul 1 · Buchstabe 08/26 · Oberlänge"
+        },
+        "es": {
+          "translation": "Letra Hh (ascendente): Dos astas paralelas; h minúscula con asta alta y arco suave a altura media.",
+          "note": "Módulo 1 · Letra 08/26 · ascendente"
+        },
+        "hi": {
+          "translation": "अक्षर Hh (ऊपरी रेखा): दो समानांतर खड़ी रेखाएँ; छोटा h लंबी डंडी और मध्य रेखा तक गोल कंधे के साथ।",
+          "note": "इकाई 1 · अक्षर 08/26 · ऊपरी रेखा"
+        }
+      }
     },
     {
       "text": "I  I  I  I  I  I  I  I\ni  i  i  i  i  i  i  i\nIi  Ii  Ii  Ii  Ii  Ii\nIdea  Info  Into  Island",
@@ -73,7 +313,37 @@
       "phonetic": "/aɪ/",
       "exampleSentence": "I is for Idea.",
       "note": "模块一 · 字母精练 09/26 · 上伸格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Ii（上伸格）：大写一竖上下可加短横；小写 i 占中格，上方圆点点在上格偏下位置，干脆利落。",
+          "note": "模块一 · 字母精练 09/26 · 上伸格"
+        },
+        "zh-TW": {
+          "translation": "字母 Ii（上伸格）：大寫一豎上下可加短橫；小寫 i 占中格，上方圓點點在上格偏下位置，乾脆俐落。",
+          "note": "模組一 · 字母精練 09/26 · 上伸格"
+        },
+        "en": {
+          "translation": "Letter Ii (ascender): Clean vertical stroke (optional serifs); lowercase i stays in x-height with a crisp dot slightly above.",
+          "note": "Unit 1 · Letter 09/26 · ascender"
+        },
+        "fr": {
+          "translation": "Lettre Ii (ascendante) : Trait vertical net ; i minuscule dans la zone x avec un point net juste au-dessus.",
+          "note": "Module 1 · Lettre 09/26 · ascendante"
+        },
+        "de": {
+          "translation": "Buchstabe Ii (Oberlänge): Gerader Strich; kleines i in der x-Höhe mit klarem Punkt knapp darüber.",
+          "note": "Modul 1 · Buchstabe 09/26 · Oberlänge"
+        },
+        "es": {
+          "translation": "Letra Ii (ascendente): Trazo vertical limpio; i minúscula en zona media con punto nítido arriba.",
+          "note": "Módulo 1 · Letra 09/26 · ascendente"
+        },
+        "hi": {
+          "translation": "अक्षर Ii (ऊपरी रेखा): साफ़ खड़ी रेखा; छोटा i मध्य भाग में और ऊपर ठीक स्पष्ट बिंदु।",
+          "note": "इकाई 1 · अक्षर 09/26 · ऊपरी रेखा"
+        }
+      }
     },
     {
       "text": "J  J  J  J  J  J  J  J\nj  j  j  j  j  j  j  j\nJj  Jj  Jj  Jj  Jj  Jj\nJust  Join  Jump  Joyful",
@@ -81,7 +351,37 @@
       "phonetic": "/dʒeɪ/",
       "exampleSentence": "J is for Just.",
       "note": "模块一 · 字母精练 10/26 · 下延格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Jj（下延格）：大写上中格竖下带左弯钩；小写 j 占中下两格，弯钩向左收尾，上方加一点。",
+          "note": "模块一 · 字母精练 10/26 · 下延格"
+        },
+        "zh-TW": {
+          "translation": "字母 Jj（下延格）：大寫上中格豎下帶左彎鉤；小寫 j 占中下兩格，彎鉤向左收尾，上方加一點。",
+          "note": "模組一 · 字母精練 10/26 · 下延格"
+        },
+        "en": {
+          "translation": "Letter Jj (descender): Capital descends smoothly with a left hook; lowercase j drops below baseline with a left hook and dot.",
+          "note": "Unit 1 · Letter 10/26 · descender"
+        },
+        "fr": {
+          "translation": "Lettre Jj (descendante) : Crochet à gauche ; j minuscule descend sous la ligne de base avec point centré.",
+          "note": "Module 1 · Lettre 10/26 · descendante"
+        },
+        "de": {
+          "translation": "Buchstabe Jj (Unterlänge): Links gebogener Haken; kleines j reicht bis zur vierten Linie hinab, Punkt oben.",
+          "note": "Modul 1 · Buchstabe 10/26 · Unterlänge"
+        },
+        "es": {
+          "translation": "Letra Jj (descendente): Gancho a la izquierda; j minúscula desciende bajo la base con punto centrado.",
+          "note": "Módulo 1 · Letra 10/26 · descendente"
+        },
+        "hi": {
+          "translation": "अक्षर Jj (निचली रेखा): बाएँ मुड़ा हुक; छोटा j आधार रेखा के नीचे जाकर बाएँ मुड़ता है और ऊपर बिंदु।",
+          "note": "इकाई 1 · अक्षर 10/26 · निचली रेखा"
+        }
+      }
     },
     {
       "text": "K  K  K  K  K  K  K  K\nk  k  k  k  k  k  k  k\nKk  Kk  Kk  Kk  Kk  Kk\nKeep  Kind  King  Know",
@@ -89,7 +389,37 @@
       "phonetic": "/keɪ/",
       "exampleSentence": "K is for Keep.",
       "note": "模块一 · 字母精练 11/26 · 上伸格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Kk（上伸格）：大写两斜笔交于竖画中部；小写 k 长竖占上中两格，右侧折角收在全中格内。",
+          "note": "模块一 · 字母精练 11/26 · 上伸格"
+        },
+        "zh-TW": {
+          "translation": "字母 Kk（上伸格）：大寫兩斜筆交於豎畫中部；小寫 k 長豎占上中兩格，右側折角收在全中格內。",
+          "note": "模組一 · 字母精練 11/26 · 上伸格"
+        },
+        "en": {
+          "translation": "Letter Kk (ascender): Two diagonals meeting mid-stem; lowercase k keeps the tall stem with both angled legs tucked inside x-height.",
+          "note": "Unit 1 · Letter 11/26 · ascender"
+        },
+        "fr": {
+          "translation": "Lettre Kk (ascendante) : Deux obliques au milieu de la hampe ; k minuscule garde ses bras courts dans la zone x.",
+          "note": "Module 1 · Lettre 11/26 · ascendante"
+        },
+        "de": {
+          "translation": "Buchstabe Kk (Oberlänge): Zwei Schrägen treffen die Schaftmitte; kleines k behält die Beine innerhalb der x-Höhe.",
+          "note": "Modul 1 · Buchstabe 11/26 · Oberlänge"
+        },
+        "es": {
+          "translation": "Letra Kk (ascendente): Diagonales unidas al centro; k minúscula mantiene sus trazos cortos en la zona media.",
+          "note": "Módulo 1 · Letra 11/26 · ascendente"
+        },
+        "hi": {
+          "translation": "अक्षर Kk (ऊपरी रेखा): दो तिरछी रेखाएँ मध्य में मिलें; छोटे k के दोनों कोने मध्य भाग में रहें।",
+          "note": "इकाई 1 · अक्षर 11/26 · ऊपरी रेखा"
+        }
+      }
     },
     {
       "text": "L  L  L  L  L  L  L  L\nl  l  l  l  l  l  l  l\nLl  Ll  Ll  Ll  Ll  Ll\nLake  Life  Line  Learn",
@@ -97,7 +427,37 @@
       "phonetic": "/el/",
       "exampleSentence": "L is for Lake.",
       "note": "模块一 · 字母精练 12/26 · 上伸格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Ll（上伸格）：大写竖折干脆直角；小写 l 一竖从顶线直落第三线，保持垂直不歪斜。",
+          "note": "模块一 · 字母精练 12/26 · 上伸格"
+        },
+        "zh-TW": {
+          "translation": "字母 Ll（上伸格）：大寫豎折乾脆直角；小寫 l 一豎從頂線直落第三線，保持垂直不歪斜。",
+          "note": "模組一 · 字母精練 12/26 · 上伸格"
+        },
+        "en": {
+          "translation": "Letter Ll (ascender): Crisp right angle for capital L; lowercase l drops straight from top line to baseline without leaning.",
+          "note": "Unit 1 · Letter 12/26 · ascender"
+        },
+        "fr": {
+          "translation": "Lettre Ll (ascendante) : Angle droit net ; l minuscule descend bien droit de la ligne 1 à la ligne 3.",
+          "note": "Module 1 · Lettre 12/26 · ascendante"
+        },
+        "de": {
+          "translation": "Buchstabe Ll (Oberlänge): Sauberer rechter Winkel; kleines l senkrecht von Linie 1 bis Linie 3.",
+          "note": "Modul 1 · Buchstabe 12/26 · Oberlänge"
+        },
+        "es": {
+          "translation": "Letra Ll (ascendente): Ángulo recto definido; l minúscula vertical de la línea 1 a la 3 sin inclinarse.",
+          "note": "Módulo 1 · Letra 12/26 · ascendente"
+        },
+        "hi": {
+          "translation": "अक्षर Ll (ऊपरी रेखा): स्पष्ट समकोण; छोटा l शीर्ष रेखा से आधार रेखा तक बिल्कुल सीधा नीचे गिरे।",
+          "note": "इकाई 1 · अक्षर 12/26 · ऊपरी रेखा"
+        }
+      }
     },
     {
       "text": "M  M  M  M  M  M  M  M\nm  m  m  m  m  m  m  m\nMm  Mm  Mm  Mm  Mm  Mm\nMake  Mind  Moon  Music",
@@ -105,7 +465,37 @@
       "phonetic": "/em/",
       "exampleSentence": "M is for Make.",
       "note": "模块一 · 字母精练 13/26 · 中格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Mm（中格）：大写两肩尖锐对称；小写 m 占中格，两个拱门圆润等宽，三竖保持平行。",
+          "note": "模块一 · 字母精练 13/26 · 中格"
+        },
+        "zh-TW": {
+          "translation": "字母 Mm（中格）：大寫兩肩尖銳對稱；小寫 m 占中格，兩個拱門圓潤等寬，三豎保持平行。",
+          "note": "模組一 · 字母精練 13/26 · 中格"
+        },
+        "en": {
+          "translation": "Letter Mm (x-height): Sharp symmetric peaks for capital M; lowercase m forms two equal rounded arches with three parallel legs.",
+          "note": "Unit 1 · Letter 13/26 · x-height"
+        },
+        "fr": {
+          "translation": "Lettre Mm (hauteur x) : Pointes symétriques ; m minuscule à deux arches égales et trois jambes parallèles.",
+          "note": "Module 1 · Lettre 13/26 · hauteur x"
+        },
+        "de": {
+          "translation": "Buchstabe Mm (x-Höhe): Symmetrische Spitzen; kleines m mit zwei gleichmäßigen Bögen und parallelen Beinen.",
+          "note": "Modul 1 · Buchstabe 13/26 · x-Höhe"
+        },
+        "es": {
+          "translation": "Letra Mm (altura x): Picos simétricos; m minúscula con dos arcos iguales y tres patas paralelas.",
+          "note": "Módulo 1 · Letra 13/26 · altura x"
+        },
+        "hi": {
+          "translation": "अक्षर Mm (मध्य रेखा): सममित शिखर; छोटा m दो समान गोल मेहराबों और तीन समानांतर डंडियों के साथ।",
+          "note": "इकाई 1 · अक्षर 13/26 · मध्य रेखा"
+        }
+      }
     },
     {
       "text": "N  N  N  N  N  N  N  N\nn  n  n  n  n  n  n  n\nNn  Nn  Nn  Nn  Nn  Nn\nName  Near  Nice  Note",
@@ -113,7 +503,37 @@
       "phonetic": "/en/",
       "exampleSentence": "N is for Name.",
       "note": "模块一 · 字母精练 14/26 · 中格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Nn（中格）：大写竖斜竖三笔利落；小写 n 占中格，一竖接单拱门，肩部圆润、两竖平行。",
+          "note": "模块一 · 字母精练 14/26 · 中格"
+        },
+        "zh-TW": {
+          "translation": "字母 Nn（中格）：大寫豎斜豎三筆俐落；小寫 n 占中格，一豎接單拱門，肩部圓潤、兩豎平行。",
+          "note": "模組一 · 字母精練 14/26 · 中格"
+        },
+        "en": {
+          "translation": "Letter Nn (x-height): Three crisp strokes for capital N; lowercase n pairs one stem with a single smooth rounded arch.",
+          "note": "Unit 1 · Letter 14/26 · x-height"
+        },
+        "fr": {
+          "translation": "Lettre Nn (hauteur x) : Trois traits nets ; n minuscule avec hampe suivie d'une arche régulière.",
+          "note": "Module 1 · Lettre 14/26 · hauteur x"
+        },
+        "de": {
+          "translation": "Buchstabe Nn (x-Höhe): Drei klare Striche; kleines n mit kurzem Schaft und rundem Einzelbogen.",
+          "note": "Modul 1 · Buchstabe 14/26 · x-Höhe"
+        },
+        "es": {
+          "translation": "Letra Nn (altura x): Tres trazos firmes; n minúscula con asta corta y un arco redondo.",
+          "note": "Módulo 1 · Letra 14/26 · altura x"
+        },
+        "hi": {
+          "translation": "अक्षर Nn (मध्य रेखा): तीन साफ़ रेखाएँ; छोटा n एक खड़ी रेखा और एक समान गोल मेहराब के साथ।",
+          "note": "इकाई 1 · अक्षर 14/26 · मध्य रेखा"
+        }
+      }
     },
     {
       "text": "O  O  O  O  O  O  O  O\no  o  o  o  o  o  o  o\nOo  Oo  Oo  Oo  Oo  Oo\nOpen  Only  Over  Ocean",
@@ -121,7 +541,37 @@
       "phonetic": "/əʊ/",
       "exampleSentence": "O is for Open.",
       "note": "模块一 · 字母精练 15/26 · 中格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Oo（中格）：大小写均为饱满椭圆，逆时针一笔闭合，上下分别贴紧格线。",
+          "note": "模块一 · 字母精练 15/26 · 中格"
+        },
+        "zh-TW": {
+          "translation": "字母 Oo（中格）：大小寫均為飽滿橢圓，逆時針一筆閉合，上下分別貼緊格線。",
+          "note": "模組一 · 字母精練 15/26 · 中格"
+        },
+        "en": {
+          "translation": "Letter Oo (x-height): Full balanced ovals closed counterclockwise, touching both top and bottom boundary lines cleanly.",
+          "note": "Unit 1 · Letter 15/26 · x-height"
+        },
+        "fr": {
+          "translation": "Lettre Oo (hauteur x) : Ovales pleins fermés dans le sens antihoraire, touchant bien les lignes.",
+          "note": "Module 1 · Lettre 15/26 · hauteur x"
+        },
+        "de": {
+          "translation": "Buchstabe Oo (x-Höhe): Ausgefüllte Ovale gegen den Uhrzeigersinn, Linien oben und unten sauber berühren.",
+          "note": "Modul 1 · Buchstabe 15/26 · x-Höhe"
+        },
+        "es": {
+          "translation": "Letra Oo (altura x): Óvalos cerrados en sentido antihorario tocando ambas líneas con precisión.",
+          "note": "Módulo 1 · Letra 15/26 · altura x"
+        },
+        "hi": {
+          "translation": "अक्षर Oo (मध्य रेखा): घड़ी की विपरीत दिशा में पूरा अंडाकार, दोनों रेखाओं को ठीक छूता हुआ।",
+          "note": "इकाई 1 · अक्षर 15/26 · मध्य रेखा"
+        }
+      }
     },
     {
       "text": "P  P  P  P  P  P  P  P\np  p  p  p  p  p  p  p\nPp  Pp  Pp  Pp  Pp  Pp\nPage  Park  Plan  Peace",
@@ -129,7 +579,37 @@
       "phonetic": "/piː/",
       "exampleSentence": "P is for Page.",
       "note": "模块一 · 字母精练 16/26 · 下延格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Pp（下延格）：大写半圆占上格；小写 p 竖画穿过第三线延至下格，右圆腹占满中格。",
+          "note": "模块一 · 字母精练 16/26 · 下延格"
+        },
+        "zh-TW": {
+          "translation": "字母 Pp（下延格）：大寫半圓占上格；小寫 p 豎畫穿過第三線延至下格，右圓腹占滿中格。",
+          "note": "模組一 · 字母精練 16/26 · 下延格"
+        },
+        "en": {
+          "translation": "Letter Pp (descender): Capital bowl occupies upper zone; lowercase p extends below the baseline with its round bowl filling x-height.",
+          "note": "Unit 1 · Letter 16/26 · descender"
+        },
+        "fr": {
+          "translation": "Lettre Pp (descendante) : Panse haute pour P ; p minuscule descend sous la ligne de base, rond plein en zone x.",
+          "note": "Module 1 · Lettre 16/26 · descendante"
+        },
+        "de": {
+          "translation": "Buchstabe Pp (Unterlänge): Bauch oben für P; kleines p mit langem Abstrich nach unten und rundem Bauch.",
+          "note": "Modul 1 · Buchstabe 16/26 · Unterlänge"
+        },
+        "es": {
+          "translation": "Letra Pp (descendente): Curva alta en P; p minúscula desciende bajo la base con óvalo en la zona media.",
+          "note": "Módulo 1 · Letra 16/26 · descendente"
+        },
+        "hi": {
+          "translation": "अक्षर Pp (निचली रेखा): बड़ा अर्धवृत्त ऊपर; छोटा p आधार रेखा के नीचे तक डंडी और मध्य में गोल पेट।",
+          "note": "इकाई 1 · अक्षर 16/26 · निचली रेखा"
+        }
+      }
     },
     {
       "text": "Q  Q  Q  Q  Q  Q  Q  Q\nq  q  q  q  q  q  q  q\nQq  Qq  Qq  Qq  Qq  Qq\nQuit  Quiz  Quick  Quiet",
@@ -137,7 +617,37 @@
       "phonetic": "/kjuː/",
       "exampleSentence": "Q is for Quit.",
       "note": "模块一 · 字母精练 17/26 · 下延格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Qq（下延格）：大写椭圆右下加短斜尾；小写 q 先画中格圆腹，再直竖向下延至第四线（可带小挑）。",
+          "note": "模块一 · 字母精练 17/26 · 下延格"
+        },
+        "zh-TW": {
+          "translation": "字母 Qq（下延格）：大寫橢圓右下加短斜尾；小寫 q 先畫中格圓腹，再直豎向下延至第四線（可帶小挑）。",
+          "note": "模組一 · 字母精練 17/26 · 下延格"
+        },
+        "en": {
+          "translation": "Letter Qq (descender): Oval with a short diagonal tail; lowercase q draws the x-height bowl first, then drops straight down.",
+          "note": "Unit 1 · Letter 17/26 · descender"
+        },
+        "fr": {
+          "translation": "Lettre Qq (descendante) : Ovale avec petite queue oblique ; q minuscule rond en zone x puis trait descendant droit.",
+          "note": "Module 1 · Lettre 17/26 · descendante"
+        },
+        "de": {
+          "translation": "Buchstabe Qq (Unterlänge): Oval mit kurzem Schrägschwanz; kleines q erst Bauch in x-Höhe, dann gerader Abstrich.",
+          "note": "Modul 1 · Buchstabe 17/26 · Unterlänge"
+        },
+        "es": {
+          "translation": "Letra Qq (descendente): Óvalo con cola diagonal corta; q minúscula óvalo primero y asta vertical abajo.",
+          "note": "Módulo 1 · Letra 17/26 · descendente"
+        },
+        "hi": {
+          "translation": "अक्षर Qq (निचली रेखा): अंडाकार में दाईं छोटी तिरछी पूँछ; छोटा q पहले गोल पेट फिर सीधी नीचे की डंडी।",
+          "note": "इकाई 1 · अक्षर 17/26 · निचली रेखा"
+        }
+      }
     },
     {
       "text": "R  R  R  R  R  R  R  R\nr  r  r  r  r  r  r  r\nRr  Rr  Rr  Rr  Rr  Rr\nRain  Read  Rest  Right",
@@ -145,7 +655,37 @@
       "phonetic": "/ɑː/",
       "exampleSentence": "R is for Rain.",
       "note": "模块一 · 字母精练 18/26 · 中格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Rr（中格）：大写半圆接斜腿；小写 r 占中格，先短竖再向右上挑出小肩，简洁有力。",
+          "note": "模块一 · 字母精练 18/26 · 中格"
+        },
+        "zh-TW": {
+          "translation": "字母 Rr（中格）：大寫半圓接斜腿；小寫 r 占中格，先短豎再向右上挑出小肩，簡潔有力。",
+          "note": "模組一 · 字母精練 18/26 · 中格"
+        },
+        "en": {
+          "translation": "Letter Rr (x-height): Capital bowl plus angled leg; lowercase r uses a short stem springing into a crisp upper-right shoulder.",
+          "note": "Unit 1 · Letter 18/26 · x-height"
+        },
+        "fr": {
+          "translation": "Lettre Rr (hauteur x) : Panse et jambe oblique ; r minuscule court trait puis épaule nette vers la droite.",
+          "note": "Module 1 · Lettre 18/26 · hauteur x"
+        },
+        "de": {
+          "translation": "Buchstabe Rr (x-Höhe): Halbkreis mit Schrägbein; kleines r kurz nach unten, dann schwungvolle Schulter rechts.",
+          "note": "Modul 1 · Buchstabe 18/26 · x-Höhe"
+        },
+        "es": {
+          "translation": "Letra Rr (altura x): Curva y pierna diagonal; r minúscula con asta corta y hombro hacia la derecha.",
+          "note": "Módulo 1 · Letra 18/26 · altura x"
+        },
+        "hi": {
+          "translation": "अक्षर Rr (मध्य रेखा): अर्धवृत्त और तिरछी टाँग; छोटा r छोटी डंडी के बाद दाईं ओर छोटा कंधा।",
+          "note": "इकाई 1 · अक्षर 18/26 · मध्य रेखा"
+        }
+      }
     },
     {
       "text": "S  S  S  S  S  S  S  S\ns  s  s  s  s  s  s  s\nSs  Ss  Ss  Ss  Ss  Ss\nSafe  Sand  Star  Smile",
@@ -153,7 +693,37 @@
       "phonetic": "/es/",
       "exampleSentence": "S is for Safe.",
       "note": "模块一 · 字母精练 19/26 · 中格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Ss（中格）：大小写均为 S 形双弯曲线，上下两弯对称均衡，重心稳在中心。",
+          "note": "模块一 · 字母精练 19/26 · 中格"
+        },
+        "zh-TW": {
+          "translation": "字母 Ss（中格）：大小寫均為 S 形雙彎曲線，上下兩彎對稱均衡，重心穩在中心。",
+          "note": "模組一 · 字母精練 19/26 · 中格"
+        },
+        "en": {
+          "translation": "Letter Ss (x-height): Balanced double curve in both cases; keep upper and lower bends proportional and centered.",
+          "note": "Unit 1 · Letter 19/26 · x-height"
+        },
+        "fr": {
+          "translation": "Lettre Ss (hauteur x) : Double courbe équilibrée pour les deux casses, centre de gravité bien stable.",
+          "note": "Module 1 · Lettre 19/26 · hauteur x"
+        },
+        "de": {
+          "translation": "Buchstabe Ss (x-Höhe): Ausgewogene Doppelkurve; oberer und unterer Bogen proportional halten.",
+          "note": "Modul 1 · Buchstabe 19/26 · x-Höhe"
+        },
+        "es": {
+          "translation": "Letra Ss (altura x): Doble curva equilibrada en ambas formas; centro bien alineado.",
+          "note": "Módulo 1 · Letra 19/26 · altura x"
+        },
+        "hi": {
+          "translation": "अक्षर Ss (मध्य रेखा): संतुलित दोहरा घुमाव; ऊपर और नीचे के मोड़ समान अनुपात में हों।",
+          "note": "इकाई 1 · अक्षर 19/26 · मध्य रेखा"
+        }
+      }
     },
     {
       "text": "T  T  T  T  T  T  T  T\nt  t  t  t  t  t  t  t\nTt  Tt  Tt  Tt  Tt  Tt\nTake  Time  True  Today",
@@ -161,7 +731,37 @@
       "phonetic": "/tiː/",
       "exampleSentence": "T is for Take.",
       "note": "模块一 · 字母精练 20/26 · 上伸格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Tt（上伸格）：大写横平竖直；小写 t 竖画从上格中部起笔微弯收尾，短横压在中格顶线上。",
+          "note": "模块一 · 字母精练 20/26 · 上伸格"
+        },
+        "zh-TW": {
+          "translation": "字母 Tt（上伸格）：大寫橫平豎直；小寫 t 豎畫從上格中部起筆微彎收尾，短橫壓在中格頂線上。",
+          "note": "模組一 · 字母精練 20/26 · 上伸格"
+        },
+        "en": {
+          "translation": "Letter Tt (ascender): Level top bar and vertical stem; lowercase t curves softly at the foot with a short cross on line 2.",
+          "note": "Unit 1 · Letter 20/26 · ascender"
+        },
+        "fr": {
+          "translation": "Lettre Tt (ascendante) : Barre horizontale droite ; t minuscule légèrement courbé en bas, traverse sur la ligne 2.",
+          "note": "Module 1 · Lettre 20/26 · ascendante"
+        },
+        "de": {
+          "translation": "Buchstabe Tt (Oberlänge): Gerader Dachbalken; kleines t unten leicht gebogen, Querstrich auf Linie 2.",
+          "note": "Modul 1 · Buchstabe 20/26 · Oberlänge"
+        },
+        "es": {
+          "translation": "Letra Tt (ascendente): Barra nivelada y asta recta; t minúscula con curva suave abajo y cruce en línea 2.",
+          "note": "Módulo 1 · Letra 20/26 · ascendente"
+        },
+        "hi": {
+          "translation": "अक्षर Tt (ऊपरी रेखा): सीधी छत और खड़ी डंडी; छोटा t नीचे हल्का मुड़े और दूसरी रेखा पर आड़ी लकीर।",
+          "note": "इकाई 1 · अक्षर 20/26 · ऊपरी रेखा"
+        }
+      }
     },
     {
       "text": "U  U  U  U  U  U  U  U\nu  u  u  u  u  u  u  u\nUu  Uu  Uu  Uu  Uu  Uu\nUnit  User  Upon  Under",
@@ -169,7 +769,37 @@
       "phonetic": "/juː/",
       "exampleSentence": "U is for Unit.",
       "note": "模块一 · 字母精练 21/26 · 中格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Uu（中格）：大写 U 形底部圆润；小写 u 占中格，向下弯转后右侧再补一短竖贴底线。",
+          "note": "模块一 · 字母精练 21/26 · 中格"
+        },
+        "zh-TW": {
+          "translation": "字母 Uu（中格）：大寫 U 形底部圓潤；小寫 u 占中格，向下彎轉後右側再補一短豎貼底線。",
+          "note": "模組一 · 字母精練 21/26 · 中格"
+        },
+        "en": {
+          "translation": "Letter Uu (x-height): Smooth rounded bottom; lowercase u curves across x-height and finishes with a short vertical right stem.",
+          "note": "Unit 1 · Letter 21/26 · x-height"
+        },
+        "fr": {
+          "translation": "Lettre Uu (hauteur x) : Base arrondie ; u minuscule dans la zone x terminé par un petit trait droit.",
+          "note": "Module 1 · Lettre 21/26 · hauteur x"
+        },
+        "de": {
+          "translation": "Buchstabe Uu (x-Höhe): Runder Boden; kleines u in der x-Höhe, rechts mit kurzem geradem Abschluss.",
+          "note": "Modul 1 · Buchstabe 21/26 · x-Höhe"
+        },
+        "es": {
+          "translation": "Letra Uu (altura x): Base redondeada; u minúscula cerrada con un trazo recto corto a la derecha.",
+          "note": "Módulo 1 · Letra 21/26 · altura x"
+        },
+        "hi": {
+          "translation": "अक्षर Uu (मध्य रेखा): गोल निचला भाग; छोटा u मध्य भाग में मुड़कर दाईं छोटी सीधी रेखा से पूरा हो।",
+          "note": "इकाई 1 · अक्षर 21/26 · मध्य रेखा"
+        }
+      }
     },
     {
       "text": "V  V  V  V  V  V  V  V\nv  v  v  v  v  v  v  v\nVv  Vv  Vv  Vv  Vv  Vv\nVast  Very  View  Voice",
@@ -177,7 +807,37 @@
       "phonetic": "/viː/",
       "exampleSentence": "V is for Vast.",
       "note": "模块一 · 字母精练 22/26 · 中格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Vv（中格）：大小写均为两斜笔交于底线一点，夹角对称，收笔干脆不拖泥带水。",
+          "note": "模块一 · 字母精练 22/26 · 中格"
+        },
+        "zh-TW": {
+          "translation": "字母 Vv（中格）：大小寫均為兩斜筆交於底線一點，夾角對稱，收筆乾脆不拖泥帶水。",
+          "note": "模組一 · 字母精練 22/26 · 中格"
+        },
+        "en": {
+          "translation": "Letter Vv (x-height): Two symmetric diagonals meeting cleanly on the baseline at a crisp point.",
+          "note": "Unit 1 · Letter 22/26 · x-height"
+        },
+        "fr": {
+          "translation": "Lettre Vv (hauteur x) : Deux obliques symétriques se rejoignant nettement sur la ligne de base.",
+          "note": "Module 1 · Lettre 22/26 · hauteur x"
+        },
+        "de": {
+          "translation": "Buchstabe Vv (x-Höhe): Zwei symmetrische Schrägstriche treffen sich exakt auf der Grundlinie.",
+          "note": "Modul 1 · Buchstabe 22/26 · x-Höhe"
+        },
+        "es": {
+          "translation": "Letra Vv (altura x): Dos diagonales simétricas unidas con firmeza en la línea base.",
+          "note": "Módulo 1 · Letra 22/26 · altura x"
+        },
+        "hi": {
+          "translation": "अक्षर Vv (मध्य रेखा): दो सममित तिरछी रेखाएँ आधार रेखा के एक बिंदु पर मिलें।",
+          "note": "इकाई 1 · अक्षर 22/26 · मध्य रेखा"
+        }
+      }
     },
     {
       "text": "W  W  W  W  W  W  W  W\nw  w  w  w  w  w  w  w\nWw  Ww  Ww  Ww  Ww  Ww\nWalk  Warm  Wave  Write",
@@ -185,7 +845,37 @@
       "phonetic": "/ˈdʌbljuː/",
       "exampleSentence": "W is for Walk.",
       "note": "模块一 · 字母精练 23/26 · 中格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Ww（中格）：大小写均为双 V 连续折线，四个折角高低一致、斜度均匀。",
+          "note": "模块一 · 字母精练 23/26 · 中格"
+        },
+        "zh-TW": {
+          "translation": "字母 Ww（中格）：大小寫均為雙 V 連續折線，四個折角高低一致、斜度均勻。",
+          "note": "模組一 · 字母精練 23/26 · 中格"
+        },
+        "en": {
+          "translation": "Letter Ww (x-height): Double-V zigzag with four even corners, consistent slant, and matching heights.",
+          "note": "Unit 1 · Letter 23/26 · x-height"
+        },
+        "fr": {
+          "translation": "Lettre Ww (hauteur x) : Double V régulier à quatre angles alignés et pente constante.",
+          "note": "Module 1 · Lettre 23/26 · hauteur x"
+        },
+        "de": {
+          "translation": "Buchstabe Ww (x-Höhe): Doppeltes V mit vier gleich hohen Ecken und einheitlicher Neigung.",
+          "note": "Modul 1 · Buchstabe 23/26 · x-Höhe"
+        },
+        "es": {
+          "translation": "Letra Ww (altura x): Doble V continua con cuatro vértices nivelados y misma inclinación.",
+          "note": "Módulo 1 · Letra 23/26 · altura x"
+        },
+        "hi": {
+          "translation": "अक्षर Ww (मध्य रेखा): लगातार दो V के आकार, चारों कोने बराबर ऊँचाई और समान झुकाव पर।",
+          "note": "इकाई 1 · अक्षर 23/26 · मध्य रेखा"
+        }
+      }
     },
     {
       "text": "X  X  X  X  X  X  X  X\nx  x  x  x  x  x  x  x\nXx  Xx  Xx  Xx  Xx  Xx\nXray  Xbox  Xenon  Xerox",
@@ -193,7 +883,37 @@
       "phonetic": "/eks/",
       "exampleSentence": "X is for Xray.",
       "note": "模块一 · 字母精练 24/26 · 中格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Xx（中格）：大小写均为两斜线在中心交叉，左右对称，起收笔齐平格线。",
+          "note": "模块一 · 字母精练 24/26 · 中格"
+        },
+        "zh-TW": {
+          "translation": "字母 Xx（中格）：大小寫均為兩斜線在中心交叉，左右對稱，起收筆齊平格線。",
+          "note": "模組一 · 字母精練 24/26 · 中格"
+        },
+        "en": {
+          "translation": "Letter Xx (x-height): Two straight diagonals crossing at the exact center with symmetric top and bottom ends.",
+          "note": "Unit 1 · Letter 24/26 · x-height"
+        },
+        "fr": {
+          "translation": "Lettre Xx (hauteur x) : Deux obliques se croisant au centre exact, extrémités bien alignées.",
+          "note": "Module 1 · Lettre 24/26 · hauteur x"
+        },
+        "de": {
+          "translation": "Buchstabe Xx (x-Höhe): Zwei gerade Diagonalen kreuzen sich genau in der Mitte.",
+          "note": "Modul 1 · Buchstabe 24/26 · x-Höhe"
+        },
+        "es": {
+          "translation": "Letra Xx (altura x): Dos diagonales que se cruzan en el centro exacto de forma simétrica.",
+          "note": "Módulo 1 · Letra 24/26 · altura x"
+        },
+        "hi": {
+          "translation": "अक्षर Xx (मध्य रेखा): दो तिरछी रेखाएँ ठीक केंद्र में एक-दूसरे को काटें।",
+          "note": "इकाई 1 · अक्षर 24/26 · मध्य रेखा"
+        }
+      }
     },
     {
       "text": "Y  Y  Y  Y  Y  Y  Y  Y\ny  y  y  y  y  y  y  y\nYy  Yy  Yy  Yy  Yy  Yy\nYear  Your  Yard  Young",
@@ -201,7 +921,37 @@
       "phonetic": "/waɪ/",
       "exampleSentence": "Y is for Year.",
       "note": "模块一 · 字母精练 25/26 · 下延格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Yy（下延格）：大写 Y 交于中线；小写 y 先写中格 V 形或圆底，再向左下方斜延至第四线。",
+          "note": "模块一 · 字母精练 25/26 · 下延格"
+        },
+        "zh-TW": {
+          "translation": "字母 Yy（下延格）：大寫 Y 交於中線；小寫 y 先寫中格 V 形或圓底，再向左下方斜延至第四線。",
+          "note": "模組一 · 字母精練 25/26 · 下延格"
+        },
+        "en": {
+          "translation": "Letter Yy (descender): Capital Y meets at midline; lowercase y starts with a v/u cup and slants down-left to line 4.",
+          "note": "Unit 1 · Letter 25/26 · descender"
+        },
+        "fr": {
+          "translation": "Lettre Yy (descendante) : Jonction au milieu pour Y ; y minuscule descend en oblique vers la gauche sous la ligne.",
+          "note": "Module 1 · Lettre 25/26 · descendante"
+        },
+        "de": {
+          "translation": "Buchstabe Yy (Unterlänge): Großes Y teilt sich mittig; kleines y läuft schräg links zur vierten Linie.",
+          "note": "Modul 1 · Buchstabe 25/26 · Unterlänge"
+        },
+        "es": {
+          "translation": "Letra Yy (descendente): Unión central en Y; y minúscula cae en diagonal a la izquierda hasta la línea 4.",
+          "note": "Módulo 1 · Letra 25/26 · descendente"
+        },
+        "hi": {
+          "translation": "अक्षर Yy (निचली रेखा): बड़ा Y मध्य में मिले; छोटा y बाईं ओर तिरछा चौथी रेखा तक जाए।",
+          "note": "इकाई 1 · अक्षर 25/26 · निचली रेखा"
+        }
+      }
     },
     {
       "text": "Z  Z  Z  Z  Z  Z  Z  Z\nz  z  z  z  z  z  z  z\nZz  Zz  Zz  Zz  Zz  Zz\nZero  Zone  Zoom  Zebra",
@@ -209,163 +959,1003 @@
       "phonetic": "/zed/",
       "exampleSentence": "Z is for Zero.",
       "note": "模块一 · 字母精练 26/26 · 中格",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "字母 Zz（中格）：大小写均为横-斜-横三折，上下两横平行等长，斜线干脆。",
+          "note": "模块一 · 字母精练 26/26 · 中格"
+        },
+        "zh-TW": {
+          "translation": "字母 Zz（中格）：大小寫均為橫-斜-橫三折，上下兩橫平行等長，斜線乾脆。",
+          "note": "模組一 · 字母精練 26/26 · 中格"
+        },
+        "en": {
+          "translation": "Letter Zz (x-height): Crisp horizontal-diagonal-horizontal strokes with equal, parallel top and bottom bars.",
+          "note": "Unit 1 · Letter 26/26 · x-height"
+        },
+        "fr": {
+          "translation": "Lettre Zz (hauteur x) : Trait horizontal–oblique–horizontal avec deux barres parallèles égales.",
+          "note": "Module 1 · Lettre 26/26 · hauteur x"
+        },
+        "de": {
+          "translation": "Buchstabe Zz (x-Höhe): Waagerecht–schräg–waagerecht mit gleich langen parallelen Balken.",
+          "note": "Modul 1 · Buchstabe 26/26 · x-Höhe"
+        },
+        "es": {
+          "translation": "Letra Zz (altura x): Horizontal–diagonal–horizontal con barras paralelas del mismo largo.",
+          "note": "Módulo 1 · Letra 26/26 · altura x"
+        },
+        "hi": {
+          "translation": "अक्षर Zz (मध्य रेखा): आड़ी-तिरछी-आड़ी तीन रेखाएँ; ऊपर और नीचे की रेखाएँ समानांतर व बराबर।",
+          "note": "इकाई 1 · अक्षर 26/26 · मध्य रेखा"
+        }
+      }
     },
     {
       "text": "a  c  e  o  s  a  c  e  o  s\nm  n  r  u  v  w  x  z\nac  eo  mn  nu  vw  xz\ncame  none  over  zone  warm",
       "translation": "中格矮圆字母组：13 个纯中格小写字母，重点保持高度完全一致、上下贴紧第二与第三线。",
       "note": "模块二 · 同笔形强化 1/6 · 纯中格字母",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "中格矮圆字母组：13 个纯中格小写字母，重点保持高度完全一致、上下贴紧第二与第三线。",
+          "note": "模块二 · 同笔形强化 1/6 · 纯中格字母"
+        },
+        "zh-TW": {
+          "translation": "中格矮圓字母組：13 個純中格小寫字母，重點保持高度完全一致、上下貼緊第二與第三線。",
+          "note": "模組二 · 同筆形強化 1/6 · 純中格字母"
+        },
+        "en": {
+          "translation": "X-height group: 13 lowercase letters fitting tightly between line 2 and line 3 at equal height.",
+          "note": "Unit 2 · Shape Drill 1/6 · X-height"
+        },
+        "fr": {
+          "translation": "Groupe hauteur x : 13 minuscules tenant strictement entre les lignes 2 et 3.",
+          "note": "Module 2 · Formes 1/6 · Hauteur x"
+        },
+        "de": {
+          "translation": "Mittelband-Gruppe: 13 Kleinbuchstaben gleich hoch exakt zwischen Linie 2 und 3.",
+          "note": "Modul 2 · Formen 1/6 · x-Höhe"
+        },
+        "es": {
+          "translation": "Grupo altura x: 13 minúsculas alineadas con precisión entre las líneas 2 y 3.",
+          "note": "Módulo 2 · Forma 1/6 · Altura x"
+        },
+        "hi": {
+          "translation": "मध्य रेखा समूह: 13 छोटे अक्षर दूसरी व तीसरी रेखा के बीच समान ऊँचाई पर।",
+          "note": "इकाई 2 · आकृति 1/6 · मध्य अक्षर"
+        }
+      }
     },
     {
       "text": "b  d  f  h  k  l  t  b  d  h\nbd  fh  kl  lt  bf  dk\nball  desk  fish  hand\nkeep  look  time  tall",
       "translation": "上伸高个字母组：7 个上伸小写字母，竖画尽量垂直平行，顶部齐平第一线（t 略低）。",
       "note": "模块二 · 同笔形强化 2/6 · 上伸格字母",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "上伸高个字母组：7 个上伸小写字母，竖画尽量垂直平行，顶部齐平第一线（t 略低）。",
+          "note": "模块二 · 同笔形强化 2/6 · 上伸格字母"
+        },
+        "zh-TW": {
+          "translation": "上伸高個字母組：7 個上伸小寫字母，豎畫盡量垂直平行，頂部齊平第一線（t 略低）。",
+          "note": "模組二 · 同筆形強化 2/6 · 上伸格字母"
+        },
+        "en": {
+          "translation": "Ascender group: 7 tall lowercase letters with parallel vertical stems reaching line 1 (t slightly lower).",
+          "note": "Unit 2 · Shape Drill 2/6 · Ascenders"
+        },
+        "fr": {
+          "translation": "Groupe ascendantes : 7 minuscules hautes avec hampes parallèles jusqu'à la ligne 1 (t un peu plus bas).",
+          "note": "Module 2 · Formes 2/6 · Ascendantes"
+        },
+        "de": {
+          "translation": "Oberlängen-Gruppe: 7 hohe Kleinbuchstaben mit parallelen Schäften bis Linie 1 (t etwas tiefer).",
+          "note": "Modul 2 · Formen 2/6 · Oberlängen"
+        },
+        "es": {
+          "translation": "Grupo ascendentes: 7 minúsculas altas con astas paralelas hasta la línea 1 (t un poco menor).",
+          "note": "Módulo 2 · Forma 2/6 · Ascendentes"
+        },
+        "hi": {
+          "translation": "ऊपरी रेखा समूह: 7 लंबे छोटे अक्षर, खड़ी रेखाएँ समानांतर शीर्ष तक (t थोड़ा छोटा)।",
+          "note": "इकाई 2 · आकृति 2/6 · ऊपरी अक्षर"
+        }
+      }
     },
     {
       "text": "g  j  p  q  y  g  j  p  q  y\ngj  pq  gy  jp  qy  gp\ngame  jump  page  quiz\nyear  good  play  quiet",
       "translation": "下延垂尾字母组：5 个下延小写字母，圆腹在中格、垂尾稳定延伸至第四线。",
       "note": "模块二 · 同笔形强化 3/6 · 下延格字母",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "下延垂尾字母组：5 个下延小写字母，圆腹在中格、垂尾稳定延伸至第四线。",
+          "note": "模块二 · 同笔形强化 3/6 · 下延格字母"
+        },
+        "zh-TW": {
+          "translation": "下延垂尾字母組：5 個下延小寫字母，圓腹在中格、垂尾穩定延伸至第四線。",
+          "note": "模組二 · 同筆形強化 3/6 · 下延格字母"
+        },
+        "en": {
+          "translation": "Descender group: 5 lowercase letters keeping round bowls in x-height and tails reaching line 4.",
+          "note": "Unit 2 · Shape Drill 3/6 · Descenders"
+        },
+        "fr": {
+          "translation": "Groupe descendantes : 5 minuscules à panse en zone x et queue descendant à la ligne 4.",
+          "note": "Module 2 · Formes 3/6 · Descendantes"
+        },
+        "de": {
+          "translation": "Unterlängen-Gruppe: 5 Kleinbuchstaben mit Bauch im Mittelband und Unterlänge bis Linie 4.",
+          "note": "Modul 2 · Formen 3/6 · Unterlängen"
+        },
+        "es": {
+          "translation": "Grupo descendentes: 5 minúsculas con óvalo central y cola firme hasta la línea 4.",
+          "note": "Módulo 2 · Forma 3/6 · Descendentes"
+        },
+        "hi": {
+          "translation": "निचली रेखा समूह: 5 अक्षर जिनका गोल भाग मध्य में और पूँछ चौथी रेखा तक जाए।",
+          "note": "इकाई 2 · आकृति 3/6 · निचले अक्षर"
+        }
+      }
     },
     {
       "text": "b d  b d  p q  p q  b p  d q\nn u  n u  m w  m w  i l  I l\nbad  dad  pop  quip\nnow  won  ill  mill  will",
       "translation": "镜像与易混字母对比组：重点区分 b/d 朝向、p/q 朝向、n/u 开口方向以及 I/l 竖线。",
       "note": "模块二 · 易混对比 4/6 · 镜像字母辨析",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "镜像与易混字母对比组：重点区分 b/d 朝向、p/q 朝向、n/u 开口方向以及 I/l 竖线。",
+          "note": "模块二 · 易混对比 4/6 · 镜像字母辨析"
+        },
+        "zh-TW": {
+          "translation": "鏡像與易混字母對比組：重點區分 b/d 朝向、p/q 朝向、n/u 開口方向以及 I/l 豎線。",
+          "note": "模組二 · 易混對比 4/6 · 鏡像字母辨析"
+        },
+        "en": {
+          "translation": "Mirror & look-alike drill: contrast b/d, p/q, n/u orientation, and I/l vertical strokes.",
+          "note": "Unit 2 · Confusables 4/6 · Mirror Pairs"
+        },
+        "fr": {
+          "translation": "Lettres miroirs : distinguer b/d, p/q, n/u et les traits de I/l.",
+          "note": "Module 2 · Contrastes 4/6 · Miroirs"
+        },
+        "de": {
+          "translation": "Spiegel- & Verwechslungsbuchstaben: b/d, p/q, n/u sowie I/l klar unterscheiden.",
+          "note": "Modul 2 · Verwechslung 4/6 · Paare"
+        },
+        "es": {
+          "translation": "Letras espejo y similares: diferenciar b/d, p/q, n/u y I/l.",
+          "note": "Módulo 2 · Contraste 4/6 · Espejo"
+        },
+        "hi": {
+          "translation": "दर्पण व भ्रामक अक्षर: b/d, p/q, n/u की दिशा और I/l में अंतर स्पष्ट करें।",
+          "note": "इकाई 2 · तुलना 4/6 · समान अक्षर"
+        }
+      }
     },
     {
       "text": "A E F H I K L M N\nT V W X Y Z  A E F H\nAE  FH  IK  LM  NT  VW  XYZ\nTEAM  MILK  WAVE  NEXT  ZONE",
       "translation": "直线折角大写字母组：15 个以直线和折角为主的大写字母，横平竖直、折角干脆利落。",
       "note": "模块二 · 大写分类 5/6 · 直线折角组",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "直线折角大写字母组：15 个以直线和折角为主的大写字母，横平竖直、折角干脆利落。",
+          "note": "模块二 · 大写分类 5/6 · 直线折角组"
+        },
+        "zh-TW": {
+          "translation": "直線折角大寫字母組：15 個以直線和折角為主的大寫字母，橫平豎直、折角乾脆俐落。",
+          "note": "模組二 · 大寫分類 5/6 · 直線折角組"
+        },
+        "en": {
+          "translation": "Straight-stroke capitals: 15 angular uppercase letters with level bars and crisp corners.",
+          "note": "Unit 2 · Capitals 5/6 · Straight"
+        },
+        "fr": {
+          "translation": "Majuscules droites : 15 lettres angulaires aux traits horizontaux et verticaux nets.",
+          "note": "Module 2 · Majuscules 5/6 · Droites"
+        },
+        "de": {
+          "translation": "Gerade Großbuchstaben: 15 eckige Buchstaben mit klaren Winkeln und geraden Linien.",
+          "note": "Modul 2 · Großbuchst. 5/6 · Gerade"
+        },
+        "es": {
+          "translation": "Mayúsculas rectas: 15 letras angulares con barras niveladas y esquinas firmes.",
+          "note": "Módulo 2 · Mayúsculas 5/6 · Rectas"
+        },
+        "hi": {
+          "translation": "सीधी रेखा वाले बड़े अक्षर: 15 कोणीय अक्षर साफ़ व सीधी रेखाओं के साथ।",
+          "note": "इकाई 2 · बड़े अक्षर 5/6 · सीधी रेखा"
+        }
+      }
     },
     {
       "text": "B C D G J O P Q R S U\nBC  DG  JO  PQ  RS  SU\nGOOD  BOOK  OPEN  STAR\nPURE  JUST  ROAD  CALM",
       "translation": "圆弧曲线大写字母组：11 个含圆弧的大写字母，弧线饱满圆润、重心平稳不倾倒。",
       "note": "模块二 · 大写分类 6/6 · 圆弧曲线组",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "圆弧曲线大写字母组：11 个含圆弧的大写字母，弧线饱满圆润、重心平稳不倾倒。",
+          "note": "模块二 · 大写分类 6/6 · 圆弧曲线组"
+        },
+        "zh-TW": {
+          "translation": "圓弧曲線大寫字母組：11 個含圓弧的大寫字母，弧線飽滿圓潤、重心平穩不傾倒。",
+          "note": "模組二 · 大寫分類 6/6 · 圓弧曲線組"
+        },
+        "en": {
+          "translation": "Curved capitals: 11 rounded uppercase letters with smooth arcs and steady balance.",
+          "note": "Unit 2 · Capitals 6/6 · Curved"
+        },
+        "fr": {
+          "translation": "Majuscules courbes : 11 lettres arrondies aux arcs souples et équilibrés.",
+          "note": "Module 2 · Majuscules 6/6 · Courbes"
+        },
+        "de": {
+          "translation": "Gebogene Großbuchstaben: 11 runde Buchstaben mit gleichmäßigen Bögen.",
+          "note": "Modul 2 · Großbuchst. 6/6 · Rund"
+        },
+        "es": {
+          "translation": "Mayúsculas curvas: 11 letras redondeadas con arcos fluidos y estables.",
+          "note": "Módulo 2 · Mayúsculas 6/6 · Curvas"
+        },
+        "hi": {
+          "translation": "गोल घुमावदार बड़े अक्षर: 11 अक्षर संतुलित व चिकने चाप के साथ।",
+          "note": "इकाई 2 · बड़े अक्षर 6/6 · गोल चाप"
+        }
+      }
     },
     {
       "text": "A  B  C  D  E  F  G\nH  I  J  K  L  M  N\nO  P  Q  R  S  T\nU  V  W  X  Y  Z",
       "translation": "26 个大写英文字母全景：保持字高一致、字距均匀，检查每个字母的骨架是否端正。",
       "note": "模块三 · 字母表巡礼 1/3 · 大写全表",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "26 个大写英文字母全景：保持字高一致、字距均匀，检查每个字母的骨架是否端正。",
+          "note": "模块三 · 字母表巡礼 1/3 · 大写全表"
+        },
+        "zh-TW": {
+          "translation": "26 個大寫英文字母全景：保持字高一致、字距均勻，檢查每個字母的骨架是否端正。",
+          "note": "模組三 · 字母表巡禮 1/3 · 大寫全表"
+        },
+        "en": {
+          "translation": "Full uppercase A–Z overview: keep uniform height, even spacing, and upright proportions.",
+          "note": "Unit 3 · Alphabet 1/3 · Uppercase"
+        },
+        "fr": {
+          "translation": "Alphabet complet A–Z en majuscules : hauteur régulière et espacement équilibré.",
+          "note": "Module 3 · Alphabet 1/3 · Majuscules"
+        },
+        "de": {
+          "translation": "Gesamtes Großbuchstaben-Alphabet A–Z: gleiche Höhe und ruhige Abstände.",
+          "note": "Modul 3 · Alphabet 1/3 · Groß"
+        },
+        "es": {
+          "translation": "Abecedario completo A–Z en mayúsculas: altura uniforme y buen espaciado.",
+          "note": "Módulo 3 · Alfabeto 1/3 · Mayúsculas"
+        },
+        "hi": {
+          "translation": "संपूर्ण बड़े अक्षर A–Z: समान ऊँचाई और बराबर दूरी बनाए रखें।",
+          "note": "इकाई 3 · वर्णमाला 1/3 · बड़े अक्षर"
+        }
+      }
     },
     {
       "text": "a  b  c  d  e  f  g\nh  i  j  k  l  m  n\no  p  q  r  s  t\nu  v  w  x  y  z",
       "translation": "26 个小写英文字母全景：留意中格、上伸格、下延格的高低落差，写出节奏感。",
       "note": "模块三 · 字母表巡礼 2/3 · 小写全表",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "26 个小写英文字母全景：留意中格、上伸格、下延格的高低落差，写出节奏感。",
+          "note": "模块三 · 字母表巡礼 2/3 · 小写全表"
+        },
+        "zh-TW": {
+          "translation": "26 個小寫英文字母全景：留意中格、上伸格、下延格的高低落差，寫出節奏感。",
+          "note": "模組三 · 字母表巡禮 2/3 · 小寫全表"
+        },
+        "en": {
+          "translation": "Full lowercase a–z overview: emphasize clear rhythm across x-height, ascenders, and descenders.",
+          "note": "Unit 3 · Alphabet 2/3 · Lowercase"
+        },
+        "fr": {
+          "translation": "Alphabet complet a–z en minuscules : marquer le contraste des ascendantes/descendantes.",
+          "note": "Module 3 · Alphabet 2/3 · Minuscules"
+        },
+        "de": {
+          "translation": "Gesamtes Kleinbuchstaben-Alphabet a–z: klares Spiel zwischen Mittel-, Ober- und Unterlänge.",
+          "note": "Modul 3 · Alphabet 2/3 · Klein"
+        },
+        "es": {
+          "translation": "Abecedario completo a–z en minúsculas: ritmo claro entre zonas alta, media y baja.",
+          "note": "Módulo 3 · Alfabeto 2/3 · Minúsculas"
+        },
+        "hi": {
+          "translation": "संपूर्ण छोटे अक्षर a–z: मध्य, ऊपरी व निचली रेखाओं का स्पष्ट संतुलन।",
+          "note": "इकाई 3 · वर्णमाला 2/3 · छोटे अक्षर"
+        }
+      }
     },
     {
       "text": "Aa  Bb  Cc  Dd  Ee  Ff  Gg\nHh  Ii  Jj  Kk  Ll  Mm  Nn\nOo  Pp  Qq  Rr  Ss  Tt\nUu  Vv  Ww  Xx  Yy  Zz",
       "translation": "Aa–Zz 大小写对照全景：训练大小写切换时的比例协调与连贯手感。",
       "note": "模块三 · 字母表巡礼 3/3 · 大小写对照",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "Aa–Zz 大小写对照全景：训练大小写切换时的比例协调与连贯手感。",
+          "note": "模块三 · 字母表巡礼 3/3 · 大小写对照"
+        },
+        "zh-TW": {
+          "translation": "Aa–Zz 大小寫對照全景：訓練大小寫切換時的比例協調與連貫手感。",
+          "note": "模組三 · 字母表巡禮 3/3 · 大小寫對照"
+        },
+        "en": {
+          "translation": "Paired Aa–Zz chart: train smooth scale transitions between uppercase and lowercase.",
+          "note": "Unit 3 · Alphabet 3/3 · Aa–Zz Pairs"
+        },
+        "fr": {
+          "translation": "Tableau Aa–Zz apparié : enchaîner majuscules et minuscules avec proportions justes.",
+          "note": "Module 3 · Alphabet 3/3 · Paires Aa–Zz"
+        },
+        "de": {
+          "translation": "Aa–Zz-Paartabelle: flüssigen Wechsel zwischen Groß- und Kleinschreibung üben.",
+          "note": "Modul 3 · Alphabet 3/3 · Aa–Zz"
+        },
+        "es": {
+          "translation": "Tabla Aa–Zz emparejada: entrena la proporción al alternar mayúsculas y minúsculas.",
+          "note": "Módulo 3 · Alfabeto 3/3 · Pares Aa–Zz"
+        },
+        "hi": {
+          "translation": "Aa–Zz युग्म अभ्यास: बड़े और छोटे अक्षर साथ लिखने का संतुलन साधें।",
+          "note": "इकाई 3 · वर्णमाला 3/3 · Aa–Zz जोड़ी"
+        }
+      }
     },
     {
       "text": "0  0  1  1  2  2  3  3  4  4\n0 1 2 3 4  0 1 2 3 4\n10  21  32  43  204  314\n1234  4321  2026  1024",
       "translation": "数字 0–4 专项：数字高度齐平大写字母（占上中两格），0 为椭圆，2/3 转折圆润。",
       "note": "模块四 · 数字与符号 01/11 · 数字 0–4",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "数字 0–4 专项：数字高度齐平大写字母（占上中两格），0 为椭圆，2/3 转折圆润。",
+          "note": "模块四 · 数字与符号 01/11 · 数字 0–4"
+        },
+        "zh-TW": {
+          "translation": "數字 0–4 專項：數字高度齊平大寫字母（占上中兩格），0 為橢圓，2/3 轉折圓潤。",
+          "note": "模組四 · 數字與符號 01/11 · 數字 0–4"
+        },
+        "en": {
+          "translation": "Digits 0–4: match cap height (top two zones); keep 0 oval and curves of 2/3 smooth.",
+          "note": "Unit 4 · Digits & Symbols 01/11 · 0–4"
+        },
+        "fr": {
+          "translation": "Chiffres 0–4 : hauteur des majuscules, 0 ovale, courbes fluides pour 2 et 3.",
+          "note": "Module 4 · Chiffres & Symboles 01/11 · 0–4"
+        },
+        "de": {
+          "translation": "Ziffern 0–4: gleiche Höhe wie Großbuchstaben, 0 oval, 2 und 3 weich gerundet.",
+          "note": "Modul 4 · Zahlen & Symbole 01/11 · 0–4"
+        },
+        "es": {
+          "translation": "Dígitos 0–4: altura de mayúsculas, 0 ovalado y curvas suaves en 2 y 3.",
+          "note": "Módulo 4 · Números y Símbolos 01/11 · 0–4"
+        },
+        "hi": {
+          "translation": "अंक 0–4: बड़े अक्षरों के बराबर ऊँचाई; 0 अंडाकार और 2/3 के मोड़ चिकने।",
+          "note": "इकाई 4 · अंक व चिह्न 01/11 · 0–4"
+        }
+      }
     },
     {
       "text": "5  5  6  6  7  7  8  8  9  9\n5 6 7 8 9  5 6 7 8 9\n0 1 2 3 4 5 6 7 8 9\n98765  56789  13579  24680",
       "translation": "数字 5–9 与 0–9 全排：注意 8 的上下双环对称，6 与 9 的圆腹方向相反。",
       "note": "模块四 · 数字与符号 02/11 · 数字 5–9",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "数字 5–9 与 0–9 全排：注意 8 的上下双环对称，6 与 9 的圆腹方向相反。",
+          "note": "模块四 · 数字与符号 02/11 · 数字 5–9"
+        },
+        "zh-TW": {
+          "translation": "數字 5–9 與 0–9 全排：注意 8 的上下雙環對稱，6 與 9 的圓腹方向相反。",
+          "note": "模組四 · 數字與符號 02/11 · 數字 5–9"
+        },
+        "en": {
+          "translation": "Digits 5–9 & full 0–9 row: balance the twin loops of 8 and opposite bowls of 6 and 9.",
+          "note": "Unit 4 · Digits & Symbols 02/11 · 5–9"
+        },
+        "fr": {
+          "translation": "Chiffres 5–9 et 0–9 : boucles symétriques pour 8, panses opposées pour 6 et 9.",
+          "note": "Module 4 · Chiffres & Symboles 02/11 · 5–9"
+        },
+        "de": {
+          "translation": "Ziffern 5–9 & Reihe 0–9: doppelte Schlaufe der 8 symmetrisch, 6 und 9 spiegelbildlich.",
+          "note": "Modul 4 · Zahlen & Symbole 02/11 · 5–9"
+        },
+        "es": {
+          "translation": "Dígitos 5–9 y serie 0–9: equilibrar el 8 y los giros opuestos de 6 y 9.",
+          "note": "Módulo 4 · Números y Símbolos 02/11 · 5–9"
+        },
+        "hi": {
+          "translation": "अंक 5–9 व 0–9: 8 के दोनों छल्ले सममित और 6 व 9 के घुमाव विपरीत दिशा में।",
+          "note": "इकाई 4 · अंक व चिह्न 02/11 · 5–9"
+        }
+      }
     },
     {
       "text": ".  .  .  ?  ?  ?  !  !  !\n. ? !  . ? !  . ? !\nYes.  Really?  Great!\nWait!  Who?  I am ready.",
       "translation": "句末标点专项（句号 . 问号 ? 感叹号 !）：句号实心小圆点贴底线，问号/感叹号垂直端正。",
       "note": "模块四 · 数字与符号 03/11 · 句末标点",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "句末标点专项（句号 . 问号 ? 感叹号 !）：句号实心小圆点贴底线，问号/感叹号垂直端正。",
+          "note": "模块四 · 数字与符号 03/11 · 句末标点"
+        },
+        "zh-TW": {
+          "translation": "句末標點專項（句號 . 問號 ? 驚嘆號 !）：句號實心小圓點貼底線，問號/驚嘆號垂直端正。",
+          "note": "模組四 · 數字與符號 03/11 · 句末標點"
+        },
+        "en": {
+          "translation": "Sentence endings (. ? !): crisp dot on the baseline; upright stems for question and exclamation marks.",
+          "note": "Unit 4 · Digits & Symbols 03/11 · . ? !"
+        },
+        "fr": {
+          "translation": "Ponctuation finale (. ? !) : point net sur la ligne, ? et ! bien verticaux.",
+          "note": "Module 4 · Chiffres & Symboles 03/11 · . ? !"
+        },
+        "de": {
+          "translation": "Satzendezeichen (. ? !): klarer Punkt auf der Linie, ? und ! gerade ausgerichtet.",
+          "note": "Modul 4 · Zahlen & Symbole 03/11 · . ? !"
+        },
+        "es": {
+          "translation": "Puntuación final (. ? !): punto firme en la base; ? y ! bien rectos.",
+          "note": "Módulo 4 · Números y Símbolos 03/11 · . ? !"
+        },
+        "hi": {
+          "translation": "वाक्य अंत चिह्न (. ? !): बिंदु आधार रेखा पर और ? / ! बिल्कुल सीधे।",
+          "note": "इकाई 4 · अंक व चिह्न 03/11 · . ? !"
+        }
+      }
     },
     {
       "text": ",  ,  ;  ;  :  :  -  -\n, ; : -  , ; : -\nred, blue, and green\nNote: one-to-one; step-by-step.",
       "translation": "停顿与连接标点（逗号 , 分号 ; 冒号 : 连字符 -）：逗号带小撇贴底线，连字符居中短横。",
       "note": "模块四 · 数字与符号 04/11 · 停顿连接符",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "停顿与连接标点（逗号 , 分号 ; 冒号 : 连字符 -）：逗号带小撇贴底线，连字符居中短横。",
+          "note": "模块四 · 数字与符号 04/11 · 停顿连接符"
+        },
+        "zh-TW": {
+          "translation": "停頓與連接標點（逗號 , 分號 ; 冒號 : 連字號 -）：逗號帶小撇貼底線，連字號居中短橫。",
+          "note": "模組四 · 數字與符號 04/11 · 停頓連接符"
+        },
+        "en": {
+          "translation": "Pause & join marks (, ; : -): comma tail dips slightly below baseline; hyphen centered mid-zone.",
+          "note": "Unit 4 · Digits & Symbols 04/11 · , ; : -"
+        },
+        "fr": {
+          "translation": "Pauses et liaisons (, ; : -) : virgule sous la ligne, trait d'union centré.",
+          "note": "Module 4 · Chiffres & Symboles 04/11 · , ; : -"
+        },
+        "de": {
+          "translation": "Gliederungszeichen (, ; : -): Komma leicht unter der Grundlinie, Bindestrich mittig.",
+          "note": "Modul 4 · Zahlen & Symbole 04/11 · , ; : -"
+        },
+        "es": {
+          "translation": "Pausas y uniones (, ; : -): coma bajo la línea, guion centrado a media altura.",
+          "note": "Módulo 4 · Números y Símbolos 04/11 · , ; : -"
+        },
+        "hi": {
+          "translation": "विराम व योजक चिह्न (, ; : -): अल्पविराम हल्का नीचे, हाइफ़न ठीक मध्य में।",
+          "note": "इकाई 4 · अंक व चिह्न 04/11 · , ; : -"
+        }
+      }
     },
     {
       "text": "'  '  '  \"  \"  \"  ' \"  ' \"\nI'm  it's  don't  we'll\n\"Hello!\"  \"Thank you.\"\nShe said, \"Let's go!\"",
       "translation": "撇号与引号（' \"）：用于英文缩写与直接引语，位置齐平上格顶部，短促清晰。",
       "note": "模块四 · 数字与符号 05/11 · 撇号与引号",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "撇号与引号（' \"）：用于英文缩写与直接引语，位置齐平上格顶部，短促清晰。",
+          "note": "模块四 · 数字与符号 05/11 · 撇号与引号"
+        },
+        "zh-TW": {
+          "translation": "撇號與引號（' \"）：用於英文縮寫與直接引語，位置齊平上格頂部，短促清晰。",
+          "note": "模組四 · 數字與符號 05/11 · 撇號與引號"
+        },
+        "en": {
+          "translation": "Apostrophe & quotes (' \"): place crisply near the top line for contractions and direct speech.",
+          "note": "Unit 4 · Digits & Symbols 05/11 · Quotes"
+        },
+        "fr": {
+          "translation": "Apostrophe et guillemets (' \") : nets près de la ligne haute pour élisions et citations.",
+          "note": "Module 4 · Chiffres & Symboles 05/11 · Guillemets"
+        },
+        "de": {
+          "translation": "Apostroph & Anführungszeichen (' \"): kurz und klar nahe der Oberlinie setzen.",
+          "note": "Modul 4 · Zahlen & Symbole 05/11 · Zeichen"
+        },
+        "es": {
+          "translation": "Apóstrofo y comillas (' \"): breves y claros cerca de la línea superior.",
+          "note": "Módulo 4 · Números y Símbolos 05/11 · Comillas"
+        },
+        "hi": {
+          "translation": "अपॉस्ट्रॉफी व उद्धरण चिह्न (' \"): शीर्ष रेखा के पास छोटे और स्पष्ट।",
+          "note": "इकाई 4 · अंक व चिह्न 05/11 · उद्धरण"
+        }
+      }
     },
     {
       "text": "( )  ( )  [ ]  [ ]  { }  { }\n(a)  (b)  [1]  [2]  {x}\n(10 + 20)  [Page 1]  {OK}\n(yes / no)  [A-Z]  {0-9}",
       "translation": "括号配对练习（圆括号 ( ) 方括号 [ ] 花括号 { }）：左右成对对称，弧度或折角清晰。",
       "note": "模块四 · 数字与符号 06/11 · 括号系列",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "括号配对练习（圆括号 ( ) 方括号 [ ] 花括号 { }）：左右成对对称，弧度或折角清晰。",
+          "note": "模块四 · 数字与符号 06/11 · 括号系列"
+        },
+        "zh-TW": {
+          "translation": "括號配對練習（圓括號 ( ) 方括號 [ ] 花括號 { }）：左右成對對稱，弧度或折角清晰。",
+          "note": "模組四 · 數字與符號 06/11 · 括號系列"
+        },
+        "en": {
+          "translation": "Bracket pairs (( ) [ ] { }): keep left and right pairs symmetric with clean arcs and corners.",
+          "note": "Unit 4 · Digits & Symbols 06/11 · Brackets"
+        },
+        "fr": {
+          "translation": "Parenthèses et crochets (( ) [ ] { }) : paires symétriques, angles et courbes nets.",
+          "note": "Module 4 · Chiffres & Symboles 06/11 · Parenthèses"
+        },
+        "de": {
+          "translation": "Klammerpaare (( ) [ ] { }): Paare symmetrisch, Bögen und Ecken sauber formen.",
+          "note": "Modul 4 · Zahlen & Symbole 06/11 · Klammern"
+        },
+        "es": {
+          "translation": "Paréntesis y llaves (( ) [ ] { }): pares simétricos con curvas y ángulos definidos.",
+          "note": "Módulo 4 · Números y Símbolos 06/11 · Paréntesis"
+        },
+        "hi": {
+          "translation": "कोष्ठक युग्म (( ) [ ] { }): दाएँ-बाएँ जोड़े सममित और साफ़ मोड़ के साथ।",
+          "note": "इकाई 4 · अंक व चिह्न 06/11 · कोष्ठक"
+        }
+      }
     },
     {
       "text": "+  -  *  /  =  <  >  %\n1 + 2 = 3   9 - 4 = 5\n3 * 4 = 12  8 / 2 = 4\n5 < 8  9 > 6  100%  50%",
       "translation": "数学运算符号（+ - * / = < > %）：加减乘除与等号大小适中居中，百分号两圆对称。",
       "note": "模块四 · 数字与符号 07/11 · 数学运算",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "数学运算符号（+ - * / = < > %）：加减乘除与等号大小适中居中，百分号两圆对称。",
+          "note": "模块四 · 数字与符号 07/11 · 数学运算"
+        },
+        "zh-TW": {
+          "translation": "數學運算符號（+ - * / = < > %）：加減乘除與等號大小適中居中，百分號兩圓對稱。",
+          "note": "模組四 · 數字與符號 07/11 · 數學運算"
+        },
+        "en": {
+          "translation": "Math operators (+ - * / = < > %): center cleanly in mid-zone; keep percent rings balanced.",
+          "note": "Unit 4 · Digits & Symbols 07/11 · Math"
+        },
+        "fr": {
+          "translation": "Opérateurs mathématiques (+ - * / = < > %) : centrés et équilibrés, petits cercles nets pour %.",
+          "note": "Module 4 · Chiffres & Symboles 07/11 · Maths"
+        },
+        "de": {
+          "translation": "Rechenzeichen (+ - * / = < > %): sauber zentrieren, beide Kreise im %-Zeichen gleich groß.",
+          "note": "Modul 4 · Zahlen & Symbole 07/11 · Mathe"
+        },
+        "es": {
+          "translation": "Operadores (+ - * / = < > %): centrados en la zona media y círculos del % simétricos.",
+          "note": "Módulo 4 · Números y Símbolos 07/11 · Mate"
+        },
+        "hi": {
+          "translation": "गणितीय चिह्न (+ - * / = < > %): मध्य में संतुलित और % के दोनों वृत्त समान।",
+          "note": "इकाई 4 · अंक व चिह्न 07/11 · गणित"
+        }
+      }
     },
     {
       "text": "$  #  @  &  _  $  #  @  &\n$19.99  #1  #2026  A & B\nuser_name@example.com\nQ&A  R&D  pen_lab_01",
       "translation": "常用实用符号（$ # @ & _）：金额、井号标签、邮箱 @、与号 &、下划线 _ 实用速写。",
       "note": "模块四 · 数字与符号 08/11 · 实用符号",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "常用实用符号（$ # @ & _）：金额、井号标签、邮箱 @、与号 &、下划线 _ 实用速写。",
+          "note": "模块四 · 数字与符号 08/11 · 实用符号"
+        },
+        "zh-TW": {
+          "translation": "常用實用符號（$ # @ & _）：金額、井號標籤、郵箱 @、與號 &、底線 _ 實用速寫。",
+          "note": "模組四 · 數字與符號 08/11 · 實用符號"
+        },
+        "en": {
+          "translation": "Utility symbols ($ # @ & _): practical shorthand for prices, tags, emails, ampersands, and underscores.",
+          "note": "Unit 4 · Digits & Symbols 08/11 · Utility"
+        },
+        "fr": {
+          "translation": "Symboles pratiques ($ # @ & _) : prix, étiquettes, e-mails, esperluette et tiret bas.",
+          "note": "Module 4 · Chiffres & Symboles 08/11 · Pratiques"
+        },
+        "de": {
+          "translation": "Alltagssymbole ($ # @ & _): für Preise, Tags, E-Mails, Und-Zeichen und Unterstrich.",
+          "note": "Modul 4 · Zahlen & Symbole 08/11 · Alltag"
+        },
+        "es": {
+          "translation": "Símbolos útiles ($ # @ & _): precios, etiquetas, correos, ampersand y guion bajo.",
+          "note": "Módulo 4 · Números y Símbolos 08/11 · Útiles"
+        },
+        "hi": {
+          "translation": "उपयोगी चिह्न ($ # @ & _): मूल्य, टैग, ईमेल @, & और अंडरस्कोर का अभ्यास।",
+          "note": "इकाई 4 · अंक व चिह्न 08/11 · उपयोगी"
+        }
+      }
     },
     {
       "text": "/  \\  |  ~  ^  /  \\  |\n2026/12/07  C:\\Users\\Tab\nA | B  ~100  2^3 = 8\nyes/no  left\\right  up^down",
       "translation": "斜杠与杂项符号（/ \\ | ~ ^）：区分正斜杠 / 与反斜杠 \\ 的倾斜方向，波浪线 ~ 流畅。",
       "note": "模块四 · 数字与符号 09/11 · 斜杠杂项",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "斜杠与杂项符号（/ \\ | ~ ^）：区分正斜杠 / 与反斜杠 \\ 的倾斜方向，波浪线 ~ 流畅。",
+          "note": "模块四 · 数字与符号 09/11 · 斜杠杂项"
+        },
+        "zh-TW": {
+          "translation": "斜線與雜項符號（/ \\ | ~ ^）：區分正斜線 / 與反斜線 \\ 的傾斜方向，波浪線 ~ 流暢。",
+          "note": "模組四 · 數字與符號 09/11 · 斜線雜項"
+        },
+        "en": {
+          "translation": "Slashes & misc (/ \\ | ~ ^): distinguish forward / vs backslash \\ slant; draw tilde smoothly.",
+          "note": "Unit 4 · Digits & Symbols 09/11 · Slashes"
+        },
+        "fr": {
+          "translation": "Barres et symboles (/ \\ | ~ ^) : différencier / et \\, tracer ~ avec souplesse.",
+          "note": "Module 4 · Chiffres & Symboles 09/11 · Barres"
+        },
+        "de": {
+          "translation": "Schrägstriche & mehr (/ \\ | ~ ^): / und \\ klar unterscheiden, Tilde ~ flüssig ziehen.",
+          "note": "Modul 4 · Zahlen & Symbole 09/11 · Striche"
+        },
+        "es": {
+          "translation": "Barras y otros (/ \\ | ~ ^): distinguir / y \\, dibujar ~ de forma fluida.",
+          "note": "Módulo 4 · Números y Símbolos 09/11 · Barras"
+        },
+        "hi": {
+          "translation": "स्लैश व अन्य चिह्न (/ \\ | ~ ^): / और \\ की दिशा में अंतर रखें, ~ को सहज खींचें।",
+          "note": "इकाई 4 · अंक व चिह्न 09/11 · स्लैश"
+        }
+      }
     },
     {
       "text": "Date: 2026-12-07\nTime: 09:30 AM - 05:45 PM\nPrice: $128.50 (15% off)\nTel: +1 (555) 234-5678",
       "translation": "日常数字与符号综合实战：日期、时间、价格折扣与电话号码完整格式一次练透。",
       "note": "模块四 · 数字与符号 10/11 · 综合实战",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "日常数字与符号综合实战：日期、时间、价格折扣与电话号码完整格式一次练透。",
+          "note": "模块四 · 数字与符号 10/11 · 综合实战"
+        },
+        "zh-TW": {
+          "translation": "日常數字與符號綜合實戰：日期、時間、價格折扣與電話號碼完整格式一次練透。",
+          "note": "模組四 · 數字與符號 10/11 · 綜合實戰"
+        },
+        "en": {
+          "translation": "Real-world format drill: dates, times, prices, discounts, and phone numbers in one page.",
+          "note": "Unit 4 · Digits & Symbols 10/11 · Real-world"
+        },
+        "fr": {
+          "translation": "Mise en pratique : dates, heures, prix, remises et numéros de téléphone.",
+          "note": "Module 4 · Chiffres & Symboles 10/11 · Pratique"
+        },
+        "de": {
+          "translation": "Praxis-Mix: Datum, Uhrzeit, Preis, Rabatt und Telefonnummer auf einer Seite.",
+          "note": "Modul 4 · Zahlen & Symbole 10/11 · Praxis"
+        },
+        "es": {
+          "translation": "Práctica real: fechas, horas, precios, descuentos y teléfonos en una página.",
+          "note": "Módulo 4 · Números y Símbolos 10/11 · Práctica"
+        },
+        "hi": {
+          "translation": "दैनिक अभ्यास: तिथि, समय, मूल्य, छूट और फ़ोन नंबर का समेकित प्रारूप।",
+          "note": "इकाई 4 · अंक व चिह्न 10/11 · दैनिक"
+        }
+      }
     },
     {
       "text": ". , ? ! : ; ' \" - _\n( ) [ ] { } / \\ |\n+ - * = < > % $ # @ & ~ ^\n0 1 2 3 4 5 6 7 8 9",
       "translation": "全套常用符号与数字总复习速写页：考前或每日热身一页过一遍，保持手腕稳定。",
       "note": "模块四 · 数字与符号 11/11 · 符号总复习",
-      "cefrLevel": "A1"
+      "cefrLevel": "A1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "全套常用符号与数字总复习速写页：考前或每日热身一页过一遍，保持手腕稳定。",
+          "note": "模块四 · 数字与符号 11/11 · 符号总复习"
+        },
+        "zh-TW": {
+          "translation": "全套常用符號與數字總複習速寫頁：考前或每日熱身一頁過一遍，保持手腕穩定。",
+          "note": "模組四 · 數字與符號 11/11 · 符號總複習"
+        },
+        "en": {
+          "translation": "Full symbol & digit warm-up sheet: ideal for daily wrist warm-ups and quick review.",
+          "note": "Unit 4 · Digits & Symbols 11/11 · Review"
+        },
+        "fr": {
+          "translation": "Révision complète des symboles et chiffres : idéal pour s'échauffer chaque jour.",
+          "note": "Module 4 · Chiffres & Symboles 11/11 · Révision"
+        },
+        "de": {
+          "translation": "Gesamtübersicht Zahlen & Symbole: ideal zum täglichen Aufwärmen.",
+          "note": "Modul 4 · Zahlen & Symbole 11/11 · Wiederholung"
+        },
+        "es": {
+          "translation": "Repaso total de símbolos y dígitos: ideal para calentar a diario.",
+          "note": "Módulo 4 · Números y Símbolos 11/11 · Repaso"
+        },
+        "hi": {
+          "translation": "सभी अंक व चिह्नों का पुनरावलोकन: दैनिक अभ्यास व वार्म-अप के लिए उत्तम।",
+          "note": "इकाई 4 · अंक व चिह्न 11/11 · पुनरावृत्ति"
+        }
+      }
     },
     {
       "text": "The quick brown fox\njumps over the lazy dog.\nTHE QUICK BROWN FOX\nJUMPS OVER THE LAZY DOG.",
       "translation": "经典全字母句（大小写双练）：包含全部 26 个英文字母，检验大小写整体行气与字距。",
       "note": "模块五 · 全字母句 1/6 · Fox & Dog",
-      "cefrLevel": "A2"
+      "cefrLevel": "A2",
+      "i18n": {
+        "zh-CN": {
+          "translation": "经典全字母句（大小写双练）：包含全部 26 个英文字母，检验大小写整体行气与字距。",
+          "note": "模块五 · 全字母句 1/6 · Fox & Dog"
+        },
+        "zh-TW": {
+          "translation": "經典全字母句（大小寫雙練）：包含全部 26 個英文字母，檢驗大小寫整體行氣與字距。",
+          "note": "模組五 · 全字母句 1/6 · Fox & Dog"
+        },
+        "en": {
+          "translation": "Classic pangram (both cases): uses all 26 letters to test rhythm, flow, and even spacing.",
+          "note": "Unit 5 · Pangrams 1/6 · Fox & Dog"
+        },
+        "fr": {
+          "translation": "Pangramme classique (2 casses) : les 26 lettres pour vérifier rythme et espacement.",
+          "note": "Module 5 · Pangrammes 1/6 · Fox & Dog"
+        },
+        "de": {
+          "translation": "Klassisches Pangramm (groß/klein): alle 26 Buchstaben für Fluss und gleichmäßigen Abstand.",
+          "note": "Modul 5 · Pangramme 1/6 · Fox & Dog"
+        },
+        "es": {
+          "translation": "Pangrama clásico (ambas cajas): las 26 letras para revisar ritmo y espaciado.",
+          "note": "Módulo 5 · Pangramas 1/6 · Fox & Dog"
+        },
+        "hi": {
+          "translation": "क्लासिक पेंग्राम (दोनों रूप): सभी 26 अक्षरों से प्रवाह और दूरी की जाँच करें।",
+          "note": "इकाई 5 · पेंग्राम 1/6 · Fox & Dog"
+        }
+      }
     },
     {
       "text": "Pack my box with\nfive dozen liquor jugs.\nPack my box with\nfive dozen liquor jugs!",
       "translation": "32 字母极简全字母句：短小精悍，适合反复两遍对照修正字母高度与连贯性。",
       "note": "模块五 · 全字母句 2/6 · Pack My Box",
-      "cefrLevel": "B1"
+      "cefrLevel": "B1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "32 字母极简全字母句：短小精悍，适合反复两遍对照修正字母高度与连贯性。",
+          "note": "模块五 · 全字母句 2/6 · Pack My Box"
+        },
+        "zh-TW": {
+          "translation": "32 字母極簡全字母句：短小精悍，適合反覆兩遍對照修正字母高度與連貫性。",
+          "note": "模組五 · 全字母句 2/6 · Pack My Box"
+        },
+        "en": {
+          "translation": "Compact 32-letter pangram: repeat twice to refine consistent letter height and flow.",
+          "note": "Unit 5 · Pangrams 2/6 · Pack My Box"
+        },
+        "fr": {
+          "translation": "Pangramme court (32 lettres) : idéal à répéter deux fois pour lisser la hauteur.",
+          "note": "Module 5 · Pangrammes 2/6 · Pack My Box"
+        },
+        "de": {
+          "translation": "Kompaktes 32-Buchstaben-Pangramm: zweimal schreiben für saubere Linienführung.",
+          "note": "Modul 5 · Pangramme 2/6 · Pack My Box"
+        },
+        "es": {
+          "translation": "Pangrama breve de 32 letras: repítelo dos veces para afinar altura y fluidez.",
+          "note": "Módulo 5 · Pangramas 2/6 · Pack My Box"
+        },
+        "hi": {
+          "translation": "संक्षिप्त 32-अक्षर पेंग्राम: ऊँचाई व लय सुधारने के लिए दो बार लिखें।",
+          "note": "इकाई 5 · पेंग्राम 2/6 · Pack My Box"
+        }
+      }
     },
     {
       "text": "Sphinx of black quartz,\njudge my vow.\nSphinx of black quartz,\njudge my vow!",
       "translation": "高雅全字母名句：含 q、x、z、j、v 等低频字母，重点检验难点字母在长句中的表现。",
       "note": "模块五 · 全字母句 3/6 · Black Quartz",
-      "cefrLevel": "B1"
+      "cefrLevel": "B1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "高雅全字母名句：含 q、x、z、j、v 等低频字母，重点检验难点字母在长句中的表现。",
+          "note": "模块五 · 全字母句 3/6 · Black Quartz"
+        },
+        "zh-TW": {
+          "translation": "高雅全字母名句：含 q、x、z、j、v 等低頻字母，重點檢驗難點字母在長句中的表現。",
+          "note": "模組五 · 全字母句 3/6 · Black Quartz"
+        },
+        "en": {
+          "translation": "Crisp pangram rich in q, x, z, j, v — test tricky low-frequency letters inside full sentences.",
+          "note": "Unit 5 · Pangrams 3/6 · Black Quartz"
+        },
+        "fr": {
+          "translation": "Pangramme riche en q, x, z, j, v pour tester les lettres rares en phrase.",
+          "note": "Module 5 · Pangrammes 3/6 · Black Quartz"
+        },
+        "de": {
+          "translation": "Pangramm mit q, x, z, j, v: seltene Buchstaben flüssig im Satz prüfen.",
+          "note": "Modul 5 · Pangramme 3/6 · Black Quartz"
+        },
+        "es": {
+          "translation": "Pangrama con q, x, z, j, v para dominar letras poco frecuentes en frases.",
+          "note": "Módulo 5 · Pangramas 3/6 · Black Quartz"
+        },
+        "hi": {
+          "translation": "q, x, z, j, v युक्त पेंग्राम: कठिन अक्षरों को पूर्ण वाक्य में अभ्यास करें।",
+          "note": "इकाई 5 · पेंग्राम 3/6 · Black Quartz"
+        }
+      }
     },
     {
       "text": "How vexingly quick\ndaft zebras jump!\nHow vexingly quick\ndaft zebras jump?",
       "translation": "全字母句（含 v/x/q/z/j）：同时练习感叹号与问号的句末收笔节奏。",
       "note": "模块五 · 全字母句 4/6 · Daft Zebras",
-      "cefrLevel": "B1"
+      "cefrLevel": "B1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "全字母句（含 v/x/q/z/j）：同时练习感叹号与问号的句末收笔节奏。",
+          "note": "模块五 · 全字母句 4/6 · Daft Zebras"
+        },
+        "zh-TW": {
+          "translation": "全字母句（含 v/x/q/z/j）：同時練習驚嘆號與問號的句末收筆節奏。",
+          "note": "模組五 · 全字母句 4/6 · Daft Zebras"
+        },
+        "en": {
+          "translation": "Pangram featuring v/x/q/z/j while practicing both exclamation and question endings.",
+          "note": "Unit 5 · Pangrams 4/6 · Daft Zebras"
+        },
+        "fr": {
+          "translation": "Pangramme (v/x/q/z/j) travaillant aussi la ponctuation ! et ? en fin de phrase.",
+          "note": "Module 5 · Pangrammes 4/6 · Daft Zebras"
+        },
+        "de": {
+          "translation": "Pangramm (v/x/q/z/j) inklusive ! und ? am Satzende.",
+          "note": "Modul 5 · Pangramme 4/6 · Daft Zebras"
+        },
+        "es": {
+          "translation": "Pangrama (v/x/q/z/j) practicando además cierres con ! y ?.",
+          "note": "Módulo 5 · Pangramas 4/6 · Daft Zebras"
+        },
+        "hi": {
+          "translation": "v/x/q/z/j युक्त पेंग्राम, साथ ही ! और ? अंत चिह्नों का अभ्यास।",
+          "note": "इकाई 5 · पेंग्राम 4/6 · Daft Zebras"
+        }
+      }
     },
     {
       "text": "The five boxing wizards\njump quickly.\nThe five boxing wizards\njump quickly!",
       "translation": "31 字母经典全字母句：词汇日常易记，重点练好 w、x、z、j、q、k 的流畅衔接。",
       "note": "模块五 · 全字母句 5/6 · Boxing Wizards",
-      "cefrLevel": "B1"
+      "cefrLevel": "B1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "31 字母经典全字母句：词汇日常易记，重点练好 w、x、z、j、q、k 的流畅衔接。",
+          "note": "模块五 · 全字母句 5/6 · Boxing Wizards"
+        },
+        "zh-TW": {
+          "translation": "31 字母經典全字母句：詞彙日常易記，重點練好 w、x、z、j、q、k 的流暢銜接。",
+          "note": "模組五 · 全字母句 5/6 · Boxing Wizards"
+        },
+        "en": {
+          "translation": "Classic 31-letter pangram focusing on smooth transitions across w, x, z, j, q, and k.",
+          "note": "Unit 5 · Pangrams 5/6 · Boxing Wizards"
+        },
+        "fr": {
+          "translation": "Pangramme de 31 lettres : transitions fluides sur w, x, z, j, q et k.",
+          "note": "Module 5 · Pangrammes 5/6 · Boxing Wizards"
+        },
+        "de": {
+          "translation": "31-Buchstaben-Pangramm für flüssige Übergänge bei w, x, z, j, q und k.",
+          "note": "Modul 5 · Pangramme 5/6 · Boxing Wizards"
+        },
+        "es": {
+          "translation": "Pangrama de 31 letras centrado en transiciones suaves de w, x, z, j, q y k.",
+          "note": "Módulo 5 · Pangramas 5/6 · Boxing Wizards"
+        },
+        "hi": {
+          "translation": "31-अक्षर पेंग्राम: w, x, z, j, q, k के सहज जुड़ाव पर ध्यान दें।",
+          "note": "इकाई 5 · पेंग्राम 5/6 · Boxing Wizards"
+        }
+      }
     },
     {
       "text": "Waltz, bad nymph,\nfor quick jigs vex!\n2026-12-07  Aa-Zz  0-9\nPractice makes perfect.",
       "translation": "终极收官综合页：28 字母极短全字母句 + 日期数字 + 练字格言，见证手感蜕变！",
       "note": "模块五 · 全字母句 6/6 · 终极收官",
-      "cefrLevel": "B1"
+      "cefrLevel": "B1",
+      "i18n": {
+        "zh-CN": {
+          "translation": "终极收官综合页：28 字母极短全字母句 + 日期数字 + 练字格言，见证手感蜕变！",
+          "note": "模块五 · 全字母句 6/6 · 终极收官"
+        },
+        "zh-TW": {
+          "translation": "終極收官綜合頁：28 字母極短全字母句 + 日期數字 + 練字格言，見證手感蛻變！",
+          "note": "模組五 · 全字母句 6/6 · 終極收官"
+        },
+        "en": {
+          "translation": "Finale sheet: ultra-short 28-letter pangram + date, digits & motto to celebrate your progress!",
+          "note": "Unit 5 · Pangrams 6/6 · Finale"
+        },
+        "fr": {
+          "translation": "Page finale : pangramme de 28 lettres + date, chiffres et devise pour clore le cahier !",
+          "note": "Module 5 · Pangrammes 6/6 · Final"
+        },
+        "de": {
+          "translation": "Abschlussseite: 28-Buchstaben-Pangramm + Datum, Zahlen & Motto als Finale!",
+          "note": "Modul 5 · Pangramme 6/6 · Finale"
+        },
+        "es": {
+          "translation": "Página final: pangrama de 28 letras + fecha, números y lema para cerrar.",
+          "note": "Módulo 5 · Pangramas 6/6 · Final"
+        },
+        "hi": {
+          "translation": "समापन पृष्ठ: 28-अक्षर पेंग्राम + तिथि, अंक और अभ्यास सूत्र!",
+          "note": "इकाई 5 · पेंग्राम 6/6 · समापन"
+        }
+      }
     }
-  ]
+  ],
+  "i18n": {
+    "zh-CN": {
+      "title": "英文字母、数字与常用符号专项练字帖（Aa–Zz & Symbols）",
+      "description": "专为四线三格手写板打造的 52 页渐进式练字帖：涵盖 26 个英文字母大小写逐一精练、易混淆与同笔形字母分组强化、Aa–Zz 完整字母表、数字 0–9 与全套常用标点/运算/实用符号，以及 6 句经典全字母句（Pangram）综合收官。"
+    },
+    "zh-TW": {
+      "title": "英文字母、數字與常用符號專項練字帖（Aa–Zz & Symbols）",
+      "description": "專為四線三格手寫板打造的 52 頁漸進式練字帖：涵蓋 26 個英文字母大小寫逐一精練、易混淆與同筆形字母分組強化、Aa–Zz 完整字母表、數字 0–9 與全套常用標點/運算/實用符號，以及 6 句經典全字母句（Pangram）綜合收官。"
+    },
+    "en": {
+      "title": "Alphabet, Numbers & Symbols Copybook (Aa–Zz)",
+      "description": "A 52-page progressive 4-line copybook: individual Aa–Zz practice, grouped & look-alike drills, full alphabet charts, digits 0–9, essential punctuation/math/utility symbols, and 6 classic pangrams."
+    },
+    "fr": {
+      "title": "Cahier Alphabet, Chiffres & Symboles (Aa–Zz)",
+      "description": "52 pages progressives sur réglure 4 lignes : lettres Aa–Zz une par une, groupes similaires, alphabet complet, chiffres 0–9, ponctuation/symboles utiles et 6 pangrammes classiques."
+    },
+    "de": {
+      "title": "Schreibübungsbuch: Alphabet, Zahlen & Symbole (Aa–Zz)",
+      "description": "52 aufeinander aufbauende Seiten im 4-Linien-Raster: alle 26 Buchstaben Aa–Zz, ähnliche Formen, vollständiges Alphabet, Ziffern 0–9, Satzzeichen/Symbole sowie 6 klassische Pangramme."
+    },
+    "es": {
+      "title": "Cuaderno de Alfabeto, Números y Símbolos (Aa–Zz)",
+      "description": "52 páginas progresivas en pauta de 4 líneas: letras Aa–Zz una a una, grupos similares, abecedario completo, números 0–9, puntuación y símbolos útiles, más 6 pangramas clásicos."
+    },
+    "hi": {
+      "title": "वर्णमाला, अंक और चिह्न अभ्यास पुस्तिका (Aa–Zz)",
+      "description": "4-लाइन ग्रिड हेतु 52 पृष्ठों की क्रमिक अभ्यास पुस्तिका: Aa–Zz के 26 अक्षर, समान दिखने वाले अक्षर समूह, पूरी वर्णमाला, अंक 0–9, विराम व उपयोगी चिह्न और 6 क्लासिक पेंग्राम।"
+    }
+  }
 }
